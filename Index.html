@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Складський облік</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#1b2a2e;--mut:#6b7c80;--line:#d9e0de;--acc:#0f5c63;--accb:#dcecec;--ok:#1f7a4d;--okb:#dff1e7;--wa:#8a5a00;--wab:#faecc8;--in:#1d5fa8;--inb:#dce9f8;--bad:#b3261e;--badb:#f9dedc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a1c;--card:#1a2427;--ink:#e3ecea;--mut:#8ea1a4;--line:#2d3b3e;--acc:#6cc7cd;--accb:#1f3336;--ok:#6fd19b;--okb:#1d3a2b;--wa:#f0c565;--wab:#3b3016;--in:#8bbcf0;--inb:#1c3047;--bad:#ff8a80;--badb:#47211f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a1c;--card:#1a2427;--ink:#e3ecea;--mut:#8ea1a4;--line:#2d3b3e;--acc:#6cc7cd;--accb:#1f3336;--ok:#6fd19b;--okb:#1d3a2b;--wa:#f0c565;--wab:#3b3016;--in:#8bbcf0;--inb:#1c3047;--bad:#ff8a80;--badb:#47211f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:26px;font-weight:600;margin:0}
+.sub{color:var(--mut);margin:2px 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input,.bar select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:38px}
+.bar input{flex:1 1 200px;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:38px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}
+.chip b{color:var(--ink);font-weight:600}
+.chip.bad{background:var(--badb);border-color:transparent;color:var(--bad)}.chip.bad b{color:var(--bad)}
+.chip.soon{background:var(--wab);border-color:transparent;color:var(--wa)}.chip.soon b{color:var(--wa)}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1040px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.sh td{background:var(--accb);border-left:4px solid var(--acc);padding:8px 10px}
+.shh{position:sticky;left:10px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 48px)}
+.shh b{font-size:15px}.mut{color:var(--mut)}
+.add{background:transparent;border:1px dashed var(--acc);color:var(--acc);border-radius:8px;padding:3px 10px;font-size:13px}
+.empty{color:var(--mut);padding:12px 16px!important;font-size:13px}
+td input{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 7px;min-width:70px}
+td input:hover{border-color:var(--line)}
+td input:focus,.pk:focus-visible,button:focus-visible,.bar select:focus-visible,.bar input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pk{background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 22px 4px 8px;position:relative;text-align:left;max-width:100%;white-space:nowrap}
+.pk::after{content:"▾";position:absolute;right:7px;color:var(--mut);font-size:11px;top:50%;transform:translateY(-50%)}
+.pk.ok{background:var(--okb);color:var(--ok);border-color:transparent}
+.pk.in{background:var(--inb);color:var(--in);border-color:transparent}
+.pk.wa{background:var(--wab);color:var(--wa);border-color:transparent}
+td.bad .pk{background:var(--badb);color:var(--bad);border-color:transparent}
+td.soon .pk{background:var(--wab);color:var(--wa);border-color:transparent}
+.q{white-space:nowrap}.q input{width:72px;min-width:0;text-align:right}.q .pk{padding-right:20px}
+.act{white-space:nowrap;text-align:right}
+.act button{background:transparent;border:0;color:var(--mut);padding:4px 8px;border-radius:6px}
+.act button:hover{background:var(--bg);color:var(--ink)}
+.act .arm{background:var(--badb);color:var(--bad)}
+#pop{position:absolute;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:6px;min-width:210px;max-width:min(340px,calc(100vw - 16px));max-height:340px;overflow:auto}
+.po{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:8px 10px}
+.po:hover{background:var(--bg)}.po.on{background:var(--accb);font-weight:500}
+.pa{display:flex;gap:6px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.pa input,#pd{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
+.pa button{background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:0 12px}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+</style></head>
+<body><main>
+<h1>Складський облік</h1>
+<p class="sub">Сировина, матеріали та розчини за полицями</p>
+<div class="bar">
+<input id="q" type="search" placeholder="Пошук за назвою, серією, тарою…" aria-label="Пошук">
+<select id="ft" aria-label="Тип"></select>
+<select id="fs" aria-label="Статус"></select>
+<button class="btn" id="padd">+ Полиця</button>
+<button class="btn" id="ex" hidden>Експорт CSV</button>
+</div>
+<div class="chips" id="st"></div>
+<div class="wrap"><table>
+<thead><tr><th>Полиця</th><th>Тип</th><th>Назва</th><th>Номер серії</th><th>Тара зберігання</th><th>Статус</th><th>Кількість</th><th>Дата консервування</th><th>Зберігати до</th><th></th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+<datalist id="names"></datalist>
+<div id="pop" hidden></div>
+<p class="note">Натисніть на тип, тару, статус, одиницю, полицю або дату, щоб вибрати зі списку чи додати нове значення. Дані зберігаються в цьому браузері; для резервної копії використовуйте експорт.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s),K="sklad-v1";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEED=[
+["2","Сорбент","Capto Butyl","","Бутиль Simax 5 Л","На консервації",3.5,"Л","2026-03-31",""],
+["2","Сорбент","Capto Butyl","","Тара від виробника","Новий",1,"Л","","2027-12-31"],
+["2","Сорбент","Capto Butyl","","Тара від виробника","Новий",1,"Л","","2027-12-31"],
+["2","Сорбент","Capto Butyl","","Тара від виробника","Новий",5,"Л","","2024-05-31"],
+["2","Сорбент","Eshmuno Q","","Тара від виробника","Новий",0.5,"Л","",""],
+["2","Сорбент","Eshmuno Q","","Тара від виробника","Новий",0.5,"Л","",""],
+["2","Сорбент","Eshmuno Q","","Тара від виробника","Новий",0.5,"Л","",""],
+["2","Сорбент","Eshmuno Q","","Тара від виробника","Новий",0.5,"Л","",""],
+["2","Сорбент","Daisogel SP-300-10-ODS-RPS","","Бутиль Simax 1 Л","Цикл 1/ стан нижчій середнього",0.8,"Л","2025-12-18",""],
+["2","Сорбент","Daisogel SP-300-10-ODS-RPS","","Бутиль Simax 1 Л","Цикл 3/ стан нижчій середнього",0.9,"Л","2025-12-18",""],
+["2","Сорбент","Daisogel SP-300-10-ODS-RPS","260204АК","Тара від виробника","Новий",0.73,"Кг","",""],
+["2","Сертифікат","Daisogel SP-300-10-ODS-RPS","260204АК","від виробника","Новий",null,"","",""],
+["2","Робочий Розчин","Ацетонітрил 31%","","Бутиль Simax 2 Л","Новий",1.55,"Л","",""],
+["2","Концентрат","ІПС-100","","Бутиль Simax 1 Л","Новий",1,"Л","",""]];
+let uid=0;
+function seed(){return{rows:SEED.map(a=>({id:++uid,shelf:a[0],type:a[1],name:a[2],lot:a[3],pack:a[4],status:a[5],qty:a[6],unit:a[7],made:a[8],exp:a[9]})),
+lists:{shelves:["1","2","3","Ніша"],types:["Сорбент","Сертифікат","Робочий Розчин","Концентрат"],packs:["Бутиль Simax 1 Л","Бутиль Simax 2 Л","Бутиль Simax 5 Л","Тара від виробника","від виробника"],statuses:["Новий","На консервації","Цикл 1/ стан нижчій середнього","Цикл 3/ стан нижчій середнього"],units:["Л","мл","Кг","г","шт"]}}}
+function ld(){try{const d=JSON.parse(localStorage.getItem(K));return d&&d.rows&&d.lists?d:null}catch(e){return null}}
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+let S=ld()||seed();uid=Math.max(0,...S.rows.map(r=>r.id));
+let F={q:"",t:"",s:""};
+const M={shelf:"shelves",type:"types",pack:"packs",status:"statuses",unit:"units"};
+const byId=id=>S.rows.find(r=>r.id==id);
+const shL=s=>/^\d+$/.test(s)?"Полиця "+s:s;
+const fd=v=>v?v.split("-").reverse().join("."):"н/в";
+const fq=q=>q==null?"":String(q).replace(".",",");
+const T=new Date().toISOString().slice(0,10),T90=new Date(Date.now()+90*864e5).toISOString().slice(0,10);
+const ex=r=>!r.exp?"":r.exp<T?"bad":r.exp<=T90?"soon":"";
+const sc=s=>/^нов/i.test(s)?"ok":/консерв/i.test(s)?"in":"wa";
+const vis=r=>{const q=F.q.toLowerCase();return(!F.t||r.type==F.t)&&(!F.s||r.status==F.s)&&(!q||[r.name,r.lot,r.pack,r.type,r.status].join(" ").toLowerCase().includes(q))};
+function pk(r,f,txt,c){const e=!txt||txt=="н/в";return`<button class="pk ${c||""}" data-pk="${f}" data-id="${r.id}">${e?'<span class="mut">н/в</span>':esc(txt)}</button>`}
+function row(r){return`<tr data-id="${r.id}"><td>${pk(r,"shelf",shL(r.shelf))}</td><td>${pk(r,"type",r.type)}</td>
+<td><input data-f="name" list="names" value="${esc(r.name)}" placeholder="Назва" style="min-width:190px"></td>
+<td><input data-f="lot" value="${esc(r.lot)}" placeholder="н/в"></td><td>${pk(r,"pack",r.pack)}</td>
+<td>${pk(r,"status",r.status,sc(r.status))}</td>
+<td class="q"><input data-f="qty" inputmode="decimal" value="${fq(r.qty)}" placeholder="н/в"> ${pk(r,"unit",r.unit)}</td>
+<td>${pk(r,"made",fd(r.made))}</td><td class="${ex(r)}">${pk(r,"exp",fd(r.exp))}</td>
+<td class="act"><button data-dup title="Дублювати">⧉</button><button data-del title="Видалити">✕</button></td></tr>`}
+function render(){const L=S.lists,filt=F.q||F.t||F.s;let h="";
+for(const sh of L.shelves){const rs=S.rows.filter(r=>r.shelf==sh&&vis(r));if(filt&&!rs.length)continue;
+h+=`<tr class="sh"><td colspan="10"><div class="shh"><b>${esc(shL(sh))}</b><span class="mut">${rs.length} поз.</span><button class="add" data-add="${esc(sh)}">+ Додати позицію</button></div></td></tr>`;
+h+=rs.length?rs.map(row).join(""):`<tr><td colspan="10" class="empty">Порожньо. Додайте першу позицію на цю полицю.</td></tr>`}
+$("#tb").innerHTML=h;fill();stats();dl()}
+function fill(){$("#ft").innerHTML='<option value="">Усі типи</option>'+S.lists.types.map(v=>`<option>${esc(v)}</option>`).join("");$("#ft").value=F.t;
+$("#fs").innerHTML='<option value="">Усі статуси</option>'+S.lists.statuses.map(v=>`<option>${esc(v)}</option>`).join("");$("#fs").value=F.s}
+function dl(){$("#names").innerHTML=[...new Set(S.rows.map(r=>r.name).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}
+function stats(){const n=S.rows.length,b=S.rows.filter(r=>ex(r)=="bad").length,s=S.rows.filter(r=>ex(r)=="soon").length;
+$("#st").innerHTML=`<span class="chip">Усього позицій <b>${n}</b></span>`+(b?`<span class="chip bad">Прострочено <b>${b}</b></span>`:"")+(s?`<span class="chip soon">Закінчується за 90 днів <b>${s}</b></span>`:"")}
+const P=$("#pop");let pcb=null;
+function pop(a,o){const rc=a.getBoundingClientRect(),f=o.fmt||(x=>x);
+P.innerHTML=o.date?`<input type="date" id="pd" value="${o.cur||""}"><button class="po" data-v="" style="margin-top:6px">н/в (без дати)</button>`
+:o.opts.map(v=>`<button class="po${v==o.cur?" on":""}" data-v="${esc(v)}">${esc(f(v))}</button>`).join("")+`<div class="pa"><input id="pn" placeholder="${esc(o.ph||"Нове значення…")}"><button id="pg" aria-label="Додати">+</button></div>`;
+P.hidden=false;pcb=o.pick;
+P.style.left=Math.max(8,Math.min(rc.left+scrollX,innerWidth-P.offsetWidth-8))+"px";P.style.top=(rc.bottom+scrollY+4)+"px"}
+const cl=()=>{P.hidden=true;pcb=null};
+function addNew(){const i=$("#pn"),v=i&&i.value.trim();if(v){const c=pcb;cl();c(v)}}
+P.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="pn")addNew()});
+P.addEventListener("change",e=>{if(e.target.id=="pd"){const c=pcb;cl();c(e.target.value)}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")cl()});
+function openPk(b){const r=byId(b.dataset.id),f=b.dataset.pk;
+if(f=="made"||f=="exp")return pop(b,{date:1,cur:r[f],pick:v=>{r[f]=v;sv();render()}});
+const L=S.lists[M[f]];
+pop(b,{opts:L,cur:r[f],fmt:f=="shelf"?shL:null,pick:v=>{if(!L.includes(v))L.push(v);r[f]=v;sv();render()}})}
+function addRow(sh){F={q:"",t:"",s:""};$("#q").value="";
+const r={id:++uid,shelf:sh,type:S.lists.types[0],name:"",lot:"",pack:"",status:S.lists.statuses[0],qty:null,unit:S.lists.units[0],made:"",exp:""};
+let i=-1;S.rows.forEach((x,k)=>{if(x.shelf==sh)i=k});S.rows.splice(i+1,0,r);sv();render();
+const el=document.querySelector(`tr[data-id="${r.id}"] input`);if(el)el.focus()}
+document.addEventListener("click",e=>{const t=e.target;
+if(P.contains(t)){const b=t.closest(".po");if(b){const c=pcb;cl();c(b.dataset.v)}else if(t.id=="pg")addNew();return}
+const b=t.closest("button");cl();if(!b)return;
+if(b.dataset.pk)return openPk(b);
+if(b.dataset.add!=null)return addRow(b.dataset.add);
+if(b.id=="padd")return pop(b,{opts:[],ph:"Назва нової полиці…",pick:v=>{if(!S.lists.shelves.includes(v))S.lists.shelves.push(v);sv();render()}});
+const tr=b.closest("tr");if(!tr||!tr.dataset.id)return;const id=+tr.dataset.id;
+if(b.dataset.dup!=null){const i=S.rows.findIndex(r=>r.id==id);S.rows.splice(i+1,0,{...S.rows[i],id:++uid});sv();render()}
+else if(b.dataset.del!=null){if(b.classList.contains("arm")){S.rows=S.rows.filter(r=>r.id!=id);sv();render()}
+else{b.classList.add("arm");b.textContent="Видалити?";setTimeout(()=>{b.classList.remove("arm");b.textContent="✕"},2500)}}});
+document.addEventListener("change",e=>{const i=e.target,f=i.dataset.f;if(!f)return;const r=byId(i.closest("tr").dataset.id);let v=i.value.trim();
+if(f=="qty"){v=v?parseFloat(v.replace(",",".")):null;if(isNaN(v))v=null;i.value=fq(v)}
+r[f]=v;sv();stats();dl()});
+$("#q").addEventListener("input",e=>{F.q=e.target.value;render()});
+$("#ft").addEventListener("change",e=>{F.t=e.target.value;render()});
+$("#fs").addEventListener("change",e=>{F.s=e.target.value;render()});
+let DL=null;
+Promise.resolve(window.claude&&window.claude.use("downloads")).then(d=>{DL=d;if(d)$("#ex").hidden=false}).catch(()=>{});
+$("#ex").onclick=async()=>{const c=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+const h=["Полиця","Тип","Назва","Номер серії","Тара","Статус","Кількість","Дата консервування","Зберігати до"];
+const rs=S.rows.map(r=>[r.shelf,r.type,r.name,r.lot||"н/в",r.pack,r.status,r.qty==null?"н/в":fq(r.qty)+" "+(r.unit||""),fd(r.made),fd(r.exp)]);
+const csv="\ufeff"+[h,...rs].map(a=>a.map(c).join(";")).join("\r\n");
+try{await DL.save({filename:"sklad.csv",data:new Blob([csv],{type:"text/csv"})})}catch(e){}};
+render();
+</script></body></html>
