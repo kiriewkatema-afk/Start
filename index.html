@@ -2,6 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Складський облік</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f5c63"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1ef;--card:#fff;--ink:#1b2a2e;--mut:#6b7c80;--line:#d9e0de;--acc:#0f5c63;--accb:#dcecec;--ok:#1f7a4d;--okb:#dff1e7;--wa:#8a5a00;--wab:#faecc8;--in:#1d5fa8;--inb:#dce9f8;--bad:#b3261e;--badb:#f9dedc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -53,9 +54,11 @@ td.soon .pk{background:var(--wab);color:var(--wa);border-color:transparent}
 .pa{display:flex;gap:6px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
 .pa input,#pd{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
 .pa button{background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:0 12px}
+#lg{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#lf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:340px;display:grid;gap:10px}#lf input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}#err{color:var(--bad);font-size:13px;min-height:1.2em}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 </style></head>
-<body><main>
+<body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div></form></div>
+<main>
 <h1>Складський облік</h1>
 <p class="sub">Сировина, матеріали та розчини за полицями</p>
 <div class="bar">
@@ -63,7 +66,7 @@ td.soon .pk{background:var(--wab);color:var(--wa);border-color:transparent}
 <select id="ft" aria-label="Тип"></select>
 <select id="fs" aria-label="Статус"></select>
 <button class="btn" id="padd">+ Полиця</button>
-<button class="btn" id="ex" hidden>Експорт CSV</button>
+<button class="btn" id="ex">Експорт CSV</button><label class="btn" for="imp" style="cursor:pointer">Імпорт CSV</label><input type="file" id="imp" accept=".csv,text/csv" hidden><button class="btn" id="out">Вийти</button>
 </div>
 <div class="chips" id="st"></div>
 <div class="wrap"><table>
@@ -71,10 +74,15 @@ td.soon .pk{background:var(--wab);color:var(--wa);border-color:transparent}
 <tbody id="tb"></tbody></table></div>
 <datalist id="names"></datalist>
 <div id="pop" hidden></div>
-<p class="note">Натисніть на тип, тару, статус, одиницю, полицю або дату, щоб вибрати зі списку чи додати нове значення. Дані зберігаються в цьому браузері; для резервної копії використовуйте експорт.</p>
+<p class="note">Натисніть на тип, тару, статус, одиницю, полицю або дату, щоб вибрати зі списку чи додати нове значення. Дані спільні для всіх користувачів і працюють без інтернету: зміни синхронізуються, коли з’являється зв’язок. Для резервної копії є експорт CSV.</p>
 </main>
-<script>
-const $=s=>document.querySelector(s),K="sklad-v1";
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,arrayUnion,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCXXYa8bh7b0skg_KWKt3h6679zFoMmT10",authDomain:"sclad-aebf3.firebaseapp.com",projectId:"sclad-aebf3",storageBucket:"sclad-aebf3.firebasestorage.app",messagingSenderId:"41738664834",appId:"1:41738664834:web:0f0673da7b134ed0852d9b"});
+const auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SEED=[
 ["2","Сорбент","Capto Butyl","","Бутиль Simax 5 Л","На консервації",3.5,"Л","2026-03-31",""],
@@ -91,12 +99,10 @@ const SEED=[
 ["2","Сертифікат","Daisogel SP-300-10-ODS-RPS","260204АК","від виробника","Новий",null,"","",""],
 ["2","Робочий Розчин","Ацетонітрил 31%","","Бутиль Simax 2 Л","Новий",1.55,"Л","",""],
 ["2","Концентрат","ІПС-100","","Бутиль Simax 1 Л","Новий",1,"Л","",""]];
-let uid=0;
-function seed(){return{rows:SEED.map(a=>({id:++uid,shelf:a[0],type:a[1],name:a[2],lot:a[3],pack:a[4],status:a[5],qty:a[6],unit:a[7],made:a[8],exp:a[9]})),
+function seed(){return{rows:SEED.map((a,i)=>({id:"s"+(i+1),ord:i+1,shelf:a[0],type:a[1],name:a[2],lot:a[3],pack:a[4],status:a[5],qty:a[6],unit:a[7],made:a[8],exp:a[9]})),
 lists:{shelves:["1","2","3","Ніша"],types:["Сорбент","Сертифікат","Робочий Розчин","Концентрат"],packs:["Бутиль Simax 1 Л","Бутиль Simax 2 Л","Бутиль Simax 5 Л","Тара від виробника","від виробника"],statuses:["Новий","На консервації","Цикл 1/ стан нижчій середнього","Цикл 3/ стан нижчій середнього"],units:["Л","мл","Кг","г","шт"]}}}
-function ld(){try{const d=JSON.parse(localStorage.getItem(K));return d&&d.rows&&d.lists?d:null}catch(e){return null}}
-function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-let S=ld()||seed();uid=Math.max(0,...S.rows.map(r=>r.id));
+let S={rows:[],lists:{shelves:[],types:[],packs:[],statuses:[],units:[]}},foc=null,pend=false;
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),rc=id=>doc(db,"rows",id),lc=()=>doc(db,"meta","lists"),W=p=>{p.catch(e=>console.error(e))};
 let F={q:"",t:"",s:""};
 const M={shelf:"shelves",type:"types",pack:"packs",status:"statuses",unit:"units"};
 const byId=id=>S.rows.find(r=>r.id==id);
@@ -119,7 +125,7 @@ function render(){const L=S.lists,filt=F.q||F.t||F.s;let h="";
 for(const sh of L.shelves){const rs=S.rows.filter(r=>r.shelf==sh&&vis(r));if(filt&&!rs.length)continue;
 h+=`<tr class="sh"><td colspan="10"><div class="shh"><b>${esc(shL(sh))}</b><span class="mut">${rs.length} поз.</span><button class="add" data-add="${esc(sh)}">+ Додати позицію</button></div></td></tr>`;
 h+=rs.length?rs.map(row).join(""):`<tr><td colspan="10" class="empty">Порожньо. Додайте першу позицію на цю полицю.</td></tr>`}
-$("#tb").innerHTML=h;fill();stats();dl()}
+$("#tb").innerHTML=h;fill();stats();dl();if(foc){const el=document.querySelector(`tr[data-id="${foc}"] input`);if(el){el.focus();foc=null}}}
 function fill(){$("#ft").innerHTML='<option value="">Усі типи</option>'+S.lists.types.map(v=>`<option>${esc(v)}</option>`).join("");$("#ft").value=F.t;
 $("#fs").innerHTML='<option value="">Усі статуси</option>'+S.lists.statuses.map(v=>`<option>${esc(v)}</option>`).join("");$("#fs").value=F.s}
 function dl(){$("#names").innerHTML=[...new Set(S.rows.map(r=>r.name).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}
@@ -137,35 +143,53 @@ P.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="pn")addNew()})
 P.addEventListener("change",e=>{if(e.target.id=="pd"){const c=pcb;cl();c(e.target.value)}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")cl()});
 function openPk(b){const r=byId(b.dataset.id),f=b.dataset.pk;
-if(f=="made"||f=="exp")return pop(b,{date:1,cur:r[f],pick:v=>{r[f]=v;sv();render()}});
+if(f=="made"||f=="exp")return pop(b,{date:1,cur:r[f],pick:v=>W(setDoc(rc(r.id),{[f]:v},{merge:true}))});
 const L=S.lists[M[f]];
-pop(b,{opts:L,cur:r[f],fmt:f=="shelf"?shL:null,pick:v=>{if(!L.includes(v))L.push(v);r[f]=v;sv();render()}})}
-function addRow(sh){F={q:"",t:"",s:""};$("#q").value="";
-const r={id:++uid,shelf:sh,type:S.lists.types[0],name:"",lot:"",pack:"",status:S.lists.statuses[0],qty:null,unit:S.lists.units[0],made:"",exp:""};
-let i=-1;S.rows.forEach((x,k)=>{if(x.shelf==sh)i=k});S.rows.splice(i+1,0,r);sv();render();
-const el=document.querySelector(`tr[data-id="${r.id}"] input`);if(el)el.focus()}
+pop(b,{opts:L,cur:r[f],fmt:f=="shelf"?shL:null,pick:v=>{if(!L.includes(v))W(setDoc(lc(),{[M[f]]:arrayUnion(v)},{merge:true}));W(setDoc(rc(r.id),{[f]:v},{merge:true}))}})}
+function addRow(sh){F={q:"",t:"",s:""};$("#q").value="";const id=nid();foc=id;
+W(setDoc(rc(id),{shelf:sh,type:S.lists.types[0]||"",name:"",lot:"",pack:"",status:S.lists.statuses[0]||"",qty:null,unit:S.lists.units[0]||"",made:"",exp:"",ord:Date.now()}));render()}
 document.addEventListener("click",e=>{const t=e.target;
 if(P.contains(t)){const b=t.closest(".po");if(b){const c=pcb;cl();c(b.dataset.v)}else if(t.id=="pg")addNew();return}
 const b=t.closest("button");cl();if(!b)return;
 if(b.dataset.pk)return openPk(b);
 if(b.dataset.add!=null)return addRow(b.dataset.add);
-if(b.id=="padd")return pop(b,{opts:[],ph:"Назва нової полиці…",pick:v=>{if(!S.lists.shelves.includes(v))S.lists.shelves.push(v);sv();render()}});
-const tr=b.closest("tr");if(!tr||!tr.dataset.id)return;const id=+tr.dataset.id;
-if(b.dataset.dup!=null){const i=S.rows.findIndex(r=>r.id==id);S.rows.splice(i+1,0,{...S.rows[i],id:++uid});sv();render()}
-else if(b.dataset.del!=null){if(b.classList.contains("arm")){S.rows=S.rows.filter(r=>r.id!=id);sv();render()}
+if(b.id=="padd")return pop(b,{opts:[],ph:"Назва нової полиці…",pick:v=>{if(!S.lists.shelves.includes(v))W(setDoc(lc(),{shelves:arrayUnion(v)},{merge:true}))}});
+const tr=b.closest("tr");if(!tr||!tr.dataset.id)return;const id=tr.dataset.id;
+if(b.dataset.dup!=null){const{id:_,...x}=byId(id);W(setDoc(rc(nid()),{...x,ord:x.ord+1e-4*(1+Math.random())}))}
+else if(b.dataset.del!=null){if(b.classList.contains("arm")){W(deleteDoc(rc(id)))}
 else{b.classList.add("arm");b.textContent="Видалити?";setTimeout(()=>{b.classList.remove("arm");b.textContent="✕"},2500)}}});
 document.addEventListener("change",e=>{const i=e.target,f=i.dataset.f;if(!f)return;const r=byId(i.closest("tr").dataset.id);let v=i.value.trim();
 if(f=="qty"){v=v?parseFloat(v.replace(",",".")):null;if(isNaN(v))v=null;i.value=fq(v)}
-r[f]=v;sv();stats();dl()});
+r[f]=v;W(setDoc(rc(r.id),{[f]:v},{merge:true}));stats();dl()});
 $("#q").addEventListener("input",e=>{F.q=e.target.value;render()});
 $("#ft").addEventListener("change",e=>{F.t=e.target.value;render()});
 $("#fs").addEventListener("change",e=>{F.s=e.target.value;render()});
-let DL=null;
-Promise.resolve(window.claude&&window.claude.use("downloads")).then(d=>{DL=d;if(d)$("#ex").hidden=false}).catch(()=>{});
-$("#ex").onclick=async()=>{const c=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+$("#ex").onclick=()=>{const c=v=>`"${String(v??"").replace(/"/g,'""')}"`;
 const h=["Полиця","Тип","Назва","Номер серії","Тара","Статус","Кількість","Дата консервування","Зберігати до"];
 const rs=S.rows.map(r=>[r.shelf,r.type,r.name,r.lot||"н/в",r.pack,r.status,r.qty==null?"н/в":fq(r.qty)+" "+(r.unit||""),fd(r.made),fd(r.exp)]);
 const csv="\ufeff"+[h,...rs].map(a=>a.map(c).join(";")).join("\r\n");
-try{await DL.save({filename:"sklad.csv",data:new Blob([csv],{type:"text/csv"})})}catch(e){}};
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="sklad.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+$("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const tx=(await f.text()).replace(/^\ufeff/,"");
+const rs=tx.split(/\r?\n/).filter(Boolean).slice(1).map(l=>{const a=[];let c="",q=0;for(const ch of l){if(ch=='"')q=!q;else if(ch==";"&&!q){a.push(c);c=""}else c+=ch}a.push(c);return a});
+const d2=v=>/^\d\d\.\d\d\.\d{4}$/.test(v)?v.split(".").reverse().join("-"):"";
+const b=writeBatch(db),add={shelves:[],types:[],packs:[],statuses:[],units:[]},K2={shelves:"shelf",types:"type",packs:"pack",statuses:"status",units:"unit"};let o=Date.now();
+for(const a of rs){const m=(a[6]||"").match(/^([\d.,]+)\s*(.*)$/);
+const r={shelf:a[0]||"",type:a[1]||"",name:a[2]||"",lot:a[3]=="н/в"?"":a[3]||"",pack:a[4]||"",status:a[5]||"",qty:m?parseFloat(m[1].replace(",",".")):null,unit:m?m[2]:"",made:d2(a[7]),exp:d2(a[8]),ord:o++};
+b.set(doc(db,"rows",nid()),r);for(const k in K2)if(r[K2[k]])add[k].push(r[K2[k]])}
+const L={};for(const k in add)if(add[k].length)L[k]=arrayUnion(...new Set(add[k]));
+if(Object.keys(L).length)b.set(lc(),L,{merge:true});
+W(b.commit());e.target.value=""};
+let rs_=null,ls_=null,seeded=false,started=false;
+function chk(){if(seeded||!rs_||!ls_||rs_.metadata.fromCache||ls_.metadata.fromCache||!rs_.empty||ls_.exists())return;seeded=true;
+const d=seed(),b=writeBatch(db);d.rows.forEach(r=>{const{id,...x}=r;b.set(rc(id),x)});b.set(lc(),d.lists);W(b.commit())}
+const rr=()=>{const a=document.activeElement;if(a&&a.tagName=="INPUT"&&a.closest("#tb"))pend=true;else render()};
+$("#tb").addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(pend&&!(a&&a.tagName=="INPUT"&&a.closest("#tb"))){pend=false;render()}}));
+function start(){
+onSnapshot(collection(db,"rows"),sn=>{rs_=sn;S.rows=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);chk();rr()},console.error);
+onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists())S.lists={...S.lists,...sn.data()};chk();rr()},console.error)}
+onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#err").textContent=x.code=="auth/unauthorized-domain"?"Домен не дозволено в Firebase":"Невірний email або пароль"}};
+$("#out").onclick=()=>signOut(auth);
 render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
