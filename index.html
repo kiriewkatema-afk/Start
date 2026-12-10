@@ -83,12 +83,29 @@ tr.sh td{border-radius:10px}tr.cd td{padding:4px 0;border:0;background:transpare
 #bb .btn{flex:1;min-height:48px;font-size:15px}#bb .big{flex:1.6}#ud{bottom:calc(76px + env(safe-area-inset-bottom,0px))}#stp{display:block}
 .bar input,.bar select{font-size:16px}.chip{padding:8px 14px}.add{padding:8px 12px}.tg{padding:8px 6px}}
 @media (max-width:760px){#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);text-align:center}}
+.pk.eqt::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:1px}.pq{border-top:1px solid var(--line);margin-top:6px;padding-top:2px}#pq{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.hdr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.net{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.net i{width:8px;height:8px;border-radius:50%;background:currentColor}.net.on{color:var(--ok)}.net.sync{color:var(--wa)}.net.sync i{animation:pl 1.2s ease-in-out infinite}.net.off{color:var(--bad);background:var(--badb);border-color:transparent}
+@keyframes pl{50%{opacity:.25}}
+.offb{background:var(--wab);color:var(--wa);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.dgg{position:fixed;left:0;top:0;z-index:80;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:10px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:grid;gap:2px;max-width:260px;font-size:14px}
+.dgg b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgg span{color:var(--acc);font-size:13px;font-weight:600}
+html.dragging,html.dragging *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
+#tb tr.dgo{opacity:.35}#tb tr.sh.dgt td{background:var(--acc);color:var(--card)}#tb tr.sh.dgt .mut{color:var(--card)}#tb tr.sh.dgt .add{color:var(--card);border-color:var(--card)}
+#tb tr.dgt:not(.sh):not(.cd) td{background:var(--accb)}#tb tr.cd.dgt .card{border-color:var(--acc)}
+#tb tr[data-id]{-webkit-touch-callout:none}
+@media (max-width:760px){.card{-webkit-user-select:none;user-select:none;touch-action:pan-y;position:relative}}
+.sw{position:relative;border-radius:12px}.swb{position:absolute;inset:0;border-radius:12px;background:#d93025;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;opacity:0;transition:background .2s}
+.sw.swp .swb{opacity:1}.swb.arm{background:#a50e0e}.swb span{display:none;font-weight:600;font-size:15px;padding-right:8px;white-space:nowrap}.swb.arm span{display:block}.swb.arm .swd{display:none}
+.swd{background:transparent;border:0;color:#fff;font-weight:600;font-size:15px;min-height:44px;width:88px}
+@media (prefers-reduced-motion:reduce){.net.sync i{animation:none}}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 :root[data-winter]{--bg:#e9f2f9;--card:#fdfeff;--ink:#16293b;--mut:#5f768a;--line:#d3e1ec;--acc:#2a6aa0;--accb:#dfeaf6;--hl:#4a7fd0;--hlb:#e3edfb}
 @media (prefers-color-scheme:dark){:root[data-winter]:not([data-theme="light"]){--bg:#0e1724;--card:#152234;--ink:#e4eef8;--mut:#8ea4bb;--line:#26384f;--acc:#8cc4f2;--accb:#1b2f47;--hl:#9db8f5;--hlb:#1f2c4a}}
 :root[data-winter] body{background:radial-gradient(1100px 480px at 50% -180px,var(--accb),transparent 70%) fixed,var(--bg)}
 :root[data-winter] main{position:relative;z-index:1}
-:root[data-winter] main>h1::after{content:" ❄";color:var(--acc);font-weight:400}
+:root[data-winter] .hdr>h1::after{content:" ❄";color:var(--acc);font-weight:400}
 :root[data-winter] .wrap{box-shadow:0 8px 28px rgba(42,106,160,.10)}
 :root[data-winter] tr.sh td{background:linear-gradient(90deg,var(--accb),var(--card))}
 #nik{position:fixed;inset:0;z-index:70;background:rgba(10,16,20,.72);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));animation:nf .25s ease}
@@ -110,8 +127,9 @@ tr.sh td{border-radius:10px}tr.cd td{padding:4px 0;border:0;background:transpare
 </style></head>
 <body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div></form></div>
 <main>
-<h1>Складський облік</h1>
+<div class="hdr"><h1>Складський облік</h1><span id="net" class="net on" role="status" aria-live="polite"><i></i><span>Онлайн</span></span></div>
 <p class="sub">Сировина, матеріали та розчини за полицями</p>
+<div id="offb" class="offb" hidden><b>Немає зв’язку.</b> Можна працювати далі: зміни зберігаються на цьому пристрої й будуть внесені в базу одразу після підключення.</div>
 <div class="bar"><button class="btn p" id="rmb" aria-haspopup="true"><span id="rmn">Кімната 1</span> ▾</button></div>
 <div class="bar">
 <input id="q" type="search" autocomplete="off" placeholder="Пошук за назвою, серією, тарою…" aria-label="Пошук">
@@ -124,11 +142,11 @@ tr.sh td{border-radius:10px}tr.cd td{padding:4px 0;border:0;background:transpare
 <div class="wrap"><table>
 <thead><tr><th>Полиця</th><th>Тип</th><th>Назва</th><th>Номер серії</th><th>Тара зберігання</th><th>Статус</th><th>Кількість</th><th>Дата консервування</th><th>Зберігати до</th><th></th></tr></thead>
 <tbody id="tb"></tbody></table></div>
-<datalist id="names"></datalist>
+<datalist id="names"></datalist><datalist id="eqs"></datalist>
 <div id="sh" hidden></div><div id="ud" hidden>Позицію видалено <button class="btn" data-ud>Скасувати</button></div><div id="bb"><button class="btn" id="bs">Пошук</button><button class="btn p big" id="ba">+ Додати</button><button class="btn" id="rmb2"><span id="rmn2">Кімната</span> ▾</button></div>
 <div id="rmenu" hidden></div>
 <div id="pop" hidden></div>
-<p class="note">Натисніть на тип, тару, статус, одиницю, полицю або дату, щоб вибрати зі списку чи додати нове значення. Дані спільні для всіх користувачів і працюють без інтернету: зміни синхронізуються, коли з’являється зв’язок. Для резервної копії є експорт CSV.</p>
+<p class="note">Для типів «Матеріали» та «Обладнання» в меню типу є пункт «Для обладнання»; шукайте, наприклад, «для хроматографа». Щоб перенести позицію на іншу полицю, затисніть її та перетягніть. На телефоні картку можна видалити, потягнувши її вліво. Натисніть на тип, тару, статус, одиницю, полицю або дату, щоб вибрати зі списку чи додати нове значення. Дані спільні для всіх користувачів і працюють без інтернету: зміни синхронізуються, коли з’являється зв’язок. Для резервної копії є експорт CSV.</p>
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -168,10 +186,16 @@ const fd=v=>v?v.split("-").reverse().join("."):"н/в";
 const fq=q=>q==null?"":String(q).replace(".",",");
 const T=new Date().toISOString().slice(0,10),T90=new Date(Date.now()+90*864e5).toISOString().slice(0,10);
 const ex=r=>!r.exp?"":r.exp<T?"bad":r.exp<=T90?"soon":"";
+const isEq=t=>/матер|обладн|оборуд|прилад|equip/i.test(t||"");
+const stem=w=>w.length>4?w.replace(/(ами|ями|ах|ях|ам|ям|ів|ов|ом|ем|ей|ою|ею|ий|ій|ого|а|я|у|ю|і|и|ы|е|о)$/,""):w;
+const words=s=>String(s||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim().split(" ").filter(Boolean).map(stem);
+const forEq=q=>{const m=q.match(/^(для|for)\s+(.+)$/i);return m?words(m[2]):null};
+const eqHit=(r,qs)=>{if(!r.eq)return false;const ws=words(r.eq);return qs.every(q=>ws.some(w=>w.includes(q)||q.includes(w)&&w.length>=3))};
 const sc=s=>/^нов/i.test(s)?"ok":/консерв/i.test(s)?"in":"wa";
-const vis=r=>{const q=F.q.toLowerCase();return rm(r)==CR&&(!F.t||r.type==F.t)&&(!F.s||r.status==F.s)&&(!F.e||ex(r)==F.e)&&(!q||[r.name,r.lot,r.pack,r.type,r.status].join(" ").toLowerCase().includes(q))};
+const vis=r=>{const q=F.q.trim().toLowerCase(),fe=q&&forEq(q);return rm(r)==CR&&(!F.t||r.type==F.t)&&(!F.s||r.status==F.s)&&(!F.e||ex(r)==F.e)&&(!q||(fe?eqHit(r,fe):[r.name,r.lot,r.pack,r.type,r.status,r.eq].join(" ").toLowerCase().includes(q)||eqHit(r,words(q))))};
 function pk(r,f,txt,c){const e=!txt||txt=="н/в";return`<button class="pk ${c||""}" data-pk="${f}" data-id="${r.id}">${e?'<span class="mut">н/в</span>':esc(txt)}</button>`}
-function row(r){return`<tr data-id="${r.id}"${r.id==A?' class="on"':""}><td>${pk(r,"shelf",shL(r.shelf))}</td><td>${pk(r,"type",r.type)}</td>
+function tpk(r){const e=isEq(r.type)&&r.eq;return pk(r,"type",r.type,e?"eqt":"").replace("<button ",e?`<button title="Для: ${esc(r.eq)}" `:"<button ")}
+function row(r){return`<tr data-id="${r.id}" data-sh="${esc(r.shelf)}"${r.id==A?' class="on"':""}><td>${pk(r,"shelf",shL(r.shelf))}</td><td>${tpk(r)}</td>
 <td><input data-f="name" list="names" value="${esc(r.name)}" placeholder="Назва" style="min-width:190px"></td>
 <td><input data-f="lot" value="${esc(r.lot)}" placeholder="н/в"></td><td>${pk(r,"pack",r.pack)}</td>
 <td>${pk(r,"status",r.status,sc(r.status))}</td>
@@ -180,24 +204,26 @@ function row(r){return`<tr data-id="${r.id}"${r.id==A?' class="on"':""}><td>${pk
 <td class="act"><button data-dup title="Дублювати">⧉</button><button data-del title="Видалити">✕</button></td></tr>`}
 function render(){const L=S.lists,filt=F.q||F.t||F.s||F.e;let h="";
 for(const sh of L.shelves){const rs=S.rows.filter(r=>r.shelf==sh&&vis(r));if(filt&&!rs.length)continue;const cl_=C.has(CR+"|"+sh)&&!filt;
-h+=`<tr class="sh"><td colspan="10"><div class="shh"><button class="tg" data-tg="${esc(sh)}" aria-expanded="${!cl_}"><span class="ch${cl_?" c":""}">▾</span> ${esc(shL(sh))}</button><span class="mut">${rs.length} поз.</span><button class="add" data-add="${esc(sh)}">+ Додати позицію</button></div></td></tr>`;
-if(!cl_)h+=rs.length?rs.map(isM()?cardRow:row).join(""):`<tr><td colspan="10" class="empty">Порожньо. Додайте першу позицію на цю полицю.</td></tr>`}
-$("#tga").textContent=L.shelves.length&&L.shelves.every(s=>C.has(CR+"|"+s))?"Розгорнути все":"Згорнути все";$("#tb").innerHTML=h;$("#rmn2").textContent=$("#rmn").textContent;fillSheet();fill();stats();dl();if(foc){const el=document.querySelector(`tr[data-id="${foc}"] input`);if(el){el.focus();foc=null}}}
+h+=`<tr class="sh" data-sh="${esc(sh)}"><td colspan="10"><div class="shh"><button class="tg" data-tg="${esc(sh)}" aria-expanded="${!cl_}"><span class="ch${cl_?" c":""}">▾</span> ${esc(shL(sh))}</button><span class="mut">${rs.length} поз.</span><button class="add" data-add="${esc(sh)}">+ Додати позицію</button></div></td></tr>`;
+if(!cl_)h+=rs.length?rs.map(isM()?cardRow:row).join(""):`<tr data-sh="${esc(sh)}"><td colspan="10" class="empty">Порожньо. Додайте першу позицію на цю полицю.</td></tr>`}
+$("#tga").textContent=L.shelves.length&&L.shelves.every(s=>C.has(CR+"|"+s))?"Розгорнути все":"Згорнути все";$("#tb").innerHTML=h;$("#rmn2").textContent=$("#rmn").textContent;fillSheet();fill();stats();dl();dgMark();if(foc){const el=document.querySelector(`tr[data-id="${foc}"] input`);if(el){el.focus();foc=null}}}
 function fill(){$("#ft").innerHTML='<option value="">Усі типи</option>'+S.lists.types.map(v=>`<option>${esc(v)}</option>`).join("");$("#ft").value=F.t;
 $("#fs").innerHTML='<option value="">Усі статуси</option>'+S.lists.statuses.map(v=>`<option>${esc(v)}</option>`).join("");$("#fs").value=F.s}
-function dl(){$("#names").innerHTML=[...new Set(S.rows.map(r=>r.name).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}
+function dl(){$("#names").innerHTML=[...new Set(S.rows.map(r=>r.name).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
+$("#eqs").innerHTML=[...new Set(S.rows.filter(r=>isEq(r.type)).map(r=>(r.eq||"").trim()).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}
 function stats(){const RR=S.rows.filter(r=>rm(r)==CR),n=RR.length,b=RR.filter(r=>ex(r)=="bad").length,s=RR.filter(r=>ex(r)=="soon").length;
 const ch=(k,c,t,v)=>(v||F.e==k)?`<button class="chip ${c}${F.e==k?" on":""}" data-ex="${k}" aria-pressed="${F.e==k}">${t} <b>${v}</b></button>`:"";
 $("#st").innerHTML=`<span class="chip">Усього позицій <b>${n}</b></span>`+ch("bad","bad","Прострочено",b)+ch("soon","soon","Закінчується за 90 днів",s)+(F.e?`<button class="chip" data-ex="${F.e}">Показати все ✕</button>`:"")}
-const P=$("#pop"),RMN=$("#rmenu");let pcb=null,pedf=null;const closeRm=()=>{RMN.hidden=true};
+const P=$("#pop"),RMN=$("#rmenu");let pcb=null,pedf=null,peq=null;const closeRm=()=>{RMN.hidden=true};
 function pop(a,o){const rc=a.getBoundingClientRect(),f=o.fmt||(x=>x);
 P.innerHTML=o.date?`<div class="dr"><input id="pt" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="дд.мм.рррр" value="${o.cur?fd(o.cur):""}"><button class="pb s" id="pok">OK</button></div><div id="pdx"></div><div class="dh">або оберіть у календарі</div><input type="date" id="pd" value="${o.cur||""}"><button class="po" data-v="" style="margin-top:6px">н/в (без дати)</button>`
-:o.opts.map(v=>`<div class="pr"><button class="po${v==o.cur?" on":""}" data-v="${esc(v)}">${esc(f(v))}</button>${o.ed?`<button class="pe" data-e="${esc(v)}" aria-label="Редагувати">✎</button>`:""}</div>`).join("")+`<div class="pa"><input id="pn" placeholder="${esc(o.ph||"Нове значення…")}"><button id="pg" aria-label="Додати">+</button></div>`;
-P.hidden=false;pcb=o.pick;pedf=o.ed||null;
-P.style.left=Math.max(8,Math.min(rc.left+scrollX,innerWidth-P.offsetWidth-8))+"px";P.style.top=((rc.bottom+P.offsetHeight>innerHeight-8&&rc.top>P.offsetHeight?rc.top-P.offsetHeight-4:rc.bottom+4)+scrollY)+"px";if(o.date&&matchMedia("(hover:hover)").matches)$("#pt").focus({preventScroll:true})}
-const cl=()=>{P.hidden=true;pcb=null};
+:o.opts.map(v=>`<div class="pr"><button class="po${v==o.cur?" on":""}" data-v="${esc(v)}">${esc(f(v))}</button>${o.ed?`<button class="pe" data-e="${esc(v)}" aria-label="Редагувати">✎</button>`:""}</div>`).join("")+`<div class="pa"><input id="pn" placeholder="${esc(o.ph||"Нове значення…")}"><button id="pg" aria-label="Додати">+</button></div>`+(o.eq?`<div class="pq"><div class="dh">Для обладнання</div><div class="dr"><input id="pq" list="eqs" autocomplete="off" placeholder="Напр. хроматограф" value="${esc(o.eq.v)}"><button class="pb s" id="pqok" aria-label="Зберегти">✓</button></div></div>`:"");
+P.hidden=false;pcb=o.pick;pedf=o.ed||null;peq=o.eq?o.eq.id:null;
+P.style.left=Math.max(8,Math.min(rc.left+scrollX,innerWidth-P.offsetWidth-8))+"px";P.style.top=((rc.bottom+P.offsetHeight>innerHeight-8&&rc.top>P.offsetHeight?rc.top-P.offsetHeight-4:rc.bottom+4)+scrollY)+"px";if(o.date&&matchMedia("(hover:hover)").matches)$("#pt").focus({preventScroll:true});if(o.eq&&o.eq.focus)$("#pq").focus({preventScroll:true})}
+const cl=()=>{P.hidden=true;pcb=null;peq=null};
+function eqOk(){const i=$("#pq"),id=peq;if(!i||!id)return;const v=i.value.trim();cl();W(setDoc(rc(id),{eq:v},{merge:true}))}
 function addNew(){const i=$("#pn"),v=i&&i.value.trim();if(v){const c=pcb;cl();c(v)}}
-P.addEventListener("keydown",e=>{if(e.key!="Enter")return;const i=e.target;if(i.id=="pn")addNew();else if(i.id=="pt")dateOk();else if(i.classList&&i.classList.contains("pi"))i.closest(".pr").querySelector("[data-sv]").click()});
+P.addEventListener("keydown",e=>{if(e.key!="Enter")return;const i=e.target;if(i.id=="pn")addNew();else if(i.id=="pq")eqOk();else if(i.id=="pt")dateOk();else if(i.classList&&i.classList.contains("pi"))i.closest(".pr").querySelector("[data-sv]").click()});
 P.addEventListener("change",e=>{if(e.target.id=="pd"){const c=pcb;cl();c(e.target.value)}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){if(!P.hidden)cl();else if(!RMN.hidden)closeRm();else shClose()}});
 function dateOk(){const v=$("#pt").value.trim();let iso="";if(v){const m=v.match(/^(\d\d)\.(\d\d)\.(\d{4})$/),d=m&&new Date(+m[3],+m[2]-1,+m[1]);
@@ -234,16 +260,16 @@ if(t.id=="rg")addRoom()}
 RMN.addEventListener("keydown",e=>{if(e.key!="Enter")return;const i=e.target;if(i.id=="rn")addRoom();else if(i.classList.contains("ri"))saveRoom(i.closest(".pr"))});
 const upd=(id,o)=>W(setDoc(rc(id),o,{merge:true}));
 let UR=null,ut=null;
-function delRow(id){const r=byId(id);if(!r)return;const{id:_,...x}=r;UR={id,x};W(deleteDoc(rc(id)));showUndo()}
+function delRow(id){const r=byId(id);if(!r)return;if(SWO==id)SWO=null;const{id:_,...x}=r;UR={id,x};W(deleteDoc(rc(id)));showUndo()}
 function undoDel(){if(UR){W(setDoc(rc(UR.id),UR.x));UR=null}}
 function dupRow(id){const r=byId(id);if(!r)return;const{id:_,...x}=r;W(setDoc(rc(nid()),{...x,ord:x.ord+1e-4*(1+Math.random())}))}
 function addShelf(v){W(setDoc(doc(db,"rooms",CR),{shelves:arrayUnion(v)},{merge:true}))}
 const SH=$("#sh"),UD=$("#ud");
 const isM=()=>matchMedia("(max-width:760px)").matches;
 function showUndo(){UD.hidden=false;clearTimeout(ut);ut=setTimeout(()=>{UD.hidden=true;UR=null},7000)}
-function cardRow(r){return`<tr class="cd${r.id==A?" on":""}" data-id="${r.id}"><td colspan="10"><div class="card" data-card><div class="c1"><b class="cn">${esc(r.name)||"Без назви"}</b><span class="stt ${sc(r.status)}">${esc(r.status)}</span></div>
+function cardRow(r){return`<tr class="cd${r.id==A?" on":""}" data-id="${r.id}" data-sh="${esc(r.shelf)}"><td colspan="10"><div class="sw${r.id==SWO?" swp":""}"><div class="swb"><span></span><button class="swd" data-del>Видалити</button></div><div class="card" data-card${r.id==SWO?` style="transform:translateX(-${REV}px)"`:""}><div class="c1"><b class="cn">${esc(r.name)||"Без назви"}</b><span class="stt ${sc(r.status)}">${esc(r.status)}</span></div>
 <div class="c2 mut">${[r.type,r.lot,r.pack].filter(Boolean).map(esc).join(" · ")}</div>
-<div class="c3"><div class="qb"><button data-qm aria-label="Менше">−</button><span class="qv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span><button data-qp aria-label="Більше">+</button></div><span class="ex ${ex(r)}">${r.exp?"до "+fd(r.exp):""}</span></div></div></td></tr>`}
+<div class="c3"><div class="qb"><button data-qm aria-label="Менше">−</button><span class="qv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span><button data-qp aria-label="Більше">+</button></div><span class="ex ${ex(r)}">${r.exp?"до "+fd(r.exp):""}</span></div></div></div></td></tr>`}
 function openSheet(id){SH.dataset.open=id;SH.hidden=false;A=id;fillSheet()}
 function shClose(){SH.hidden=true;delete SH.dataset.open;delete SH.dataset.wait;SH.innerHTML="";setA(null)}
 function fillSheet(){const id=SH.dataset.open;if(!id||SH.hidden)return;const r=byId(id);
@@ -251,7 +277,7 @@ if(!r){if(SH.dataset.wait!=id)shClose();return}delete SH.dataset.wait;
 const o=SH.querySelector(".sp"),st=o?o.scrollTop:0;
 SH.innerHTML=`<div class="sp" data-id="${r.id}"><div class="hd"><b>Позиція</b><button class="btn p" data-shx>Готово</button></div>
 <div class="fl"><span>Назва</span><input data-f="name" list="names" value="${esc(r.name)}" placeholder="Назва" autocomplete="off"></div>
-<div class="g2"><div class="fl"><span>Тип</span>${pk(r,"type",r.type)}</div><div class="fl"><span>Полиця</span>${pk(r,"shelf",shL(r.shelf))}</div></div>
+<div class="g2"><div class="fl"><span>Тип</span>${tpk(r)}</div><div class="fl"><span>Полиця</span>${pk(r,"shelf",shL(r.shelf))}</div></div>
 <div class="fl"><span>Номер серії</span><input data-f="lot" value="${esc(r.lot)}" placeholder="н/в" autocomplete="off"></div>
 <div class="fl"><span>Тара зберігання</span>${pk(r,"pack",r.pack)}</div>
 <div class="fl"><span>Статус</span>${pk(r,"status",r.status)}</div>
@@ -265,14 +291,14 @@ matchMedia("(max-width:760px)").addEventListener("change",()=>{shClose();render(
 function openPk(b){const r=byId(b.dataset.id),f=b.dataset.pk;
 if(f=="made"||f=="exp")return pop(b,{date:1,cur:r[f],pick:v=>W(setDoc(rc(r.id),{[f]:v},{merge:true}))});
 const L=S.lists[M[f]];
-pop(b,{opts:L,cur:r[f],fmt:f=="shelf"?shL:null,ed:EDIT.has(f)?f:null,pick:v=>{if(!L.includes(v))W(setDoc(f=="shelf"?doc(db,"rooms",CR):lc(),{[M[f]]:arrayUnion(v)},{merge:true}));W(setDoc(rc(r.id),{[f]:v},{merge:true}))}})}
+pop(b,{opts:L,cur:r[f],fmt:f=="shelf"?shL:null,ed:EDIT.has(f)?f:null,eq:f=="type"&&isEq(r.type)?{id:r.id,v:r.eq||"",focus:b.dataset.eqf}:null,pick:v=>{if(!L.includes(v))W(setDoc(f=="shelf"?doc(db,"rooms",CR):lc(),{[M[f]]:arrayUnion(v)},{merge:true}));W(setDoc(rc(r.id),{[f]:v},{merge:true}));if(f=="type"&&isEq(v)&&v!=r.type&&!r.eq)setTimeout(()=>{const nb=document.querySelector(`[data-pk="type"][data-id="${r.id}"]`);if(nb&&nb.isConnected){nb.dataset.eqf=1;openPk(nb);delete nb.dataset.eqf}},250)}})}
 function addRow(sh){F={q:"",t:"",s:"",e:""};C.delete(CR+"|"+sh);svc();$("#q").value="";const id=nid();foc=id;
 W(setDoc(rc(id),{shelf:sh,type:S.lists.types[0]||"",name:"",lot:"",pack:"",status:S.lists.statuses[0]||"",qty:null,unit:S.lists.units[0]||"",made:"",exp:"",ord:Date.now(),room:CR}));if(isM()){SH.dataset.wait=id;openSheet(id)}render()}
 function setA(id){A=id;document.querySelectorAll("#tb tr.on").forEach(x=>x.classList.remove("on"));if(id){const t=document.querySelector(`#tb tr[data-id="${id}"]`);if(t)t.classList.add("on")}}
 $("#tb").addEventListener("focusin",e=>{const tr=e.target.closest("tr[data-id]");if(tr)setA(tr.dataset.id)});
 document.addEventListener("click",e=>{const t=e.target;const tr0=t.closest("#tb tr[data-id]");if(tr0)setA(tr0.dataset.id);else if(!P.contains(t)&&!t.closest("button"))setA(null);
 if(RMN.contains(t)){roomClick(t);return}
-if(P.contains(t)){if(t.id=="pok")return dateOk();
+if(P.contains(t)){if(t.id=="pok")return dateOk();if(t.closest("#pqok"))return eqOk();
 const e1=t.closest(".pe");if(e1){const row=e1.closest(".pr"),v=e1.dataset.e;row.className="pr ed";row.innerHTML=`<input class="pi" data-o="${esc(v)}" value="${esc(v)}"><button class="pb s" data-sv aria-label="Зберегти">✓</button><button class="pb d" data-rm>Видалити</button>`;row.querySelector("input").focus();return}
 const s1=t.closest("[data-sv]"),r1=t.closest("[data-rm]");if(s1||r1){const row=(s1||r1).closest(".pr"),inp=row.querySelector("input"),old=inp.dataset.o,nv=inp.value.trim(),f=pedf;cl();if(r1)delOpt(f,old);else renOpt(f,old,nv);return}
 const b=t.closest(".po");if(b){const c=pcb;cl();c(b.dataset.v)}else if(t.id=="pg")addNew();return}
@@ -298,6 +324,68 @@ else{b.classList.add("arm");b.textContent="Видалити?";setTimeout(()=>{b.
 document.addEventListener("change",e=>{const i=e.target,f=i.dataset.f;if(!f)return;const r=byId(i.closest("[data-id]").dataset.id);let v=i.value.trim();
 if(f=="qty"){v=v?parseFloat(v.replace(",",".")):null;if(isNaN(v))v=null;i.value=fq(v)}
 r[f]=v;W(setDoc(rc(r.id),{[f]:v},{merge:true}));stats();dl()});
+/* Перетягування між полицями */
+let DG=null,noClick=0;
+const shOf=el=>{const t=el&&el.closest?el.closest("#tb tr[data-sh]"):null;return t?t.dataset.sh:null};
+function dgMark(){document.querySelectorAll("#tb .dgo,#tb .dgt").forEach(x=>x.classList.remove("dgo","dgt"));if(!DG)return;
+const o=document.querySelector(`#tb tr[data-id="${DG.id}"]`);if(o)o.classList.add("dgo");
+if(DG.to!=DG.from)document.querySelectorAll(`#tb tr[data-sh="${CSS.escape(DG.to)}"]`).forEach(x=>x.classList.add("dgt"))}
+function dgPos(){const{g,x,y}=DG;g.style.transform=DG.touch?`translate(${x-40}px,${y-78}px)`:`translate(${x+14}px,${y+14}px)`;
+const to=shOf(document.elementFromPoint(x,y));DG.to=to==null?DG.from:to;
+g.querySelector("span").textContent=DG.to!=DG.from?"→ "+shL(DG.to):"Перетягніть на іншу полицю";dgMark()}
+function dgLoop(){if(!DG)return;const m=72,bot=innerHeight-(isM()?80:0);let d=0;
+if(DG.y<m)d=-(m-DG.y)/4;else if(DG.y>bot-m)d=(DG.y-(bot-m))/4;if(d){scrollBy(0,d);dgPos()}DG.raf=requestAnimationFrame(dgLoop)}
+function dgMove(e){if(!DG||e.pointerId!=DG.pid)return;e.preventDefault();DG.x=e.clientX;DG.y=e.clientY;dgPos()}
+function dgStop(){if(!DG)return;cancelAnimationFrame(DG.raf);DG.g.remove();DG=null;document.documentElement.classList.remove("dragging");
+removeEventListener("pointermove",dgMove);removeEventListener("pointerup",dgEnd);removeEventListener("pointercancel",dgStop);dgMark();noClick=Date.now()}
+function dgEnd(e){if(!DG||e.pointerId!=DG.pid)return;const{id,from,to}=DG;dgStop();
+if(to!=from&&byId(id)){upd(id,{shelf:to});C.delete(CR+"|"+to);svc();toast("Переміщено: "+shL(to))}}
+function dgStart(id,ev){const r=byId(id);if(!r)return;cl();closeRm();const a=document.activeElement;if(a&&a.blur)a.blur();
+const g=document.createElement("div");g.className="dgg";g.innerHTML=`<b>${esc(r.name)||"Без назви"}</b><span></span>`;document.body.append(g);
+DG={id,pid:ev.pid,touch:ev.touch,from:r.shelf,to:r.shelf,g,x:ev.x,y:ev.y,raf:0};document.documentElement.classList.add("dragging");
+try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+addEventListener("pointermove",dgMove,{passive:false});addEventListener("pointerup",dgEnd);addEventListener("pointercancel",dgStop);dgPos();dgLoop()}
+$("#tb").addEventListener("pointerdown",e=>{if(DG||e.button>0||!e.isPrimary)return;const tr=e.target.closest("tr[data-id]");if(!tr)return;
+if(e.target.tagName=="INPUT"&&e.target==document.activeElement)return;
+const st={id:tr.dataset.id,pid:e.pointerId,touch:e.pointerType!="mouse",x:e.clientX,y:e.clientY};let tm=0;
+const mv=v=>{if(v.pointerId!=st.pid)return;st.lx=v.clientX;st.ly=v.clientY;if(Math.hypot(v.clientX-st.x,v.clientY-st.y)>8)stop()};
+const stop=()=>{clearTimeout(tm);removeEventListener("pointermove",mv);removeEventListener("pointerup",stop);removeEventListener("pointercancel",stop)};
+addEventListener("pointermove",mv);addEventListener("pointerup",stop);addEventListener("pointercancel",stop);
+tm=setTimeout(()=>{stop();dgStart(st.id,{...st,x:st.lx??st.x,y:st.ly??st.y})},450)});
+$("#tb").addEventListener("touchmove",e=>{if(DG)e.preventDefault()},{passive:false});
+$("#tb").addEventListener("contextmenu",e=>{if(DG||Date.now()-noClick<600||e.target.closest(".card"))e.preventDefault()});
+document.addEventListener("click",e=>{if(Date.now()-noClick<400){e.stopPropagation();e.preventDefault()}},true);
+addEventListener("keydown",e=>{if(e.key=="Escape"&&DG)dgStop()});
+/* Свайп вліво для видалення (мобільна версія) */
+let SW=null,SWO=null;const REV=104;
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function swSet(card,x,anim){card.style.transition=anim?"transform .22s ease":"none";card.style.transform=x?`translateX(${x}px)`:""}
+function swArm(s,on){clearTimeout(s.tm);clearInterval(s.iv);s.arm=on;s.bg.classList.toggle("arm",on);if(!on)return;
+vib(20);let n=3;const sp=s.bg.querySelector("span"),t=()=>sp.textContent=`Видалення через ${n}…`;t();
+s.iv=setInterval(()=>{n--;if(n>0)t()},1000);s.tm=setTimeout(()=>swDel(s),3000)}
+function swOff(){SW=null;removeEventListener("pointermove",swMove);removeEventListener("pointerup",swUp);removeEventListener("pointercancel",swCancel)}
+function swClose(id,anim){SWO=null;const c=document.querySelector(`#tb tr[data-id="${id}"] .card`);if(c){swSet(c,0,anim);setTimeout(()=>{if(SWO!=id)c.closest(".sw").classList.remove("swp")},anim?230:0)}}
+function swDel(s){s.del=1;clearInterval(s.iv);vib([20,40,20]);swSet(s.card,-s.w-24,1);SWO=null;setTimeout(()=>delRow(s.id),220)}
+function swMove(e){const s=SW;if(!s||e.pointerId!=s.pid||s.del)return;const dx=e.clientX-s.x0,dy=e.clientY-s.y0;
+if(!s.mode){if(Math.hypot(dx,dy)<10)return;if(DG||Math.abs(dx)<Math.abs(dy)*1.2||(dx>0&&!s.base))return swCancel();
+s.mode=1;s.w=s.card.offsetWidth;s.card.closest(".sw").classList.add("swp")}
+const x=Math.min(0,s.base+dx);s.x=x;swSet(s.card,x);const far=-x>s.w*.5;if(far!=!!s.arm)swArm(s,far)}
+function swUp(e){const s=SW;if(!s||e.pointerId!=s.pid)return;swOff();
+if(!s.mode){if(s.base){swClose(s.id,1);noClick=Date.now()}return}
+noClick=Date.now();if(s.del)return;swArm(s,false);const open=-s.x>REV*.6;
+if(open){SWO=s.id;swSet(s.card,-REV,1)}else swClose(s.id,1)}
+function swCancel(){const s=SW;if(!s)return;swOff();if(s.mode&&!s.del){swArm(s,false);s.base?swSet(s.card,-REV,1):swClose(s.id,1)}}
+$("#tb").addEventListener("pointerdown",e=>{if(!isM()||DG||SW||!e.isPrimary)return;const card=e.target.closest(".card");if(!card)return;
+const id=card.closest("tr").dataset.id;SW={id,card,bg:card.previousElementSibling,pid:e.pointerId,x0:e.clientX,y0:e.clientY,base:SWO==id?-REV:0,mode:0,x:0};
+addEventListener("pointermove",swMove);addEventListener("pointerup",swUp);addEventListener("pointercancel",swCancel)});
+document.addEventListener("pointerdown",e=>{noClick=0;if(SWO&&!document.querySelector(`#tb tr[data-id="${SWO}"] .sw`))SWO=null;if(SWO&&!e.target.closest(`#tb tr[data-id="${SWO}"] .sw`)){swClose(SWO,1);noClick=Date.now()+300}},true);
+/* Статус зв'язку */
+let pW=false,fC=false,wasOff=!navigator.onLine;
+function net(){const on=navigator.onLine,el=$("#net");let c,t;
+if(!on){c="off";t="Офлайн"}else if(pW){c="sync";t="Синхронізація…"}else if(fC){c="sync";t="Підключення…"}else{c="on";t="Онлайн"}
+el.className="net "+c;el.querySelector("span").textContent=t;el.title=on?(pW?"Зміни відправляються в базу":""):"Зміни буде внесено після підключення";$("#offb").hidden=on;
+if(!on)wasOff=true;else if(wasOff&&!pW&&!fC){wasOff=false;toast("Зв’язок відновлено, усі зміни збережено")}}
+addEventListener("online",net);addEventListener("offline",()=>{net();toast("Немає зв’язку. Зміни буде внесено після підключення")});
 let sw=null,tt=null;const WK="sklad-w";
 function snowOn(){if(sw||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=document.createElement("canvas");c.id="snow";document.body.prepend(c);
 const x=c.getContext("2d"),dk=matchMedia("(prefers-color-scheme:dark)");let w=0,h=0,f=[],raf=0;
@@ -336,8 +424,8 @@ F.q=v;render()});
 $("#ft").addEventListener("change",e=>{F.t=e.target.value;render()});
 $("#fs").addEventListener("change",e=>{F.s=e.target.value;render()});
 $("#ex").onclick=()=>{const c=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-const h=["Полиця","Тип","Назва","Номер серії","Тара","Статус","Кількість","Дата консервування","Зберігати до"];
-const rs=S.rows.filter(r=>rm(r)==CR).map(r=>[r.shelf,r.type,r.name,r.lot||"н/в",r.pack,r.status,r.qty==null?"н/в":fq(r.qty)+" "+(r.unit||""),fd(r.made),fd(r.exp)]);
+const h=["Полиця","Тип","Назва","Номер серії","Тара","Статус","Кількість","Дата консервування","Зберігати до","Для обладнання"];
+const rs=S.rows.filter(r=>rm(r)==CR).map(r=>[r.shelf,r.type,r.name,r.lot||"н/в",r.pack,r.status,r.qty==null?"н/в":fq(r.qty)+" "+(r.unit||""),fd(r.made),fd(r.exp),r.eq||""]);
 const csv="\ufeff"+[h,...rs].map(a=>a.map(c).join(";")).join("\r\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="sklad-"+((S.rooms.find(x=>x.id==CR)||{}).name||"room")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
 $("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const tx=(await f.text()).replace(/^\ufeff/,"");
@@ -345,7 +433,7 @@ const rs=tx.split(/\r?\n/).filter(Boolean).slice(1).map(l=>{const a=[];let c="",
 const d2=v=>/^\d\d\.\d\d\.\d{4}$/.test(v)?v.split(".").reverse().join("-"):"";
 const b=writeBatch(db),add={shelves:[],types:[],packs:[],statuses:[],units:[]},K2={shelves:"shelf",types:"type",packs:"pack",statuses:"status",units:"unit"};let o=Date.now();
 for(const a of rs){const m=(a[6]||"").match(/^([\d.,]+)\s*(.*)$/);
-const r={shelf:a[0]||"",type:a[1]||"",name:a[2]||"",lot:a[3]=="н/в"?"":a[3]||"",pack:a[4]||"",status:a[5]||"",qty:m?parseFloat(m[1].replace(",",".")):null,unit:m?m[2]:"",made:d2(a[7]),exp:d2(a[8]),ord:o++,room:CR};
+const r={shelf:a[0]||"",type:a[1]||"",name:a[2]||"",lot:a[3]=="н/в"?"":a[3]||"",pack:a[4]||"",status:a[5]||"",qty:m?parseFloat(m[1].replace(",",".")):null,unit:m?m[2]:"",made:d2(a[7]),exp:d2(a[8]),eq:(a[9]||"").trim(),ord:o++,room:CR};
 b.set(doc(db,"rows",nid()),r);for(const k in K2)if(r[K2[k]])add[k].push(r[K2[k]])}
 const L={};for(const k in add)if(add[k].length)L[k]=arrayUnion(...new Set(add[k]));
 if(L.shelves){b.set(doc(db,"rooms",CR),{shelves:L.shelves},{merge:true});delete L.shelves}
@@ -359,6 +447,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.active
 function chkRoom(){if(roomMade||!rm_||!ls_||rm_.metadata.fromCache||ls_.metadata.fromCache||!rm_.empty)return;roomMade=true;
 W(setDoc(doc(db,"rooms","r1"),{name:"Кімната 1",ord:1,shelves:metaSh&&metaSh.length?metaSh:["1","2","3","Ніша"]}))}
 function start(){
+onSnapshot(collection(db,"rows"),{includeMetadataChanges:true},sn=>{pW=sn.metadata.hasPendingWrites;fC=sn.metadata.fromCache;net()},console.error);
 onSnapshot(collection(db,"rows"),sn=>{rs_=sn;S.rows=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);chk();rr()},console.error);
 onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists()){S.lists={...S.lists,...sn.data()};metaSh=sn.data().shelves}syncSh();chk();chkRoom();rr()},console.error);
 onSnapshot(collection(db,"rooms"),sn=>{rm_=sn;S.rooms=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);
@@ -366,6 +455,6 @@ if(S.rooms.length&&!S.rooms.some(r=>r.id==CR))CR=S.rooms[0].id;chkRoom();syncSh(
 onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#err").textContent=x.code=="auth/unauthorized-domain"?"Домен не дозволено в Firebase":"Невірний email або пароль"}};
 $("#out").onclick=()=>signOut(auth);
-render();
+render();net();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
