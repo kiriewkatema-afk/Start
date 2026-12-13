@@ -271,12 +271,13 @@ tr.dupr:not(.cd) td:first-child{box-shadow:inset 4px 0 0 #f0a640}tr.cd.dupr .car
 :root[data-ro] .qb button,:root[data-ro] .sp .ac,:root[data-ro] .chip.dupc,:root[data-ro] #bkp,:root[data-ro] .empty,:root[data-ro] #stp{display:none!important}
 :root[data-ro] .pk,:root[data-ro] .loc{pointer-events:none}:root[data-ro] .pk::after{display:none}:root[data-ro] .pk{padding-right:8px}
 :root[data-ro] .pk.secp:not(.on){display:none}:root[data-ro] td input{pointer-events:none}:root[data-ro] .sp input{background:transparent}
+.rob{display:grid;gap:8px}.robb{display:flex;gap:8px;flex-wrap:wrap}.robb .btn{min-height:34px;padding:4px 12px;font-size:13px;border-radius:999px}
 </style></head>
-<body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — ми надішлемо заявку адміністратору. Поки її розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
+<body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — відкриється ваша пошта з готовим листом-заявкою в підтримку. Надішліть його, а поки заявку розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
 <main>
 <div class="hdr"><h1>Складський облік</h1><span id="net" class="net on" role="status" aria-live="polite"><i></i><span>Онлайн</span></span><button class="hlp" id="supb" aria-label="Підтримка" title="Підтримка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.6"/><path d="M19 20a4 4 0 0 1-4 3h-2.5"/></svg></button><button class="hlp" id="hlp" aria-label="Як користуватися" title="Як користуватися">?</button></div>
 <p class="sub">Сировина, матеріали та розчини за полицями</p>
-<div id="rob" class="rob" hidden><b>Режим перегляду.</b> <span id="robt">Вашу заявку на реєстрацію надіслано.</span> Після підтвердження адміністратор надішле пароль, і ви зможете вносити зміни.</div>
+<div id="rob" class="rob" hidden><div><b>Режим перегляду.</b> <span id="robt">Заявку на реєстрацію сформовано.</span> Після того як адміністратор додасть вас до бази й надішле пароль, ви зможете вносити зміни.</div><div class="robb"><button class="btn" id="rres">Відкрити лист ще раз</button><button class="btn" id="rcpy">Скопіювати текст заявки</button></div></div>
 <div id="offb" class="offb" hidden><b>Немає зв’язку.</b> Можна працювати далі: зміни зберігаються на цьому пристрої й будуть внесені в базу одразу після підключення.</div>
 <div class="bar"><button class="btn p" id="rmb" aria-haspopup="true"><span id="rmn">Кімната 1</span> ▾</button></div>
 <div class="bar">
@@ -720,7 +721,7 @@ else if(t.closest("[data-in]")){instHide();try{localStorage.setItem("sklad-inst"
 /* Довідка */
 const HELP=`<div class="hd2" role="dialog" aria-modal="true" aria-labelledby="hlt"><button class="x" data-hx aria-label="Закрити">✕</button>
 <h2 id="hlt">Як користуватися</h2><p class="lead">Коротко про все, що вміє програма. Усі зміни зберігаються автоматично, кнопки «Зберегти» немає.</p>
-<h3>Реєстрація та перегляд</h3><p>Новий колега натискає на сторінці входу «Бажаю зареєструватися» і вводить email. Заявка надходить на пошту підтримки, а людина одразу бачить склад у режимі перегляду: шукати, фільтрувати й відкривати позиції можна, а змінювати, додавати, видаляти й експортувати — ні. Після підтвердження адміністратор створює обліковий запис і надсилає пароль.</p>
+<h3>Реєстрація та перегляд</h3><p>Новий колега натискає на сторінці входу «Бажаю зареєструватися» і вводить email. Відкривається її пошта з готовим листом-заявкою на адресу підтримки (як у чаті підтримки), а людина одразу бачить склад у режимі перегляду: шукати, фільтрувати й відкривати позиції можна, а змінювати, додавати, видаляти й експортувати — ні. Після підтвердження адміністратор створює обліковий запис і надсилає пароль.</p>
 <h3>Кімнати й полиці</h3><p>Позиції розкладені за кімнатами та полицями, як на складі. Кімнату обирають кнопкою «Кімната» вгорі; там же можна додати нову або перейменувати наявну (✎). «+ Полиця» додає полицю, «+ Додати позицію» створює позицію на ній. Стрілка ▾ біля назви полиці згортає її, а ⋯ дозволяє видалити полицю: порожню одразу, а з позиціями — перенісши їх на іншу полицю або разом з ними. Видалення можна скасувати протягом 7 секунд.</p>
 <h3>Заповнення позиції</h3><ul><li>Назву, номер серії та кількість вписуйте прямо в поле.</li>
 <li>Тип, тару, статус, одиницю, полицю та дати обирайте натисканням на них зі списку. Унизу списку можна додати нове значення, а ✎ біля пункту дозволяє перейменувати його (зміниться в усіх позиціях) або прибрати зі списку.</li>
@@ -965,24 +966,26 @@ onSnapshot(collection(db,"rows"),sn=>{rs_=sn;S.rows=sn.docs.map(d=>({...d.data()
 onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists()){S.lists={...S.lists,...sn.data()};metaSh=sn.data().shelves}syncSh();chk();chkRoom();rr()},console.error);
 onSnapshot(collection(db,"rooms"),sn=>{rm_=sn;S.rooms=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);
 if(S.rooms.length&&!S.rooms.some(r=>r.id==CR))CR=S.rooms[0].id;chkRoom();syncSh();rr();refRm()},console.error)}
-/* Пошта для заявок: якщо задано ключ Web3Forms — використовується він, інакше FormSubmit */
-const W3K="07cb7193-0963-42ff-903d-42996186f8c9";const RQ="https://formsubmit.co/ajax/c9ae570121df6bff2931106ee51d3146";
-function setRO(on){RO=on;document.documentElement.toggleAttribute("data-ro",on);$("#rob").hidden=!on;if(on){let m="";try{m=localStorage.getItem("sklad-req")||""}catch(e){}$("#robt").textContent=m?`Заявку від ${m} надіслано.`:"Ви увійшли як гість."}}
+
+function setRO(on){RO=on;document.documentElement.toggleAttribute("data-ro",on);$("#rob").hidden=!on;if(on){let m="";try{m=localStorage.getItem("sklad-req")||""}catch(e){}$("#robt").textContent=m?`Заявку від ${m} сформовано — переконайтеся, що лист надіслано.`:"Ви увійшли як гість.";$(".robb").hidden=!regLoad()}}
 onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u)setRO(!!u.isAnonymous);if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
 $("#regb").onclick=()=>{$("#lf").hidden=true;$("#rf").hidden=false;$("#rerr").textContent="";const v=$("#em").value.trim();if(v)$("#rem").value=v;$("#rem").focus()};
+$("#rres").onclick=()=>{const x=regLoad();if(x){regOpen(x);toast("Відкрито лист із заявкою")}};$("#rcpy").onclick=regCopy;
 $("#rback").onclick=()=>{$("#rf").hidden=true;$("#lf").hidden=false};
+/* Заявка на реєстрацію: лист зі своєї пошти, як у підтримці */
+function regMail(em,nm){const at=new Date().toLocaleString("uk-UA");
+return{subject:"[Склад] Заявка на реєстрацію: "+em,body:`Добрий день!\n\nПрошу надати мені доступ до програми «Складський облік».\n\nEmail для входу: ${em}\nІм’я та посада: ${nm||"—"}\nДата заявки: ${at}\nСторінка: ${location.href.split("#")[0]}\n\nДякую!`}}
+const regSave=x=>{try{localStorage.setItem("sklad-req-mail",JSON.stringify(x))}catch(_){}},regLoad=()=>{try{return JSON.parse(localStorage.getItem("sklad-req-mail")||"null")}catch(_){return null}};
+const regOpen=x=>{location.href=`mailto:${SUP}?subject=${encodeURIComponent(x.subject)}&body=${encodeURIComponent(x.body)}`};
+async function regCopy(){const x=regLoad();if(!x)return;try{await navigator.clipboard.writeText(`Кому: ${SUP}\nТема: ${x.subject}\n\n${x.body}`);toast("Текст заявки скопійовано — вставте його в лист на "+SUP)}catch(_){toast("Не вдалося скопіювати. Напишіть на "+SUP)}}
 $("#rf").onsubmit=async e=>{e.preventDefault();const em=$("#rem").value.trim(),nm=$("#rnm").value.trim(),go=$("#rgo");$("#rerr").textContent="";
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("#rerr").textContent="Перевірте email";return}
-go.disabled=true;go.textContent="Надсилаємо…";
-try{await signInAnonymously(auth)}catch(x){go.disabled=false;go.textContent="Надіслати заявку й переглянути";$("#rerr").textContent=x.code=="auth/admin-restricted-operation"||x.code=="auth/operation-not-allowed"?"Гостьовий перегляд вимкнено. Зверніться на "+SUP:"Не вдалося під’єднатися. Перевірте інтернет.";return}
-const at=new Date().toLocaleString("uk-UA");try{localStorage.setItem("sklad-req",em)}catch(_){}
-let mail="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
-const F0={email:em,"Ім’я та посада":nm||"—","Час заявки":at,"Сторінка":location.href.split("#")[0]};
-const rs=await fetch(W3K?"https://api.web3forms.com/submit":RQ,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(W3K?{access_key:W3K,subject:"Нова заявка на реєстрацію — Складський облік",from_name:"Складський облік",...F0}:{_subject:"Нова заявка на реєстрацію — Складський облік",_template:"table",_captcha:"false",...F0})});
-clearTimeout(tm);const j=await rs.json().catch(()=>({}));mail=`HTTP ${rs.status}: ${j.message||(j.success?"надіслано":"без відповіді")}`}catch(err){mail="Помилка: "+(err.name=="AbortError"?"немає відповіді за 9 с":err.message)}
-mail=(W3K?"Web3Forms ":"FormSubmit ")+mail;console.info(mail);
-W(setDoc(doc(db,"requests",nid()),{email:em,name:nm,t:Date.now(),uid:(auth.currentUser||{}).uid||"",ua:navigator.userAgent.slice(0,200),mail}));
-setRO(true);toast("Заявку надіслано. Відкрито режим перегляду")};
+const x=regMail(em,nm);regSave(x);try{localStorage.setItem("sklad-req",em)}catch(_){}
+regOpen(x);
+go.disabled=true;go.textContent="Відкриваємо програму…";
+try{await signInAnonymously(auth)}catch(err){go.disabled=false;go.textContent="Надіслати заявку й переглянути";$("#rerr").textContent=err.code=="auth/admin-restricted-operation"||err.code=="auth/operation-not-allowed"?"Гостьовий перегляд вимкнено. Надішліть лист на "+SUP+" і дочекайтеся пароля.":"Лист відкрито. Програму не вдалося відкрити — перевірте інтернет.";return}
+W(setDoc(doc(db,"requests",nid()),{email:em,name:nm,t:Date.now(),uid:(auth.currentUser||{}).uid||"",ua:navigator.userAgent.slice(0,200),mail:"лист із пошти користувача (mailto)"}));
+setRO(true);toast("Відкрито лист із заявкою — перевірте його й натисніть «Надіслати»")};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#err").textContent=x.code=="auth/unauthorized-domain"?"Домен не дозволено в Firebase":"Невірний email або пароль"}};
 $("#out").onclick=()=>signOut(auth);
 setSC(SC);net();
