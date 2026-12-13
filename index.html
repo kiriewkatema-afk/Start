@@ -965,7 +965,8 @@ onSnapshot(collection(db,"rows"),sn=>{rs_=sn;S.rows=sn.docs.map(d=>({...d.data()
 onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists()){S.lists={...S.lists,...sn.data()};metaSh=sn.data().shelves}syncSh();chk();chkRoom();rr()},console.error);
 onSnapshot(collection(db,"rooms"),sn=>{rm_=sn;S.rooms=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);
 if(S.rooms.length&&!S.rooms.some(r=>r.id==CR))CR=S.rooms[0].id;chkRoom();syncSh();rr();refRm()},console.error)}
-const RQ="https://formsubmit.co/ajax/"+SUP;
+/* Пошта для заявок: якщо задано ключ Web3Forms — використовується він, інакше FormSubmit */
+const W3K="07cb7193-0963-42ff-903d-42996186f8c9";const RQ="https://formsubmit.co/ajax/c9ae570121df6bff2931106ee51d3146";
 function setRO(on){RO=on;document.documentElement.toggleAttribute("data-ro",on);$("#rob").hidden=!on;if(on){let m="";try{m=localStorage.getItem("sklad-req")||""}catch(e){}$("#robt").textContent=m?`Заявку від ${m} надіслано.`:"Ви увійшли як гість."}}
 onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u)setRO(!!u.isAnonymous);if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
 $("#regb").onclick=()=>{$("#lf").hidden=true;$("#rf").hidden=false;$("#rerr").textContent="";const v=$("#em").value.trim();if(v)$("#rem").value=v;$("#rem").focus()};
@@ -975,8 +976,12 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("#rerr").textContent="Переві�
 go.disabled=true;go.textContent="Надсилаємо…";
 try{await signInAnonymously(auth)}catch(x){go.disabled=false;go.textContent="Надіслати заявку й переглянути";$("#rerr").textContent=x.code=="auth/admin-restricted-operation"||x.code=="auth/operation-not-allowed"?"Гостьовий перегляд вимкнено. Зверніться на "+SUP:"Не вдалося під’єднатися. Перевірте інтернет.";return}
 const at=new Date().toLocaleString("uk-UA");try{localStorage.setItem("sklad-req",em)}catch(_){}
-W(setDoc(doc(db,"requests",nid()),{email:em,name:nm,t:Date.now(),uid:(auth.currentUser||{}).uid||"",ua:navigator.userAgent.slice(0,200)}));
-fetch(RQ,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Нова заявка на реєстрацію — Складський облік",_template:"table",email:em,"Ім’я та посада":nm||"—","Час заявки":at,"Сторінка":location.href.split("#")[0]})}).catch(err=>console.error(err));
+let mail="";try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
+const F0={email:em,"Ім’я та посада":nm||"—","Час заявки":at,"Сторінка":location.href.split("#")[0]};
+const rs=await fetch(W3K?"https://api.web3forms.com/submit":RQ,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(W3K?{access_key:W3K,subject:"Нова заявка на реєстрацію — Складський облік",from_name:"Складський облік",...F0}:{_subject:"Нова заявка на реєстрацію — Складський облік",_template:"table",_captcha:"false",...F0})});
+clearTimeout(tm);const j=await rs.json().catch(()=>({}));mail=`HTTP ${rs.status}: ${j.message||(j.success?"надіслано":"без відповіді")}`}catch(err){mail="Помилка: "+(err.name=="AbortError"?"немає відповіді за 9 с":err.message)}
+mail=(W3K?"Web3Forms ":"FormSubmit ")+mail;console.info(mail);
+W(setDoc(doc(db,"requests",nid()),{email:em,name:nm,t:Date.now(),uid:(auth.currentUser||{}).uid||"",ua:navigator.userAgent.slice(0,200),mail}));
 setRO(true);toast("Заявку надіслано. Відкрито режим перегляду")};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#err").textContent=x.code=="auth/unauthorized-domain"?"Домен не дозволено в Firebase":"Невірний email або пароль"}};
 $("#out").onclick=()=>signOut(auth);
