@@ -248,6 +248,21 @@ tr.gcl td{padding-bottom:12px!important}tr.gcl td::before{bottom:12px}}
 #inst .shi{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
 @media (max-width:760px){#inst{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px)*.45)}#inst .ia .btn{flex:1}}
 @media (prefers-reduced-motion:reduce){#inst{transition:none}}
+#ud .btn{color:var(--ink);background:var(--card);font-weight:600}
+.dupb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#8a4b00;background:#ffe9c7;border:1px solid #f3c47a;border-radius:999px;padding:1px 9px;margin-right:6px;white-space:nowrap;vertical-align:middle}
+.dupb.m{margin:4px 0 0;font-size:11px;width:max-content;display:flex}
+tr.dupr:not(.cd) td:first-child{box-shadow:inset 4px 0 0 #f0a640}tr.cd.dupr .card{box-shadow:0 0 0 2px #f3c47a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dupb{color:#ffcf85;background:#3a2a0e;border-color:#6b4a14}}
+:root[data-theme="dark"] .dupb{color:#ffcf85;background:#3a2a0e;border-color:#6b4a14}
+.chip.dupc{background:#ffe9c7;border-color:#f3c47a;color:#8a4b00}.chip.dupc b{color:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.dupc{background:#3a2a0e;border-color:#6b4a14;color:#ffcf85}:root:not([data-theme="light"]) .chip.dupc b{color:#ffcf85}}
+.exm{display:grid;gap:2px;max-width:340px}.exb{display:grid!important;gap:2px}.exb b{font-weight:600}.exb span{font-size:12px;color:var(--mut)}
+.exj{padding:6px 4px}.exj .dr{gap:6px}.exj input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.exi{font-size:12px;color:var(--mut);border-top:1px solid var(--line);margin-top:6px;padding:8px 10px 4px}
+.bkp{position:fixed;z-index:13;left:16px;bottom:16px;width:min(400px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-left:5px solid var(--wa);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:14px 16px;display:grid;gap:10px;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.bkp.on{opacity:1;transform:none}.bkp>div:first-child{display:grid;gap:2px;font-size:14px}.bkp b{font-size:15px}.bkp span{color:var(--mut)}.bkp .ia{display:flex;gap:8px;justify-content:flex-end}.bkp .btn{border-radius:12px;min-height:40px}
+@media (max-width:760px){.bkp{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px)*.45)}.bkp .btn{flex:1}}
+@media (prefers-reduced-motion:reduce){.bkp{transition:none}}
 </style></head>
 <body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div></form></div>
 <main>
@@ -261,7 +276,7 @@ tr.gcl td{padding-bottom:12px!important}tr.gcl td::before{bottom:12px}}
 <select id="ft" aria-label="Тип"></select>
 <select id="fs" aria-label="Статус"></select><select id="stp" aria-label="Крок кнопок ±" title="Крок кнопок ±"><option value="0.01">Крок ± 0,01</option><option value="0.05">Крок ± 0,05</option><option value="0.1">Крок ± 0,1</option><option value="0.5">Крок ± 0,5</option><option value="1">Крок ± 1</option></select>
 <button class="btn" id="padd">+ Полиця</button><button class="btn" id="tga">Згорнути все</button>
-<button class="btn" id="logb">Журнал</button><button class="btn" id="ex">Експорт CSV</button><label class="btn" for="imp" style="cursor:pointer">Імпорт CSV</label><input type="file" id="imp" accept=".csv,text/csv" hidden><button class="btn" id="out">Вийти</button>
+<button class="btn" id="logb">Журнал</button><button class="btn" id="ex" aria-haspopup="true">Експорт ▾</button><label class="btn" for="imp" style="cursor:pointer">Імпорт CSV</label><input type="file" id="imp" accept=".csv,text/csv" hidden><button class="btn" id="out">Вийти</button>
 </div>
 <div class="chips" id="st"></div>
 <div class="wrap"><table>
@@ -283,7 +298,7 @@ tr.gcl td{padding-bottom:12px!important}tr.gcl td::before{bottom:12px}}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,arrayUnion,writeBatch,query,orderBy,limit}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,arrayUnion,writeBatch,query,orderBy,limit,getDocs,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCXXYa8bh7b0skg_KWKt3h6679zFoMmT10",authDomain:"sclad-aebf3.firebaseapp.com",projectId:"sclad-aebf3",storageBucket:"sclad-aebf3.firebasestorage.app",messagingSenderId:"41738664834",appId:"1:41738664834:web:0f0673da7b134ed0852d9b"});
 const auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 const $=s=>document.querySelector(s);
@@ -334,7 +349,7 @@ const words=s=>String(s||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim(
 const forEq=q=>{const m=q.match(/^(для|for)\s+(.+)$/i);return m?words(m[2]):null};
 const eqHit=(r,qs)=>{if(!r.eq)return false;const ws=words(r.eq);return qs.every(q=>ws.some(w=>w.includes(q)||q.includes(w)&&w.length>=3))};
 const sc=s=>/^нов/i.test(s)?"ok":/консерв/i.test(s)?"in":"wa";
-const vis=r=>{const q=F.q.trim().toLowerCase(),fe=q&&forEq(q);return(SC=="a"||rm(r)==CR)&&(!F.t||r.type==F.t)&&(!F.s||r.status==F.s)&&(!F.e||ex(r)==F.e)&&(!q||(fe?eqHit(r,fe):[r.name,r.lot,r.pack,r.type,r.status,r.eq,r.sec?loc(r):""].join(" ").toLowerCase().includes(q)||eqHit(r,words(q))))};
+const vis=r=>{const q=F.q.trim().toLowerCase(),fe=q&&forEq(q);return(SC=="a"||rm(r)==CR)&&(!F.t||r.type==F.t)&&(!F.s||r.status==F.s)&&(!F.e||(F.e=="dup"?DUP.has(r.id):ex(r)==F.e))&&(!q||(fe?eqHit(r,fe):[r.name,r.lot,r.pack,r.type,r.status,r.eq,r.sec?loc(r):""].join(" ").toLowerCase().includes(q)||eqHit(r,words(q))))};
 function pk(r,f,txt,c){const e=!txt||txt=="н/в";return`<button class="pk ${c||""}" data-pk="${f}" data-id="${r.id}">${e?'<span class="mut">н/в</span>':esc(txt)}</button>`}
 const SV=b=>`<svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
 const IC=[
@@ -350,13 +365,13 @@ function tIcon(t,c){const k=tk(t);return`<span class="ti ${tcl(t)}${k<0?" ti0":"
 const miniIc=v=>{const k=tk(v);return k<0?"":`<span class="mi ${"t"+k}">${IC[k]}</span>`};
 function tpk(r){const e=isEq(r.type)&&r.eq,k=tk(r.type);return pk(r,"type",r.type,"tp "+tcl(r.type)+(e?" eqt":"")).replace(/^<button /,e?`<button title="Для: ${esc(r.eq)}" `:"<button ").replace(/(<button[^>]*>)/,"$1"+(k>=0?IC[k]:""))}
 function secB(r,c){return`<button class="pk secp${r.sec?" on":""}${c?" "+c:""}" data-pk="sec" data-id="${r.id}" title="Секція на полиці">${r.sec?esc(loc(r)):'<span class="mut">секція</span>'}</button>`}
-function row(r){const c=[r.id==A?"on":"",GCH.has(r.id)?"gc":"",GCL.has(r.id)?"gcl":""].join(" ").trim();return`<tr data-id="${r.id}" data-sh="${esc(r.shelf)}" data-rm="${esc(rm(r))}"${c?` class="${c}"`:""}><td class="lc2">${pk(r,"shelf",shL(r.shelf))}${secB(r)}</td><td class="tc">${tpk(r)}</td>
+function row(r){const c=[r.id==A?"on":"",DUP.has(r.id)?"dupr":"",GCH.has(r.id)?"gc":"",GCL.has(r.id)?"gcl":""].join(" ").trim();return`<tr data-id="${r.id}" data-sh="${esc(r.shelf)}" data-rm="${esc(rm(r))}"${c?` class="${c}"`:""}><td class="lc2">${pk(r,"shelf",shL(r.shelf))}${secB(r)}</td><td class="tc">${tpk(r)}</td>
 <td><input data-f="name" list="names" value="${esc(r.name)}" placeholder="Назва" style="min-width:190px"></td>
 <td><input data-f="lot" value="${esc(r.lot)}" placeholder="н/в"></td><td>${pk(r,"pack",r.pack)}</td>
 <td>${pk(r,"status",r.status,sc(r.status))}</td>
 <td class="q"><input data-f="qty" inputmode="decimal" value="${fq(r.qty)}" placeholder="н/в"> ${pk(r,"unit",r.unit)}</td>
 <td>${pk(r,"made",fd(r.made))}</td><td class="${ex(r)}">${pk(r,"exp",fd(r.exp))}</td>
-<td class="act"><button data-dup title="Дублювати">⧉</button><button data-del title="Видалити">✕</button></td></tr>`}
+<td class="act">${dupB(r)}<button data-dup title="Дублювати">⧉</button><button data-del title="Видалити">✕</button></td></tr>`}
 const shOfRoom=id=>id==CR?S.lists.shelves:((S.rooms.find(x=>x.id==id)||{}).shelves||[]);
 const scopeRooms=()=>SC=="a"?S.rooms.map(r=>r.id):[CR];
 const roomName=id=>(S.rooms.find(x=>x.id==id)||{}).name||"Кімната";
@@ -371,17 +386,25 @@ function gStat(L){const m=new Map();for(const r of L)if(r.status)m.set(r.status,
 return[...m].map(([k,v])=>`<span class="gst ${sc(k)}" title="${esc(k)}"><i></i>${v}</span>`).join("")}
 function gExp(L){const e=L.map(r=>r.exp).filter(Boolean).sort()[0];if(!e)return"";const b=L.filter(r=>ex(r)=="bad").length,c=e<T?"bad":e<=T90?"soon":"";
 return`<span class="ex ${c}">${b?`прострочено ${b}`:"найближче до "+fd(e)}</span>`}
+function gDup(L){const n=L.filter(r=>DUP.has(r.id)).length;return n?`<span class="dupb" title="${n} поз. у цій групі повністю збігаються">⚠ Дублі: ${n}</span>`:""}
 function grpHead(k,L,open){const r=L[0],secs=[...new Set(L.filter(x=>x.sec).map(loc))].join(", "),tot=gSum(L),a=`data-sh="${esc(r.shelf)}" data-rm="${esc(rm(r))}"`;
 if(isM())return`<tr class="gr${open?" open":""}" ${a}><td colspan="10"><button class="gcard ${tcl(r.type)}" data-gt="${esc(k)}" aria-expanded="${open}">
 <span class="c1">${tIcon(r.type)}<span class="cm"><b class="cn">${esc(r.name)}<span class="gx">× ${L.length}</span></b><span class="c2 mut">${[r.type,tot?"разом "+tot:"",secs].filter(Boolean).join(" · ")}</span></span><span class="gch">▾</span></span>
-<span class="c3"><span class="gsts">${gStat(L)}</span>${gExp(L)}</span></button></td></tr>`;
-return`<tr class="gr${open?" open":""}" ${a}><td colspan="10"><button class="grb" data-gt="${esc(k)}" aria-expanded="${open}"><span class="gch">▾</span>${tIcon(r.type,"sm")}<b>${esc(r.name)}</b><span class="gx">× ${L.length}</span>${tot?`<span class="gt">Разом ${tot}</span>`:""}${secs?`<span class="mut">${esc(secs)}</span>`:""}<span class="gsts">${gStat(L)}</span>${gExp(L)}</button></td></tr>`}
+<span class="c3"><span class="gsts">${gStat(L)}</span>${gExp(L)}${gDup(L)}</span></button></td></tr>`;
+return`<tr class="gr${open?" open":""}" ${a}><td colspan="10"><button class="grb" data-gt="${esc(k)}" aria-expanded="${open}"><span class="gch">▾</span>${tIcon(r.type,"sm")}<b>${esc(r.name)}</b><span class="gx">× ${L.length}</span>${tot?`<span class="gt">Разом ${tot}</span>`:""}${secs?`<span class="mut">${esc(secs)}</span>`:""}<span class="gsts">${gStat(L)}</span>${gExp(L)}${gDup(L)}</button></td></tr>`}
 function grpHtml(rs){const by=new Map();for(const r of rs){const k=gKey(r);if(!k)continue;if(!by.has(k))by.set(k,[]);by.get(k).push(r)}
 const done=new Set(),one=isM()?cardRow:row;let h="";
 for(const r of rs){const k=gKey(r),L=k&&by.get(k);if(!L||L.length<2){h+=one(r);continue}if(done.has(k))continue;done.add(k);
-const open=GX.has(k)||!!F.q.trim();h+=grpHead(k,L,open);if(open){L.forEach((x,i)=>{GCH.add(x.id);if(i==L.length-1)GCL.add(x.id)});h+=L.map(one).join("")}}
+const open=GX.has(k)||!!F.q.trim()||F.e=="dup";h+=grpHead(k,L,open);if(open){L.forEach((x,i)=>{GCH.add(x.id);if(i==L.length-1)GCL.add(x.id)});h+=L.map(one).join("")}}
 return h}
-function render(){GCH.clear();GCL.clear();const filt=F.q||F.t||F.s||F.e,all=SC=="a";let h="";if(GO){const g=byId(GO);if(g&&gKey(g)){GX.add(gKey(g));svg_()}}
+/* Повні дублікати */
+const DUP=new Map();let DUPN=null,dupQuiet=0;
+const dKey=r=>JSON.stringify([rm(r),r.shelf||"",r.sec||"",r.type||"",(r.name||"").trim(),(r.lot||"").trim(),r.pack||"",r.status||"",r.qty??null,r.unit||"",r.made||"",r.exp||"",(r.eq||"").trim()]);
+function dupScan(){DUP.clear();const by=new Map();for(const r of S.rows){if(!(r.name||"").trim())continue;const k=dKey(r);if(!by.has(k))by.set(k,[]);by.get(k).push(r.id)}
+for(const L of by.values())if(L.length>1)L.forEach(id=>DUP.set(id,L.length));
+if(!S.rows.length){DUPN=null;return}const n=DUP.size;if(DUPN!=null&&n>DUPN&&Date.now()>dupQuiet)toast("⚠ З’явився повний дубль: позиція збігається з іншою на 100%");DUPN=n}
+const dupB=(r,c)=>DUP.has(r.id)?`<span class="dupb${c?" "+c:""}" title="Ця позиція на 100% збігається ще з ${DUP.get(r.id)-1} поз. Змініть кількість, серію чи дату, або видаліть зайву.">⚠ Дубль</span>`:"";
+function render(){GCH.clear();GCL.clear();dupScan();const filt=F.q||F.t||F.s||F.e,all=SC=="a";let h="";if(GO){const g=byId(GO);if(g&&gKey(g)){GX.add(gKey(g));svg_()}}
 for(const rid of scopeRooms()){let rh="",rn=0;
 for(const sh of shOfRoom(rid)){const rs=S.rows.filter(r=>rm(r)==rid&&r.shelf==sh&&vis(r));rn+=rs.length;if(filt&&!rs.length)continue;
 const cl_=C.has(rid+"|"+sh)&&!filt,a=`data-sh="${esc(sh)}" data-rm="${esc(rid)}"`;
@@ -396,9 +419,9 @@ function fill(){$("#ft").innerHTML='<option value="">Усі типи</option>'+S
 $("#fs").innerHTML='<option value="">Усі статуси</option>'+S.lists.statuses.map(v=>`<option>${esc(v)}</option>`).join("");$("#fs").value=F.s}
 function dl(){$("#names").innerHTML=[...new Set(S.rows.map(r=>r.name).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
 $("#eqs").innerHTML=[...new Set(S.rows.filter(r=>isEq(r.type)).map(r=>(r.eq||"").trim()).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("")}
-function stats(){const RR=S.rows.filter(r=>SC=="a"||rm(r)==CR),n=RR.length,b=RR.filter(r=>ex(r)=="bad").length,s=RR.filter(r=>ex(r)=="soon").length;
+function stats(){const RR=S.rows.filter(r=>SC=="a"||rm(r)==CR),n=RR.length,b=RR.filter(r=>ex(r)=="bad").length,s=RR.filter(r=>ex(r)=="soon").length,dd=RR.filter(r=>DUP.has(r.id)).length;
 const ch=(k,c,t,v)=>(v||F.e==k)?`<button class="chip ${c}${F.e==k?" on":""}" data-ex="${k}" aria-pressed="${F.e==k}">${t} <b>${v}</b></button>`:"";
-$("#st").innerHTML=`<span class="chip">Усього позицій <b>${n}</b></span>`+ch("bad","bad","Прострочено",b)+ch("soon","soon","Закінчується за 90 днів",s)+(F.e?`<button class="chip" data-ex="${F.e}">Показати все ✕</button>`:"")}
+$("#st").innerHTML=`<span class="chip">Усього позицій <b>${n}</b></span>`+ch("bad","bad","Прострочено",b)+ch("soon","soon","Закінчується за 90 днів",s)+ch("dup","dupc","⚠ Повні дублікати",dd)+(F.e?`<button class="chip" data-ex="${F.e}">Показати все ✕</button>`:"")}
 const P=$("#pop"),RMN=$("#rmenu");let pcb=null,pedf=null,peq=null;const closeRm=()=>{RMN.hidden=true};
 function pop(a,o){const rc=a.getBoundingClientRect(),f=o.fmt||(x=>x);
 P.innerHTML=o.date?`<div class="dr"><input id="pt" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="дд.мм.рррр" value="${o.cur?fd(o.cur):""}"><button class="pb s" id="pok">OK</button></div><div id="pdx"></div><div class="dh">або оберіть у календарі</div><input type="date" id="pd" value="${o.cur||""}"><button class="po" data-v="" style="margin-top:6px">н/в (без дати)</button>`
@@ -467,7 +490,7 @@ for(const r of u.rows){if(n>=450){W(b.commit());b=writeBatch(db);n=0}u.moveTo?b.
 if(UR){W(setDoc(rc(UR.id),UR.x));lg("restore",{id:UR.id,...UR.x});UR=null}}
 let GO=null,GOt=0;
 function dupRow(id){const r=byId(id);if(!r)return;const{id:_,...x}=r,nw=nid();GO=nw;clearTimeout(GOt);GOt=setTimeout(()=>{GO=null},4000);
-W(setDoc(rc(nw),{...x,ord:x.ord+1e-4*(1+Math.random())}));lg("dup",{...x,id:nw});toast("Копію створено")}
+W(setDoc(rc(nw),{...x,ord:x.ord+1e-4*(1+Math.random())}));lg("dup",{...x,id:nw});dupQuiet=Date.now()+4000;toast("Копію створено. Поки це повний дубль — змініть кількість, серію чи дату")}
 function goNew(){if(!GO)return;const tr=document.querySelector(`#tb tr[data-id="${GO}"]`);if(!tr)return;GO=null;clearTimeout(GOt);setA(tr.dataset.id);
 tr.classList.remove("fl");void tr.offsetWidth;tr.classList.add("fl");setTimeout(()=>tr.classList.remove("fl"),1800);
 tr.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
@@ -475,7 +498,7 @@ function addShelf(v){W(setDoc(doc(db,"rooms",CR),{shelves:arrayUnion(v)},{merge:
 const SH=$("#sh"),UD=$("#ud");
 const isM=()=>matchMedia("(max-width:760px)").matches;
 function showUndo(t){UD.firstChild.nodeValue=(t||"Позицію видалено")+" ";UD.hidden=false;clearTimeout(ut);ut=setTimeout(()=>{UD.hidden=true;UR=null},7000)}
-function cardRow(r){return`<tr class="cd${r.id==A?" on":""}${GCH.has(r.id)?" gc":""}${GCL.has(r.id)?" gcl":""}" data-id="${r.id}" data-sh="${esc(r.shelf)}" data-rm="${esc(rm(r))}"><td colspan="10"><div class="sw${r.id==SWO?" swp":""}"><div class="swb"><span></span><button class="swd" data-del>Видалити</button></div><div class="card ${tcl(r.type)}" data-card${r.id==SWO?` style="transform:translateX(-${REV}px)"`:""}><button class="loc${r.sec?" on":""}" data-pk="sec" data-id="${r.id}" aria-label="Місце: ${esc(shL(r.shelf))}${r.sec?", секція "+esc(r.sec):""}. Змінити секцію">${esc(loc(r))}</button><div class="c1">${tIcon(r.type)}<div class="cm"><b class="cn">${esc(r.name)||"Без назви"}</b><div class="c2 mut">${[r.type,r.lot,r.pack].filter(Boolean).map(esc).join(" · ")}</div></div><span class="stt ${sc(r.status)}">${esc(r.status)}</span></div>
+function cardRow(r){return`<tr class="cd${r.id==A?" on":""}${DUP.has(r.id)?" dupr":""}${GCH.has(r.id)?" gc":""}${GCL.has(r.id)?" gcl":""}" data-id="${r.id}" data-sh="${esc(r.shelf)}" data-rm="${esc(rm(r))}"><td colspan="10"><div class="sw${r.id==SWO?" swp":""}"><div class="swb"><span></span><button class="swd" data-del>Видалити</button></div><div class="card ${tcl(r.type)}" data-card${r.id==SWO?` style="transform:translateX(-${REV}px)"`:""}><button class="loc${r.sec?" on":""}" data-pk="sec" data-id="${r.id}" aria-label="Місце: ${esc(shL(r.shelf))}${r.sec?", секція "+esc(r.sec):""}. Змінити секцію">${esc(loc(r))}</button><div class="c1">${tIcon(r.type)}<div class="cm"><b class="cn">${esc(r.name)||"Без назви"}</b>${dupB(r,"m")}<div class="c2 mut">${[r.type,r.lot,r.pack].filter(Boolean).map(esc).join(" · ")}</div></div><span class="stt ${sc(r.status)}">${esc(r.status)}</span></div>
 <div class="c3"><div class="qb"><button data-qm aria-label="Менше">−</button><span class="qv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span><button data-qp aria-label="Більше">+</button></div><span class="ex ${ex(r)}">${r.exp?"до "+fd(r.exp):""}</span></div></div></div></td></tr>`}
 const SPW=$("#spw"),SUP="sclad.support@gmail.com";
 function openSup(){SPW.hidden=false;$("#spn").textContent="";setTimeout(()=>$("#spm").focus({preventScroll:true}),50)}
@@ -518,7 +541,7 @@ function setA(id){A=id;document.querySelectorAll("#tb tr.on").forEach(x=>x.class
 $("#tb").addEventListener("focusin",e=>{const tr=e.target.closest("tr[data-id]");if(tr)setA(tr.dataset.id)});
 document.addEventListener("click",e=>{const t=e.target;const tr0=t.closest("#tb tr[data-id]");if(tr0)setA(tr0.dataset.id);else if(!P.contains(t)&&!t.closest("button"))setA(null);
 if(RMN.contains(t)){roomClick(t);return}
-if(P.contains(t)){const q0=t.closest(".shq");if(q0){const rid=q0.dataset.shr,sh=q0.dataset.shs,n=S.rows.filter(r=>rm(r)==rid&&r.shelf==sh).length;
+if(P.contains(t)){if(t.closest(".exm")){exAct(t);return}const q0=t.closest(".shq");if(q0){const rid=q0.dataset.shr,sh=q0.dataset.shs,n=S.rows.filter(r=>rm(r)==rid&&r.shelf==sh).length;
 if(t.closest("[data-shmv]")){const to=$("#shto").value;cl();delShelf(rid,sh,to);return}
 if(t.closest("[data-shd]")){if(!n){cl();delShelf(rid,sh);return}q0.querySelector("[data-shd]").outerHTML=`<div class="dh" style="margin:0;color:var(--bad)">Буде видалено ${n} поз. Продовжити?</div><div class="dr"><button class="pb d" data-shy>Так, видалити</button><button class="pb" data-shn>Ні</button></div>`;return}
 if(t.closest("[data-shy]")){cl();delShelf(rid,sh);return}if(t.closest("[data-shn]")){cl();return}return}
@@ -548,6 +571,7 @@ if(b.dataset.ex!=null){F.e=F.e==b.dataset.ex?"":b.dataset.ex;return render()}
 if(b.dataset.tg!=null){const k=(b.dataset.rm||CR)+"|"+b.dataset.tg;C.has(k)?C.delete(k):C.add(k);svc();return render()}
 if(b.id=="tga"){const ks=scopeRooms().flatMap(id=>shOfRoom(id).map(s=>id+"|"+s));if(ks.every(k=>C.has(k)))ks.forEach(k=>C.delete(k));else ks.forEach(k=>C.add(k));svc();return render()}
 if(b.dataset.shm!=null)return shMenu(b);
+if(b.id=="ex"){if(!P.hidden&&P.querySelector(".exm")){cl();return}return exMenu(b)}
 if(b.dataset.add!=null){if(b.dataset.rm&&b.dataset.rm!=CR)setRoom(b.dataset.rm);return addRow(b.dataset.add)}
 if(b.id=="padd")return pop(b,{opts:[],ph:"Назва нової полиці…",pick:v=>{if(!S.lists.shelves.includes(v))W(setDoc(doc(db,"rooms",CR),{shelves:arrayUnion(v)},{merge:true}))}});
 const tr=b.closest("tr");if(!tr||!tr.dataset.id)return;const id=tr.dataset.id;
@@ -556,7 +580,7 @@ else if(b.dataset.del!=null){if(b.classList.contains("arm")){W(deleteDoc(rc(id))
 else{b.classList.add("arm");b.textContent="Видалити?";setTimeout(()=>{b.classList.remove("arm");b.textContent="✕"},2500)}}});
 document.addEventListener("change",e=>{const i=e.target,f=i.dataset.f;if(!f)return;const r=byId(i.closest("[data-id]").dataset.id);let v=i.value.trim();
 if(f=="qty"){v=v?parseFloat(v.replace(",",".")):null;if(isNaN(v))v=null;i.value=fq(v)}
-const old=r[f];r[f]=v;W(setDoc(rc(r.id),{[f]:v},{merge:true}));lgF(r,f,old,v);stats();dl()});
+const old=r[f];r[f]=v;W(setDoc(rc(r.id),{[f]:v},{merge:true}));lgF(r,f,old,v);dupScan();stats();dl()});
 /* Перетягування між полицями */
 let DG=null,noClick=0;
 const shOf=el=>{const t=el&&el.closest?el.closest("#tb tr[data-sh]"):null;return t?(t.dataset.rm||CR)+"\n"+t.dataset.sh:null};
@@ -622,7 +646,7 @@ el.className="net "+c;el.querySelector("span").textContent=t;el.title=on?(pW?"З
 if(!on)wasOff=true;else if(wasOff&&!pW&&!fC){wasOff=false;toast("Зв’язок відновлено, усі зміни збережено")}}
 addEventListener("online",net);addEventListener("offline",()=>{net();toast("Немає зв’язку. Зміни буде внесено після підключення")});
 /* Журнал: перегляд */
-let LOG=[],logU=null,logErr="";
+let LOG=[],LOGF=[],logU=null,logErr="";
 const fv=(f,v,un)=>f=="qty"?(v===""||v==null?"н/в":fq(v)+(un?" "+un:"")):f=="made"||f=="exp"?fd(v):f=="shelf"?shL(v):f=="sec"?(v||"без секції"):(v===""||v==null?"—":String(v));
 function lgKind(e){if(e.a=="qty")return(+e.to||0)<(+e.fr||0)?"use":"fill";return e.a}
 const KL={add:["Додано","k-add"],dup:["Копія","k-add"],restore:["Відновлено","k-add"],import:["Імпорт","k-add"],use:["Використання","k-use"],fill:["Поповнення","k-add"],edit:["Зміна",""],move:["Переміщення","k-mv"],del:["Видалено","k-del"],delroom:["Видалено кімнату","k-del"],delshelf:["Видалено полицю","k-del"],rename:["Зміна списку",""]};
@@ -640,7 +664,7 @@ const tmL=t=>new Date(t).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-di
 function logList(){const o=$("#logp");if(!o)return;const q=$("#lgq").value.trim().toLowerCase(),ty=$("#lgt").value,rmO=$("#lgr").value;
 const nm=e=>{const r=e.id&&byId(e.id);return(r&&r.name)||e.n||""};
 const L=LOG.filter(e=>{const k=lgKind(e);if(ty&&!(ty==k||ty=="add"&&(k=="dup"||k=="restore"||k=="import"||k=="fill")||ty=="edit"&&k=="rename"||ty=="del"&&(k=="delroom"||k=="delshelf")))return false;
-if(rmO=="r"&&e.rm&&e.rm!=CR)return false;if(!q)return true;return[nm(e),e.u,e.fr,e.to,FL[e.f],roomName(e.rm)].join(" ").toLowerCase().includes(q)});
+if(rmO=="r"&&e.rm&&e.rm!=CR)return false;if(!q)return true;return[nm(e),e.u,e.fr,e.to,FL[e.f],roomName(e.rm)].join(" ").toLowerCase().includes(q)});LOGF=L;
 let h="",dl_="";for(const e of L){const d=dayL(e.t);if(d!=dl_){h+=`<div class="ld">${d}</div>`;dl_=d}const k=lgKind(e),[lab,cl]=KL[k]||[k,""],r=e.id&&byId(e.id),n=nm(e);
 const isRow=!["import","rename","delroom","delshelf"].includes(k);
 h+=`<div class="le"><time>${tmL(e.t)}</time><div><div class="l1"><span class="ab ${cl}">${lab}</span>${isRow?`<b>${esc(n)||'<span class="mut">Без назви</span>'}</b>`:""}</div>
@@ -649,14 +673,18 @@ $("#lgl").innerHTML=logErr?`<div class="lm">${esc(logErr)}</div>`:(h||`<div clas
 function logOpen(){if($("#logp"))return;const o=document.createElement("div");o.id="logp";
 o.innerHTML=`<div class="lw" role="dialog" aria-modal="true" aria-labelledby="lgh"><div class="lh"><h2 id="lgh">Журнал змін</h2><button class="x" data-lx aria-label="Закрити">✕</button>
 <div class="lc"><input id="lgq" type="search" autocomplete="off" placeholder="Пошук: назва, користувач, значення…" aria-label="Пошук у журналі"><select id="lgt" aria-label="Дія"><option value="">Усі дії</option><option value="add">Додавання</option><option value="use">Використання</option><option value="edit">Зміни</option><option value="move">Переміщення</option><option value="del">Видалення</option></select>
-<select id="lgr" aria-label="Кімната"><option value="a">Усі кімнати</option><option value="r">Лише відкрита кімната</option></select><button class="btn" data-lex>Експорт CSV</button></div></div><div class="ll" id="lgl"><div class="lm">Завантаження…</div></div></div>`;
+<select id="lgr" aria-label="Кімната"><option value="a">Усі кімнати</option><option value="r">Лише відкрита кімната</option></select><button class="btn" data-lex title="Записи, які зараз показані, у файл Excel">Експорт Excel</button></div></div><div class="ll" id="lgl"><div class="lm">Завантаження…</div></div></div>`;
 document.body.append(o);o.querySelector(".x").focus();
 const x=()=>{o.remove();removeEventListener("keydown",k,true);if(logU){logU();logU=null}},k=e=>{if(e.key=="Escape"){e.stopPropagation();x()}};
 o.addEventListener("click",e=>{e.stopPropagation();const t=e.target;if(t==o||t.closest("[data-lx]"))return x();
 const g=t.closest("[data-lgo]");if(g){const r=byId(g.dataset.lgo);x();if(r){F={q:"",t:"",s:"",e:""};$("#q").value="";C.delete(rm(r)+"|"+r.shelf);svc();GO=r.id;if(rm(r)!=CR)goRoom(rm(r));else render()}return}
-if(t.closest("[data-lex]"))logCsv()});
+if(t.closest("[data-lex]"))logXlsx()});
 o.addEventListener("input",e=>{if(e.target.id=="lgq")logList()});o.addEventListener("change",e=>{if(e.target.tagName=="SELECT")logList()});addEventListener("keydown",k,true);
 logErr="";logU=onSnapshot(query(collection(db,"log"),orderBy("t","desc"),limit(500)),sn=>{LOG=sn.docs.map(d=>d.data());logList()},err=>{console.error(err);logErr="Не вдалося відкрити журнал. Перевірте зв’язок або правила доступу Firestore для колекції «log».";logList()})}
+function logXlsx(){if(!LOGF.length){toast("Немає записів для експорту");return}const q=$("#lgq").value.trim(),ty=$("#lgt"),rmO=$("#lgr").value,parts=[];
+if(q)parts.push(`пошук «${q}»`);if(ty.value)parts.push(ty.options[ty.selectedIndex].text.toLowerCase());if(rmO=="r")parts.push(`кімната «${roomName(CR)}»`);
+const a=new Date(Math.min(...LOGF.map(e=>e.t))),b=new Date(Math.max(...LOGF.map(e=>e.t))),ds=d=>`${pd2(d.getDate())}.${pd2(d.getMonth()+1)}.${d.getFullYear()}`;
+jBook(LOGF,`${ds(a)} — ${ds(b)}${parts.length?" · "+parts.join(" · "):""}`,`sklad-zhurnal-${dayS()}.xlsx`)}
 function logCsv(){const c=v=>`"${String(v??"").replace(/"/g,'""')}"`,tmp=document.createElement("div");
 const rs=LOG.map(e=>{const k=lgKind(e);tmp.innerHTML=lgText(e);return[new Date(e.t).toLocaleString("uk-UA"),e.u,(KL[k]||[k])[0],(e.id&&byId(e.id)&&byId(e.id).name)||e.n||"",roomName(e.rm),e.sh?shL(e.sh):"",tmp.textContent]});
 const csv="﻿"+[["Час","Користувач","Дія","Позиція","Кімната","Полиця","Деталі"],...rs].map(a=>a.map(c).join(";")).join("\r\n");
@@ -692,6 +720,7 @@ const HELP=`<div class="hd2" role="dialog" aria-modal="true" aria-labelledby="hl
 <li>Списки «Усі типи» та «Усі статуси» звужують таблицю.</li>
 <li>Позначки «Прострочено» та «Закінчується за 90 днів» показують кількість таких позицій; натисніть на позначку, щоб лишити тільки їх. Дати в таблиці теж підсвічуються червоним чи жовтим.</li></ul>
 <h3>Однакові позиції</h3><p>Якщо на полиці кілька позицій з однаковою назвою й типом, вони згортаються в одну картку з позначкою «× 4». На ній видно загальну кількість, секції, статуси й найближчий термін. Натисніть, щоб розгорнути й побачити кожну окремо; натисніть ще раз, щоб згорнути. Під час пошуку групи розгортаються самі.</p>
+<h3>Повні дублікати</h3><p>Якщо дві позиції збігаються на 100% — однакові кімната, полиця, секція, назва, серія, тара, статус, кількість і дати, — програма позначає їх «⚠ Дубль», показує позначку «Повні дублікати» з кількістю (натисніть, щоб побачити лише їх) і попереджає повідомленням. Змініть хоча б одне поле або видаліть зайву позицію.</p>
 <h3>Перенесення, копії, видалення</h3><ul><li>Щоб перенести позицію на іншу полицю, затисніть її на пів секунди й перетягніть. Полиця, куди вона впаде, підсвічується.</li>
 <li>⧉ створює копію одразу під оригіналом, і екран сам переходить до неї.</li>
 <li>✕ видаляє позицію. Протягом 7 секунд її можна повернути кнопкою «Скасувати» внизу.</li></ul>
@@ -700,9 +729,9 @@ const HELP=`<div class="hd2" role="dialog" aria-modal="true" aria-labelledby="hl
 <li>Потягніть картку вліво, щоб з’явилася кнопка «Видалити». Якщо потягнути сильно й утримати 3 секунди, картка видалиться сама.</li>
 <li>Унизу екрана завжди є «Пошук», «+ Додати» та вибір кімнати.</li></ul>
 <h3>Зв’язок з базою</h3><p>Мітка біля заголовка показує стан: «Онлайн» — усе збережено; «Синхронізація…» — зміни відправляються; «Офлайн» — інтернету немає. Без інтернету працювати можна: зміни зберігаються на пристрої й потраплять у базу, щойно з’явиться зв’язок. Дані спільні для всіх користувачів.</p>
-<h3>Журнал змін</h3><p>Кнопка «Журнал» показує, хто й коли додав, використав (зменшив кількість), змінив, перемістив або видалив позицію. Записи згруповані за днями; їх можна шукати й фільтрувати за дією чи кімнатою, а «Показати» переходить до самої позиції. Кілька натискань − / + поспіль записуються одним рядком.</p>
+<h3>Журнал змін</h3><p>Кнопка «Журнал» показує, хто й коли додав, використав (зменшив кількість), змінив, перемістив або видалив позицію. Записи згруповані за днями; їх можна шукати й фільтрувати за дією чи кімнатою, а «Показати» переходить до самої позиції. «Експорт Excel» зберігає показані записи у файл з аркушами «Журнал», «Використано» й «Користувачі»; журнал за будь-який період є в меню «Експорт ▾». Кілька натискань − / + поспіль записуються одним рядком.</p>
 <h3>Встановлення на телефон</h3><p>Програму можна встановити як застосунок з іконкою на головному екрані. На Android і в Chrome на комп’ютері з’явиться кнопка «Встановити». На iPhone натисніть «Поділитися» в Safari, потім «На екран „Додому“».</p>
-<h3>Резервна копія</h3><p>«Експорт CSV» зберігає позиції поточної кімнати у файл, який відкривається в Excel. «Імпорт CSV» додає позиції з такого файлу в поточну кімнату.</p></div>`;
+<h3>Експорт і резервна копія</h3><p>Кнопка «Експорт ▾» відкриває меню: <b>Excel — усі кімнати</b> (аркуш «Зведення», «Усі позиції» й окремий аркуш на кожну кімнату, з кольорами термінів і фільтрами); <b>CSV</b> — простий файл, який можна імпортувати назад; <b>Лише те, що на екрані</b> — поточний пошук і фільтри; звіт <b>«Що закінчується»</b>; <b>бланк інвентаризації</b> для друку чи PDF з колонкою «Фактично»; <b>журнал змін за період</b> з підсумком використання. Якщо резервну копію не робили понад тиждень, програма нагадає. «Імпорт CSV» розкладає позиції по кімнатах і пропускає ті, що вже є.</p></div>`;
 function helpOpen(){if($("#help"))return;const o=document.createElement("div");o.id="help";o.innerHTML=HELP;document.body.append(o);o.querySelector(".x").focus();
 const x=()=>{o.remove();removeEventListener("keydown",k,true);$("#hlp").focus()},k=e=>{if(e.key=="Escape"){e.stopPropagation();x()}};
 o.addEventListener("click",e=>{e.stopPropagation();if(e.target==o||e.target.closest("[data-hx]"))x()});addEventListener("keydown",k,true)}
@@ -744,22 +773,173 @@ if(g){e.target.value="";F.q="";e.target.blur();g();return render()}
 F.q=v;render()});
 $("#ft").addEventListener("change",e=>{F.t=e.target.value;render()});
 $("#fs").addEventListener("change",e=>{F.s=e.target.value;render()});
-$("#ex").onclick=()=>{const c=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-const h=["Полиця","Тип","Назва","Номер серії","Тара","Статус","Кількість","Дата консервування","Зберігати до","Для обладнання","Секція"];
-const rs=S.rows.filter(r=>rm(r)==CR).map(r=>[r.shelf,r.type,r.name,r.lot||"н/в",r.pack,r.status,r.qty==null?"н/в":fq(r.qty)+" "+(r.unit||""),fd(r.made),fd(r.exp),r.eq||"",r.sec||""]);
-const csv="\ufeff"+[h,...rs].map(a=>a.map(c).join(";")).join("\r\n");
-const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="sklad-"+((S.rooms.find(x=>x.id==CR)||{}).name||"room")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
-$("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const tx=(await f.text()).replace(/^\ufeff/,"");
-const rs=tx.split(/\r?\n/).filter(Boolean).slice(1).map(l=>{const a=[];let c="",q=0;for(const ch of l){if(ch=='"')q=!q;else if(ch==";"&&!q){a.push(c);c=""}else c+=ch}a.push(c);return a});
-const d2=v=>/^\d\d\.\d\d\.\d{4}$/.test(v)?v.split(".").reverse().join("-"):"";
-const b=writeBatch(db),add={shelves:[],types:[],packs:[],statuses:[],units:[]},K2={shelves:"shelf",types:"type",packs:"pack",statuses:"status",units:"unit"};let o=Date.now();
-for(const a of rs){const m=(a[6]||"").match(/^([\d.,]+)\s*(.*)$/);
-const r={shelf:a[0]||"",type:a[1]||"",name:a[2]||"",lot:a[3]=="н/в"?"":a[3]||"",pack:a[4]||"",status:a[5]||"",qty:m?parseFloat(m[1].replace(",",".")):null,unit:m?m[2]:"",made:d2(a[7]),exp:d2(a[8]),eq:(a[9]||"").trim(),sec:(a[10]||"").trim().toUpperCase(),ord:o++,room:CR};
-b.set(doc(db,"rows",nid()),r);for(const k in K2)if(r[K2[k]])add[k].push(r[K2[k]])}
-const L={};for(const k in add)if(add[k].length)L[k]=arrayUnion(...new Set(add[k]));
-if(L.shelves){b.set(doc(db,"rooms",CR),{shelves:L.shelves},{merge:true});delete L.shelves}
-if(Object.keys(L).length)b.set(lc(),L,{merge:true});
-W(b.commit());lg("import",null,{n:f.name,cnt:rs.length});e.target.value=""};
+/* Експорт CSV: усі кімнати */
+const CSVH=["Кімната","Полиця","Секція","Тип","Назва","Номер серії","Тара","Статус","Кількість","Одиниця","Дата консервування","Зберігати до","Термін","Для обладнання"];
+function csvAll(){const c=v=>`"${String(v??"").replace(/"/g,'""')}"`,now=new Date(),pd=n=>String(n).padStart(2,"0");
+const stamp=`${pd(now.getDate())}.${pd(now.getMonth()+1)}.${now.getFullYear()} ${pd(now.getHours())}:${pd(now.getMinutes())}`;
+const EXL={bad:"Прострочено",soon:"Закінчується ≤90 днів"},known=new Set(S.rooms.map(r=>r.id)),rooms=[...S.rooms];
+if(S.rows.some(r=>!known.has(rm(r))))rooms.push({id:"__",name:"Без кімнати"});
+const out=[["СКЛАДСЬКИЙ ОБЛІК — повний експорт"],["Створено: "+stamp+" · "+me()],[`Усього: ${S.rows.length} поз. у ${rooms.length} кімн.`],[]];
+for(const ro of rooms){const RS=S.rows.filter(r=>ro.id=="__"?!known.has(rm(r)):rm(r)==ro.id),sh=ro.id=="__"?[]:shOfRoom(ro.id),si=x=>{const i=sh.indexOf(x);return i<0?999:i};
+RS.sort((x,y)=>si(x.shelf)-si(y.shelf)||String(x.sec||"").localeCompare(String(y.sec||""))||x.ord-y.ord);
+const bd=RS.filter(r=>ex(r)=="bad").length;
+out.push([`■ ${ro.name}`,`${RS.length} поз.`,...(bd?[`прострочено: ${bd}`]:[])]);out.push(CSVH);
+for(const r of RS)out.push([ro.name,shL(r.shelf),r.sec||"",r.type,r.name,r.lot||"",r.pack,r.status,r.qty==null?"":fq(r.qty),r.unit||"",r.made?fd(r.made):"",r.exp?fd(r.exp):"",EXL[ex(r)]||"",r.eq||""]);
+if(!RS.length)out.push(["(порожньо)"]);out.push([])}
+const csv="﻿"+out.map(x=>x.map(c).join(";")).join("\r\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`sklad-povnyi-${now.getFullYear()}-${pd(now.getMonth()+1)}-${pd(now.getDate())}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
+markBackup();toast(`CSV: ${S.rows.length} поз. з ${rooms.length} кімн.`)}
+/* ===== Мінімальний генератор XLSX (без бібліотек, працює офлайн) ===== */
+const XL=(()=>{const T=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+const crc=b=>{let c=~0;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(~c)>>>0},en=new TextEncoder();
+const x=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+function zip(files){const P=[],C=[];let off=0;for(const f of files){const nb=en.encode(f.n),db=en.encode(f.d),c=crc(db),h=new DataView(new ArrayBuffer(30));
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+P.push(new Uint8Array(h.buffer),nb,db);const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,0x21,true);
+d.setUint32(16,c,true);d.setUint32(20,db.length,true);d.setUint32(24,db.length,true);d.setUint16(28,nb.length,true);d.setUint32(42,off,true);C.push(new Uint8Array(d.buffer),nb);off+=30+nb.length+db.length}
+const cs=C.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...P,...C,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+/* стилі: 0 звич., 1 заголовок, 2 шапка таблиці, 3 клітинка, 4 прострочено, 5 закінчується, 6 підзаголовок, 7 смуга кімнати, 8 жирна клітинка, 9 підсумок, 10 дубль */
+const STY=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF0F5C63"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF6B7C80"/><name val="Calibri"/></font><font><b/><sz val="13"/><color rgb="FF0F5C63"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>
+<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F5C63"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBE0DE"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF1C9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCECEC"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFE3BF"/></patternFill></fill></fills>
+<borders count="2"><border/><border><left style="thin"><color rgb="FFD0D8D6"/></left><right style="thin"><color rgb="FFD0D8D6"/></right><top style="thin"><color rgb="FFD0D8D6"/></top><bottom style="thin"><color rgb="FFD0D8D6"/></bottom></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf borderId="0" fillId="0" numFmtId="0" xfId="0" fontId="1" applyFont="1"/><xf numFmtId="0" xfId="0" fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf fillId="0" fontId="0" numFmtId="0" xfId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="0" numFmtId="0" xfId="0" fillId="3" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="0" numFmtId="0" xfId="0" fillId="4" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf borderId="0" fillId="0" numFmtId="0" xfId="0" fontId="3" applyFont="1"/><xf borderId="0" numFmtId="0" xfId="0" fontId="4" fillId="5" applyFont="1" applyFill="1"/><xf fillId="0" numFmtId="0" xfId="0" fontId="5" borderId="1" applyFont="1" applyBorder="1"/><xf numFmtId="0" xfId="0" fontId="5" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/><xf fontId="0" numFmtId="0" xfId="0" fillId="6" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+function sheet(sh){let xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+if(sh.freeze)xml+=`<sheetViews><sheetView workbookViewId="0"><pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`;
+if(sh.cols)xml+="<cols>"+sh.cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")+"</cols>";
+xml+="<sheetData>";sh.rows.forEach((row,ri)=>{if(!row)return;const st=row.s,cells=row.c||row;xml+=`<row r="${ri+1}"${row.h?` ht="${row.h}" customHeight="1"`:""}>`;
+cells.forEach((v,ci)=>{if(v==null||v==="")return;let s=st||0,val=v;if(typeof v=="object"){s=v.s??s;val=v.v}if(val==null||val==="")return;const r=col(ci)+(ri+1);
+xml+=typeof val=="number"&&isFinite(val)?`<c r="${r}" s="${s}"><v>${val}</v></c>`:`<c r="${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(val)}</t></is></c>`});xml+="</row>"});
+xml+="</sheetData>";if(sh.filter)xml+=`<autoFilter ref="${sh.filter}"/>`;if(sh.merge&&sh.merge.length)xml+=`<mergeCells count="${sh.merge.length}">`+sh.merge.map(m=>`<mergeCell ref="${m}"/>`).join("")+"</mergeCells>";
+return xml+'<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'}
+function book(sheets){const used=new Set();sheets.forEach((s,i)=>{let n=String(s.name||"Аркуш").replace(/[\[\]:*?\/\\]/g," ").slice(0,31).trim()||"Аркуш",b=n,k=2;while(used.has(n.toLowerCase()))n=(b.slice(0,27)+" ("+k+++")");used.add(n.toLowerCase());s.name=n});
+const F=[{n:"[Content_Types].xml",d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+"</Types>"},
+{n:"_rels/.rels",d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+{n:"xl/workbook.xml",d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${x(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")+"</sheets>"+
+(sheets.some(s=>s.filter)?"<definedNames>"+sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${x(s.name.replace(/'/g,"''"))}'!${s.filter.replace(/([A-Z]+)(\d+)/g,"$$$1$$$2")}</definedName>`:"").join("")+"</definedNames>":"")+"</workbook>"},
+{n:"xl/_rels/workbook.xml.rels",d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+{n:"xl/styles.xml",d:STY},...sheets.map((s,i)=>({n:`xl/worksheets/sheet${i+1}.xml`,d:sheet(s)}))];return zip(F)}
+return{book,col}})();
+
+/* ===== Експорт: меню й звіти ===== */
+const pd2=n=>String(n).padStart(2,"0"),nowS=()=>{const d=new Date();return`${pd2(d.getDate())}.${pd2(d.getMonth()+1)}.${d.getFullYear()} ${pd2(d.getHours())}:${pd2(d.getMinutes())}`},dayS=()=>{const d=new Date();return`${d.getFullYear()}-${pd2(d.getMonth()+1)}-${pd2(d.getDate())}`};
+function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+const EXL2={bad:"Прострочено",soon:"Закінчується ≤90 днів"},rowSt=r=>DUP.has(r.id)?10:ex(r)=="bad"?4:ex(r)=="soon"?5:3;
+const roomsAll=()=>{const known=new Set(S.rooms.map(r=>r.id)),L=[...S.rooms];if(S.rows.some(r=>!known.has(rm(r))))L.push({id:"__",name:"Без кімнати"});return{L,known}};
+function sortRows(RS,roomId){const sh=roomId=="__"?[]:shOfRoom(roomId),si=x=>{const i=sh.indexOf(x);return i<0?999:i};return RS.sort((x,y)=>si(x.shelf)-si(y.shelf)||String(x.sec||"").localeCompare(String(y.sec||""))||x.ord-y.ord)}
+const HX=["Полиця","Секція","Місце","Тип","Назва","Номер серії","Тара","Статус","Кількість","Одиниця","Дата консервування","Зберігати до","Термін","Для обладнання","Примітка"];
+const WX=[11,8,9,16,32,15,22,24,11,9,13,13,20,22,14];
+const rowX=r=>({s:rowSt(r),c:[shL(r.shelf),r.sec||"",loc(r),r.type,r.name,r.lot||"",r.pack,r.status,r.qty==null?"":+r.qty,r.unit||"",r.made?fd(r.made):"",r.exp?fd(r.exp):"",EXL2[ex(r)]||"",r.eq||"",DUP.has(r.id)?"Повний дубль":""]});
+function tableSheet(name,title,sub,RS,withRoom){const H=withRoom?["Кімната",...HX]:HX,Wd=withRoom?[16,...WX]:WX;
+const rows=[{s:1,c:[title],h:24},{s:6,c:[sub]},null,{s:2,c:H,h:30}];
+for(const r of RS){const o=rowX(r);if(withRoom)o.c.unshift(roomName(rm(r)));rows.push(o)}
+const last=rows.length,lc=XL.col(H.length-1);return{name,cols:Wd,rows,freeze:4,filter:RS.length?`A4:${lc}${last}`:null}}
+function legend(){return{s:6,c:["Кольори: червоний — прострочено, жовтий — закінчується за 90 днів, помаранчевий — повний дубль."]}}
+function xlsxAll(){dupScan();const{L,known}=roomsAll(),stamp=nowS();
+const sum=[{s:1,c:["Складський облік — повний експорт"],h:24},{s:6,c:[`Створено ${stamp} · ${me()}`]},null,{s:2,c:["Кімната","Позицій","Прострочено","Закінчується ≤90 днів","Повні дублікати","Полиць"],h:30}];
+let T=[0,0,0,0];const per=[];
+for(const ro of L){const RS=sortRows(S.rows.filter(r=>ro.id=="__"?!known.has(rm(r)):rm(r)==ro.id),ro.id);per.push([ro,RS]);
+const v=[RS.length,RS.filter(r=>ex(r)=="bad").length,RS.filter(r=>ex(r)=="soon").length,RS.filter(r=>DUP.has(r.id)).length];v.forEach((n,i)=>T[i]+=n);
+sum.push({s:3,c:[ro.name,...v,ro.id=="__"?0:shOfRoom(ro.id).length]})}
+sum.push({s:9,c:["Разом",...T,""]});sum.push(null);sum.push(legend());
+const sheets=[{name:"Зведення",cols:[26,12,14,22,17,10],rows:sum,freeze:4}];
+const all=per.flatMap(([ro,RS])=>RS);sheets.push(tableSheet("Усі позиції","Усі позиції",`${all.length} поз. · ${stamp}`,all,true));
+for(const[ro,RS]of per){const bd=RS.filter(r=>ex(r)=="bad").length;sheets.push(tableSheet(ro.name,ro.name,`${RS.length} поз.${bd?` · прострочено: ${bd}`:""} · ${stamp}`,RS,false))}
+saveBlob(XL.book(sheets),`sklad-${dayS()}.xlsx`);markBackup();toast(`Excel: ${S.rows.length} поз. з ${L.length} кімн.`)}
+function xlsxVisible(){dupScan();const RS=S.rows.filter(vis),parts=[];if(F.q)parts.push(`пошук «${F.q}»`);if(F.t)parts.push(`тип: ${F.t}`);if(F.s)parts.push(`статус: ${F.s}`);if(F.e)parts.push({bad:"прострочені",soon:"закінчуються",dup:"повні дублікати"}[F.e]);
+parts.push(SC=="a"?"усі кімнати":`кімната «${roomName(CR)}»`);const{L}=roomsAll(),order=new Map(L.map((r,i)=>[r.id,i]));
+RS.sort((a,b)=>(order.get(rm(a))??99)-(order.get(rm(b))??99));const byRoom=new Map();for(const r of RS){const k=rm(r);if(!byRoom.has(k))byRoom.set(k,[]);byRoom.get(k).push(r)}
+const sorted=[...byRoom].flatMap(([k,L2])=>sortRows(L2,k));
+if(!sorted.length){toast("На екрані немає позицій для експорту");return}
+saveBlob(XL.book([tableSheet("На екрані","Вибірка",`${parts.join(" · ")} · ${sorted.length} поз. · ${nowS()}`,sorted,true)]),`sklad-vybirka-${dayS()}.xlsx`);toast(`Експортовано ${sorted.length} поз. з екрана`)}
+function xlsxExpiring(){const day=s=>Math.round((new Date(s+"T00:00:00")-new Date(T+"T00:00:00"))/864e5);
+const RS=S.rows.filter(r=>ex(r)).sort((a,b)=>a.exp.localeCompare(b.exp));
+const rows=[{s:1,c:["Що закінчується"],h:24},{s:6,c:[`Прострочені та ті, що закінчуються за 90 днів · ${nowS()}`]},null,{s:2,c:["Стан","Днів залишилось","Зберігати до","Кімната","Місце","Назва","Номер серії","Тип","Кількість","Одиниця","Тара","Статус"],h:30}];
+for(const r of RS){const d=day(r.exp);rows.push({s:ex(r)=="bad"?4:5,c:[ex(r)=="bad"?"Прострочено":"Закінчується",d,fd(r.exp),roomName(rm(r)),loc(r),r.name,r.lot||"",r.type,r.qty==null?"":+r.qty,r.unit||"",r.pack,r.status]})}
+if(!RS.length)rows.push({s:3,c:["Немає прострочених і тих, що закінчуються. 👍"]});
+rows.push(null);rows.push({s:6,c:["Від’ємне число днів — скільки днів тому минув термін."]});
+saveBlob(XL.book([{name:"Що закінчується",cols:[15,12,13,18,9,32,15,16,11,9,22,24],rows,freeze:4,filter:RS.length?`A4:L${4+RS.length}`:null}]),`sklad-terminy-${dayS()}.xlsx`);toast(RS.length?`У звіті ${RS.length} поз.`:"Прострочених і тих, що закінчуються, немає")}
+function printInventory(){const{L,known}=roomsAll(),list=SC=="a"?L:L.filter(r=>r.id==CR),stamp=nowS();
+let h=`<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Інвентаризація ${stamp}</title><style>@page{size:A4 landscape;margin:12mm}body{font:11px/1.35 Arial,sans-serif;color:#111;margin:0}
+h1{font-size:18px;margin:0 0 2px}h2{font-size:14px;margin:14px 0 6px;padding:4px 8px;background:#dcecec}.sub{color:#555;margin-bottom:8px}table{width:100%;border-collapse:collapse;margin-bottom:6px}th,td{border:1px solid #999;padding:4px 5px;text-align:left;vertical-align:top}
+th{background:#0f5c63;color:#fff;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.f{width:80px}td.n{width:110px}.bad{background:#fbe0de}.soon{background:#fff1c9}tr,td{page-break-inside:avoid}.room{page-break-before:always}.room:first-of-type{page-break-before:auto}
+.sig{margin-top:18px;display:flex;gap:40px}.sig div{flex:1;border-top:1px solid #333;padding-top:3px;color:#555}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>`;
+for(const ro of list){const RS=sortRows(S.rows.filter(r=>ro.id=="__"?!known.has(rm(r)):rm(r)==ro.id),ro.id);
+h+=`<section class="room"><h1>Інвентаризація: ${esc(ro.name)}</h1><div class="sub">Сформовано ${stamp} · ${RS.length} поз.</div>`;
+const shs=[...new Set(RS.map(r=>r.shelf))];
+for(const sh of shs){h+=`<h2>${esc(shL(sh))}</h2><table><tr><th>Місце</th><th>Назва</th><th>Тип</th><th>Номер серії</th><th>Тара</th><th>Статус</th><th>Зберігати до</th><th>За обліком</th><th>Фактично</th><th>Примітка</th></tr>`;
+for(const r of RS.filter(x=>x.shelf==sh))h+=`<tr class="${ex(r)}"><td>${esc(loc(r))}</td><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${esc(r.lot)}</td><td>${esc(r.pack)}</td><td>${esc(r.status)}</td><td>${r.exp?fd(r.exp):""}</td><td>${r.qty==null?"":esc(fq(r.qty)+" "+(r.unit||""))}</td><td class="f"></td><td class="n"></td></tr>`;
+h+="</table>"}
+if(!RS.length)h+="<p>Порожньо.</p>";h+=`<div class="sig"><div>Перевірив (ПІБ, підпис)</div><div>Дата</div><div>Затвердив</div></div></section>`}
+h+="</body></html>";const fr=document.createElement("iframe");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.append(fr);
+const d=fr.contentDocument;d.open();d.write(h);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast("Друк недоступний у цьому браузері")}setTimeout(()=>fr.remove(),60000)},300);
+toast("Відкривається друк. Для PDF оберіть «Зберегти як PDF»")}
+async function xlsxJournal(from,to){const a=new Date(from+"T00:00:00").getTime(),b=new Date(to+"T23:59:59").getTime();if(!(a<=b)){toast("Перевірте дати періоду");return}
+toast("Завантаження журналу…");let L;try{const sn=await getDocs(query(collection(db,"log"),where("t",">=",a),where("t","<=",b),orderBy("t")));L=sn.docs.map(d=>d.data())}catch(e){console.error(e);toast("Не вдалося завантажити журнал (потрібен інтернет)");return}
+jBook(L,`Період ${fd(from)} — ${fd(to)}`,`sklad-zhurnal-${from}_${to}.xlsx`)}
+function jBook(L,per,fname){L=[...L].sort((a,b)=>a.t-b.t);const tmp=document.createElement("div"),txt=h=>{tmp.innerHTML=h;return tmp.textContent},nm=e=>{const r=e.id&&byId(e.id);return(r&&r.name)||e.n||""};
+const rows=[{s:1,c:["Журнал змін"],h:24},{s:6,c:[`${per} · ${L.length} записів · ${nowS()}`]},null,{s:2,c:["Дата","Час","Користувач","Дія","Позиція","Кімната","Полиця","Деталі"],h:30}];
+for(const e of L){const d=new Date(e.t),k=lgKind(e);rows.push({s:k=="del"||k=="delroom"||k=="delshelf"?4:k=="use"?5:3,c:[`${pd2(d.getDate())}.${pd2(d.getMonth()+1)}.${d.getFullYear()}`,`${pd2(d.getHours())}:${pd2(d.getMinutes())}`,String(e.u||"").split("@")[0],(KL[k]||[k])[0],nm(e),e.rm?roomName(e.rm):"",e.sh?shL(e.sh):"",txt(lgText(e))]})}
+const use=new Map();for(const e of L){if(lgKind(e)!="use")continue;const d=(+e.fr||0)-(+e.to||0);if(!(d>0))continue;const key=nm(e)+"\u0001"+(e.un||"");const o=use.get(key)||{n:nm(e),u:e.un||"",s:0,c:0,who:new Set()};o.s=Math.round((o.s+d)*1000)/1000;o.c++;o.who.add(String(e.u||"").split("@")[0]);use.set(key,o)}
+const ur=[{s:1,c:["Використано"],h:24},{s:6,c:[per]},null,{s:2,c:["Позиція","Використано","Одиниця","Разів","Хто брав"],h:30}];
+[...use.values()].sort((x,y)=>x.n.localeCompare(y.n)).forEach(o=>ur.push({s:3,c:[o.n,o.s,o.u,o.c,[...o.who].join(", ")]}));if(!use.size)ur.push({s:3,c:["За цей період кількість не зменшували"]});
+const who=new Map();for(const e of L){const u=String(e.u||"").split("@")[0];who.set(u,(who.get(u)||0)+1)}
+const wr=[{s:1,c:["Активність користувачів"],h:24},null,null,{s:2,c:["Користувач","Дій за період"],h:30},...[...who].sort((a,b)=>b[1]-a[1]).map(([u,n])=>({s:3,c:[u,n]}))];
+saveBlob(XL.book([{name:"Журнал",cols:[11,7,16,16,32,18,11,60],rows,freeze:4,filter:L.length?`A4:H${4+L.length}`:null},{name:"Використано",cols:[34,13,10,8,30],rows:ur,freeze:4},{name:"Користувачі",cols:[22,14],rows:wr,freeze:4}]),fname);toast(`Журнал: ${L.length} записів`)}
+/* резервна копія */
+let BK=null;const markBackup=()=>W(setDoc(doc(db,"meta","backup"),{t:Date.now(),u:me()}));
+const agoS=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?"сьогодні":d==1?"вчора":`${d} дн. тому`};
+function bkMaybe(){if($("#bkp")||!started||!BK)return;const t=BK.t||0;if(t&&Date.now()-t<7*864e5)return;try{if(Date.now()<+(localStorage.getItem("sklad-bk")||0))return}catch(e){}
+const o=document.createElement("div");o.id="bkp";o.className="bkp";o.setAttribute("role","status");
+o.innerHTML=`<div><b>${t?`Резервну копію робили ${agoS(t)}`:"Резервної копії ще не було"}</b><span>Збережіть усі дані в Excel — це займе секунду.</span></div><div class="ia"><button class="btn p" data-bky>Зберегти в Excel</button><button class="btn" data-bkn>Нагадати завтра</button></div>`;document.body.append(o);requestAnimationFrame(()=>o.classList.add("on"))}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#bkp"))return;e.stopPropagation();const o=$("#bkp");
+if(t.closest("[data-bky]")){xlsxAll();o.remove()}else if(t.closest("[data-bkn]")){try{localStorage.setItem("sklad-bk",Date.now()+864e5)}catch(_){}o.remove()}},true);
+function exMenu(a){const f=new Date(),from=`${f.getFullYear()}-${pd2(f.getMonth()+1)}-01`;
+P.innerHTML=`<div class="exm"><button class="po exb" data-xa="xlsx"><b>Excel — усі кімнати</b><span>Аркуш на кожну кімнату, зведення, кольори термінів</span></button>
+<button class="po exb" data-xa="csv"><b>CSV — усі кімнати</b><span>Простий файл, його можна імпортувати назад</span></button>
+<button class="po exb" data-xa="vis"><b>Лише те, що на екрані</b><span>Поточний пошук, фільтри й кімната → Excel</span></button>
+<button class="po exb" data-xa="exp"><b>Звіт «Що закінчується»</b><span>Прострочені й ≤90 днів, із кількістю днів</span></button>
+<button class="po exb" data-xa="inv"><b>Бланк інвентаризації</b><span>Друк або PDF з колонкою «Фактично»${SC=="a"?" · усі кімнати":" · відкрита кімната"}</span></button>
+<button class="po exb" data-xa="jr"><b>Журнал змін за період…</b><span>Записи, використання й активність → Excel</span></button>
+<div class="exj" hidden><div class="dr"><input type="date" id="jf" value="${from}" aria-label="Від"><input type="date" id="jt" value="${T}" aria-label="До"></div><button class="pb s" data-xa="jrgo" style="width:100%;margin-top:6px;padding:8px">Експортувати журнал</button></div>
+<div class="exi">${BK&&BK.t?`Остання резервна копія: ${agoS(BK.t)}${BK.u?" · "+esc(String(BK.u).split("@")[0]):""}`:"Резервної копії ще не було"}</div></div>`;
+P.hidden=false;pcb=null;placeP(a)}
+function exAct(t){const b=t.closest("[data-xa]");if(!b)return false;const k=b.dataset.xa;
+if(k=="jr"){P.querySelector(".exj").hidden=false;b.hidden=true;placeP($("#ex"));return true}
+if(k=="jrgo"){const f=$("#jf").value,to=$("#jt").value;cl();xlsxJournal(f,to);return true}
+cl();if(k=="xlsx")xlsxAll();else if(k=="csv")csvAll();else if(k=="vis")xlsxVisible();else if(k=="exp")xlsxExpiring();else if(k=="inv")printInventory();return true}
+
+/* Імпорт CSV: новий формат (з кімнатами) і старий */
+$("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;const tx=(await f.text()).replace(/^﻿/,"");
+const P=l=>{const a=[];let c="",q=0;for(const ch of l){if(ch=='"')q=!q;else if(ch==";"&&!q){a.push(c);c=""}else c+=ch}a.push(c);return a};
+const d2=v=>/^\d\d\.\d\d\.\d{4}$/.test(v)?v.split(".").reverse().join("-"):"",num=v=>{v=String(v||"").trim();if(!v||v=="н/в")return null;const n=parseFloat(v.replace(/\s/g,"").replace(",","."));return isNaN(n)?null:n};
+let mode=null,ix={};const recs=[];
+for(const l of tx.split(/\r?\n/)){if(!l.trim())continue;const a=P(l).map(x=>x.trim());
+if(a[0]=="Кімната"&&a[1]=="Полиця"){mode="n";ix={};a.forEach((h,i)=>ix[h]=i);continue}
+if(a[0]=="Полиця"&&a[1]=="Тип"){mode="o";continue}
+if(!mode||a.length<5)continue;
+if(mode=="n"){const g=k=>ix[k]!=null?(a[ix[k]]||""):"";const lot=g("Номер серії");
+recs.push({rn:g("Кімната"),shelf:g("Полиця").replace(/^Полиця\s+/,""),sec:g("Секція").toUpperCase(),type:g("Тип"),name:g("Назва"),lot:lot=="н/в"?"":lot,pack:g("Тара"),status:g("Статус"),qty:num(g("Кількість")),unit:g("Одиниця"),made:d2(g("Дата консервування")),exp:d2(g("Зберігати до")),eq:g("Для обладнання")})}
+else{const m=(a[6]||"").match(/^([\d.,]+)\s*(.*)$/);
+recs.push({rn:"",shelf:a[0]||"",type:a[1]||"",name:a[2]||"",lot:a[3]=="н/в"?"":a[3]||"",pack:a[4]||"",status:a[5]||"",qty:m?num(m[1]):null,unit:m?m[2]:"",made:d2(a[7]||""),exp:d2(a[8]||""),eq:a[9]||"",sec:(a[10]||"").toUpperCase()})}}
+e.target.value="";if(!recs.length){toast("У файлі не знайдено позицій");return}
+const byName=new Map(S.rooms.map(r=>[r.name.trim().toLowerCase(),r.id])),newRooms=new Map(),have=new Map();for(const r of S.rows){const k=dKey(r);have.set(k,(have.get(k)||0)+1)}
+let bt=writeBatch(db),n=0,o=Date.now(),added=0,skipped=0;const push=(ref,d,opt)=>{if(n>=450){W(bt.commit());bt=writeBatch(db);n=0}opt?bt.set(ref,d,opt):bt.set(ref,d);n++};
+const add={types:[],packs:[],statuses:[],units:[]},K2={types:"type",packs:"pack",statuses:"status",units:"unit"},shAdd=new Map();
+for(const x of recs){let room=CR;const k=x.rn.trim().toLowerCase();
+if(k&&k!="без кімнати"){room=byName.get(k)||newRooms.get(k);if(!room){room=nid();newRooms.set(k,room);push(doc(db,"rooms",room),{name:x.rn.trim(),ord:Date.now()+newRooms.size,shelves:[]})}}
+const r={shelf:x.shelf,sec:x.sec,type:x.type,name:x.name,lot:x.lot,pack:x.pack,status:x.status,qty:x.qty,unit:x.unit,made:x.made,exp:x.exp,eq:x.eq,room,ord:o++};
+const key=dKey(r),hc=have.get(key)||0;if(hc>0){have.set(key,hc-1);skipped++;continue}
+push(doc(db,"rows",nid()),r);added++;for(const kk in K2)if(r[K2[kk]])add[kk].push(r[K2[kk]]);
+if(r.shelf){if(!shAdd.has(room))shAdd.set(room,new Set());shAdd.get(room).add(r.shelf)}}
+for(const[room,set]of shAdd)push(doc(db,"rooms",room),{shelves:arrayUnion(...set)},{merge:true});
+const L={};for(const kk in add)if(add[kk].length)L[kk]=arrayUnion(...new Set(add[kk]));if(Object.keys(L).length)push(lc(),L,{merge:true});
+dupQuiet=Date.now()+3000;W(bt.commit());lg("import",null,{n:f.name,cnt:added});
+toast(`Імпортовано ${added} поз.`+(skipped?`, пропущено ${skipped} вже наявних`:"")+(newRooms.size?`, нових кімнат: ${newRooms.size}`:""))};
 let rs_=null,ls_=null,seeded=false,started=false,metaSh=null,rm_=null,roomMade=false;
 function chk(){if(seeded||!rs_||!ls_||rs_.metadata.fromCache||ls_.metadata.fromCache||!rs_.empty||ls_.exists())return;seeded=true;
 const d=seed(),b=writeBatch(db);d.rows.forEach(r=>{const{id,...x}=r;b.set(rc(id),x)});b.set(lc(),d.lists);W(b.commit())}
@@ -767,7 +947,7 @@ const rr=()=>{const a=document.activeElement;if(a&&a.tagName=="INPUT"&&a.closest
 document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(pend&&!(a&&a.tagName=="INPUT"&&a.closest("#tb,#sh"))){pend=false;render()}}));
 function chkRoom(){if(roomMade||!rm_||!ls_||rm_.metadata.fromCache||ls_.metadata.fromCache||!rm_.empty)return;roomMade=true;
 W(setDoc(doc(db,"rooms","r1"),{name:"Кімната 1",ord:1,shelves:metaSh&&metaSh.length?metaSh:["1","2","3","Ніша"]}))}
-function start(){setTimeout(instMaybe,2500);
+function start(){setTimeout(instMaybe,2500);onSnapshot(doc(db,"meta","backup"),sn=>{BK=sn.exists()?sn.data():{t:0};setTimeout(bkMaybe,4000)},console.error);
 onSnapshot(collection(db,"rows"),{includeMetadataChanges:true},sn=>{pW=sn.metadata.hasPendingWrites;fC=sn.metadata.fromCache;net()},console.error);
 onSnapshot(collection(db,"rows"),sn=>{rs_=sn;S.rows=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);chk();rr()},console.error);
 onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists()){S.lists={...S.lists,...sn.data()};metaSh=sn.data().shelves}syncSh();chk();chkRoom();rr()},console.error);
