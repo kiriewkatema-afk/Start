@@ -263,11 +263,20 @@ tr.dupr:not(.cd) td:first-child{box-shadow:inset 4px 0 0 #f0a640}tr.cd.dupr .car
 .bkp.on{opacity:1;transform:none}.bkp>div:first-child{display:grid;gap:2px;font-size:14px}.bkp b{font-size:15px}.bkp span{color:var(--mut)}.bkp .ia{display:flex;gap:8px;justify-content:flex-end}.bkp .btn{border-radius:12px;min-height:40px}
 @media (max-width:760px){.bkp{left:12px;right:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px)*.45)}.bkp .btn{flex:1}}
 @media (prefers-reduced-motion:reduce){.bkp{transition:none}}
+.lor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:2px 0}.lor::before,.lor::after{content:"";flex:1;height:1px;background:var(--line)}
+#rf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;width:100%;max-width:360px;display:grid;gap:10px}#rf input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.rfh{margin:0 0 4px;color:var(--mut);font-size:14px;line-height:1.45}#rerr{color:var(--bad);font-size:13px;min-height:1.2em}#rf .btn[disabled]{opacity:.6}
+.rob{background:var(--inb);color:var(--in);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+:root[data-ro] #padd,:root[data-ro] label[for="imp"],:root[data-ro] #ex,:root[data-ro] #logb,:root[data-ro] .add,:root[data-ro] .shx,:root[data-ro] .act button,:root[data-ro] #ba,
+:root[data-ro] .qb button,:root[data-ro] .sp .ac,:root[data-ro] .chip.dupc,:root[data-ro] #bkp,:root[data-ro] .empty,:root[data-ro] #stp{display:none!important}
+:root[data-ro] .pk,:root[data-ro] .loc{pointer-events:none}:root[data-ro] .pk::after{display:none}:root[data-ro] .pk{padding-right:8px}
+:root[data-ro] .pk.secp:not(.on){display:none}:root[data-ro] td input{pointer-events:none}:root[data-ro] .sp input{background:transparent}
 </style></head>
-<body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div></form></div>
+<body><div id="lg"><form id="lf"><h1 style="font-size:22px">Складський облік</h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — ми надішлемо заявку адміністратору. Поки її розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
 <main>
 <div class="hdr"><h1>Складський облік</h1><span id="net" class="net on" role="status" aria-live="polite"><i></i><span>Онлайн</span></span><button class="hlp" id="supb" aria-label="Підтримка" title="Підтримка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.6"/><path d="M19 20a4 4 0 0 1-4 3h-2.5"/></svg></button><button class="hlp" id="hlp" aria-label="Як користуватися" title="Як користуватися">?</button></div>
 <p class="sub">Сировина, матеріали та розчини за полицями</p>
+<div id="rob" class="rob" hidden><b>Режим перегляду.</b> <span id="robt">Вашу заявку на реєстрацію надіслано.</span> Після підтвердження адміністратор надішле пароль, і ви зможете вносити зміни.</div>
 <div id="offb" class="offb" hidden><b>Немає зв’язку.</b> Можна працювати далі: зміни зберігаються на цьому пристрої й будуть внесені в базу одразу після підключення.</div>
 <div class="bar"><button class="btn p" id="rmb" aria-haspopup="true"><span id="rmn">Кімната 1</span> ▾</button></div>
 <div class="bar">
@@ -297,7 +306,7 @@ tr.dupr:not(.cd) td:first-child{box-shadow:inset 4px 0 0 #f0a640}tr.cd.dupr .car
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,signInAnonymously}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,arrayUnion,writeBatch,query,orderBy,limit,getDocs,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCXXYa8bh7b0skg_KWKt3h6679zFoMmT10",authDomain:"sclad-aebf3.firebaseapp.com",projectId:"sclad-aebf3",storageBucket:"sclad-aebf3.firebasestorage.app",messagingSenderId:"41738664834",appId:"1:41738664834:web:0f0673da7b134ed0852d9b"});
 const auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
@@ -320,6 +329,7 @@ const SEED=[
 ["2","Концентрат","ІПС-100","","Бутиль Simax 1 Л","Новий",1,"Л","",""]];
 function seed(){return{rows:SEED.map((a,i)=>({id:"s"+(i+1),ord:i+1,shelf:a[0],type:a[1],name:a[2],lot:a[3],pack:a[4],status:a[5],qty:a[6],unit:a[7],made:a[8],exp:a[9]})),
 lists:{shelves:["1","2","3","Ніша"],types:["Сорбент","Сертифікат","Робочий Розчин","Концентрат"],packs:["Бутиль Simax 1 Л","Бутиль Simax 2 Л","Бутиль Simax 5 Л","Тара від виробника","від виробника"],statuses:["Новий","На консервації","Цикл 1/ стан нижчій середнього","Цикл 3/ стан нижчій середнього"],units:["Л","мл","Кг","г","шт"]}}}
+let RO=false;
 let S={rooms:[],rows:[],lists:{shelves:[],types:[],packs:[],statuses:[],units:[],secs:["A","B","C","D"]}},foc=null,pend=false;
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),rc=id=>doc(db,"rows",id),lc=()=>doc(db,"meta","lists"),W=p=>{p.catch(e=>console.error(e))};
 /* Журнал змін */
@@ -414,7 +424,7 @@ if(all){if(filt&&!rn)continue;h+=`<tr class="rh"><td colspan="10"><div class="sh
 h+=rh}
 if(filt&&!h)h=`<tr><td colspan="10" class="nf">Нічого не знайдено${all?" в жодній кімнаті.":` у кімнаті «${esc(roomName(CR))}». <button data-sc="a">Шукати в усіх кімнатах</button>`}</td></tr>`;
 const ks=scopeRooms().flatMap(id=>shOfRoom(id).map(s=>id+"|"+s));
-$("#tga").textContent=ks.length&&ks.every(k=>C.has(k))?"Розгорнути все":"Згорнути все";$("#tb").innerHTML=h;$("#rmn2").textContent=$("#rmn").textContent;fillSheet();fill();stats();dl();dgMark();requestAnimationFrame(goNew);if(foc){const el=document.querySelector(`tr[data-id="${foc}"] input`);if(el){el.focus();foc=null}}}
+$("#tga").textContent=ks.length&&ks.every(k=>C.has(k))?"Розгорнути все":"Згорнути все";$("#tb").innerHTML=h;$("#rmn2").textContent=$("#rmn").textContent;fillSheet();fill();stats();dl();dgMark();if(RO)document.querySelectorAll("#tb input,#sh input").forEach(i=>i.readOnly=true);requestAnimationFrame(goNew);if(foc){const el=document.querySelector(`tr[data-id="${foc}"] input`);if(el){el.focus();foc=null}}}
 function fill(){$("#ft").innerHTML='<option value="">Усі типи</option>'+S.lists.types.map(v=>`<option>${esc(v)}</option>`).join("");$("#ft").value=F.t;
 $("#fs").innerHTML='<option value="">Усі статуси</option>'+S.lists.statuses.map(v=>`<option>${esc(v)}</option>`).join("");$("#fs").value=F.s}
 function dl(){$("#names").innerHTML=[...new Set(S.rows.map(r=>r.name).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
@@ -439,19 +449,19 @@ if(!m||d.getDate()!=+m[1]||d.getMonth()!=+m[2]-1||+m[3]<1900){$("#pdx").textCont
 const c=pcb;cl();c(iso)}
 P.addEventListener("input",e=>{if(e.target.id!="pt")return;const d=e.target.value.replace(/\D/g,"").slice(0,8);
 e.target.value=d.length>4?d.slice(0,2)+"."+d.slice(2,4)+"."+d.slice(4):d.length>2?d.slice(0,2)+"."+d.slice(2):d;$("#pdx").textContent=""});
-function renOpt(f,old,nv){const k=M[f],L=S.lists[k],i=L.indexOf(old);if(!nv||nv==old||i<0)return;
+function renOpt(f,old,nv){if(RO)return;const k=M[f],L=S.lists[k],i=L.indexOf(old);if(!nv||nv==old||i<0)return;
 const n2=L.includes(nv)?L.filter(x=>x!=old):L.map(x=>x==old?nv:x),b=writeBatch(db);b.set(lc(),{[k]:n2},{merge:true});
 S.rows.forEach(r=>{if(r[f]==old)b.set(rc(r.id),{[f]:nv},{merge:true})});if(f=="type"&&F.t==old)F.t=nv;if(f=="status"&&F.s==old)F.s=nv;W(b.commit());lg("rename",null,{f,fr:old,to:nv,cnt:S.rows.filter(r=>r[f]==old).length})}
 function delOpt(f,old){const k=M[f];W(setDoc(lc(),{[k]:S.lists[k].filter(x=>x!=old)},{merge:true}))}
 const cnt=id=>S.rows.filter(r=>rm(r)==id).length;
-function roomsHtml(){return S.rooms.map(r=>`<div class="pr"><button class="po${r.id==CR?" on":""}" data-rs="${r.id}">${esc(r.name)}<span class="mut">${cnt(r.id)} поз.</span></button><button class="pe" data-re="${r.id}" aria-label="Редагувати">✎</button></div>`).join("")+`<div class="pa"><input id="rn" placeholder="Нова кімната…" autocomplete="off"><button id="rg" aria-label="Додати кімнату">+</button></div>`}
+function roomsHtml(){if(RO)return S.rooms.map(r=>`<div class="pr"><button class="po${r.id==CR?" on":""}" data-rs="${r.id}">${esc(r.name)}<span class="mut">${cnt(r.id)} поз.</span></button></div>`).join("");return S.rooms.map(r=>`<div class="pr"><button class="po${r.id==CR?" on":""}" data-rs="${r.id}">${esc(r.name)}<span class="mut">${cnt(r.id)} поз.</span></button><button class="pe" data-re="${r.id}" aria-label="Редагувати">✎</button></div>`).join("")+`<div class="pa"><input id="rn" placeholder="Нова кімната…" autocomplete="off"><button id="rg" aria-label="Додати кімнату">+</button></div>`}
 function openRm(a){RMN.innerHTML=roomsHtml();RMN.hidden=false;const rc=a.getBoundingClientRect();
 RMN.style.left=Math.max(8,Math.min(rc.left+scrollX,innerWidth-RMN.offsetWidth-8))+"px";RMN.style.top=((rc.bottom+RMN.offsetHeight>innerHeight-8&&rc.top>RMN.offsetHeight?rc.top-RMN.offsetHeight-4:rc.bottom+4)+scrollY)+"px"}
 function refRm(){if(!RMN.hidden&&!RMN.querySelector(".ed,.rcf"))RMN.innerHTML=roomsHtml()}
 function syncSh(){const r=S.rooms.find(x=>x.id==CR);S.lists.shelves=r&&r.shelves||[];$("#rmn").textContent=r?r.name:"Кімната"}
 /* Видалення полиць */
 function placeP(a){const rc=a.getBoundingClientRect();P.style.left=Math.max(8,Math.min(rc.left+scrollX,innerWidth-P.offsetWidth-8))+"px";P.style.top=((rc.bottom+P.offsetHeight>innerHeight-8&&rc.top>P.offsetHeight?rc.top-P.offsetHeight-4:rc.bottom+4)+scrollY)+"px"}
-function shMenu(a){const rid=a.dataset.rm||CR,sh=a.dataset.shm,n=S.rows.filter(r=>rm(r)==rid&&r.shelf==sh).length,oth=shOfRoom(rid).filter(x=>x!=sh);
+function shMenu(a){if(RO)return;const rid=a.dataset.rm||CR,sh=a.dataset.shm,n=S.rows.filter(r=>rm(r)==rid&&r.shelf==sh).length,oth=shOfRoom(rid).filter(x=>x!=sh);
 P.innerHTML=`<div class="shq" data-shr="${esc(rid)}" data-shs="${esc(sh)}"><div class="dh" style="margin:0">${esc(shL(sh))}${SC=="a"?" · "+esc(roomName(rid)):""} · ${n} поз.</div>
 ${n&&oth.length?`<div class="dh" style="margin:0">Перенести позиції на іншу полицю й видалити цю:</div><div class="dr"><select id="shto">${oth.map(x=>`<option value="${esc(x)}">${esc(shL(x))}</option>`).join("")}</select><button class="pb s" data-shmv>Перенести</button></div>`:""}
 <button class="po dz" data-shd>${n?`Видалити полицю разом з ${n} поз.`:"Видалити полицю"}</button></div>`;
@@ -471,7 +481,7 @@ function delRoom(id){const rs=S.rows.filter(r=>rm(r)==id);lg("delroom",null,{n:r
 for(const r of rs){if(n>=450){W(b.commit());b=writeBatch(db);n=0}b.delete(rc(r.id));n++}W(b.commit());
 if(CR==id)setRoom((S.rooms.find(x=>x.id!=id)||{}).id)}
 function saveRoom(row){const i=row.querySelector("input"),nm=i.value.trim();if(!nm)return;W(setDoc(doc(db,"rooms",i.dataset.i),{name:nm},{merge:true}));RMN.innerHTML=roomsHtml()}
-function roomClick(t){
+function roomClick(t){if(RO&&!t.closest("[data-rs]"))return;
 const s=t.closest("[data-rs]");if(s){setRoom(s.dataset.rs);closeRm();return}
 const e=t.closest("[data-re]");if(e){const id=e.dataset.re,r=S.rooms.find(x=>x.id==id),row=e.closest(".pr");row.className="pr ed";
 row.innerHTML=`<input class="ri" data-i="${id}" value="${esc(r.name)}" autocomplete="off"><button class="pb s" data-rv aria-label="Зберегти">✓</button>${S.rooms.length>1?`<button class="pb d" data-rd>Видалити</button>`:""}`;row.querySelector("input").focus();return}
@@ -484,12 +494,12 @@ if(t.id=="rg")addRoom()}
 RMN.addEventListener("keydown",e=>{if(e.key!="Enter")return;const i=e.target;if(i.id=="rn")addRoom();else if(i.classList.contains("ri"))saveRoom(i.closest(".pr"))});
 const upd=(id,o)=>W(setDoc(rc(id),o,{merge:true}));
 let UR=null,ut=null;
-function delRow(id,quiet){const r=byId(id);if(!r)return;if(!quiet)vib([30,50,30]);lg("del",r);if(SWO==id)SWO=null;const{id:_,...x}=r;UR={id,x};W(deleteDoc(rc(id)));showUndo()}
-function undoDel(){if(UR&&UR.shelf){const u=UR.shelf;UR=null;let b=writeBatch(db),n=1;b.set(doc(db,"rooms",u.rid),{shelves:u.old},{merge:true});
+function delRow(id,quiet){if(RO)return;const r=byId(id);if(!r)return;if(!quiet)vib([30,50,30]);lg("del",r);if(SWO==id)SWO=null;const{id:_,...x}=r;UR={id,x};W(deleteDoc(rc(id)));showUndo()}
+function undoDel(){if(RO)return;if(UR&&UR.shelf){const u=UR.shelf;UR=null;let b=writeBatch(db),n=1;b.set(doc(db,"rooms",u.rid),{shelves:u.old},{merge:true});
 for(const r of u.rows){if(n>=450){W(b.commit());b=writeBatch(db);n=0}u.moveTo?b.set(rc(r.id),{shelf:u.sh},{merge:true}):b.set(rc(r.id),r.x);n++}W(b.commit());lg("restore",null,{n:shL(u.sh),rm:u.rid,sh:u.sh});return}
 if(UR){W(setDoc(rc(UR.id),UR.x));lg("restore",{id:UR.id,...UR.x});UR=null}}
 let GO=null,GOt=0;
-function dupRow(id){const r=byId(id);if(!r)return;const{id:_,...x}=r,nw=nid();GO=nw;clearTimeout(GOt);GOt=setTimeout(()=>{GO=null},4000);
+function dupRow(id){if(RO)return;const r=byId(id);if(!r)return;const{id:_,...x}=r,nw=nid();GO=nw;clearTimeout(GOt);GOt=setTimeout(()=>{GO=null},4000);
 W(setDoc(rc(nw),{...x,ord:x.ord+1e-4*(1+Math.random())}));lg("dup",{...x,id:nw});dupQuiet=Date.now()+4000;toast("Копію створено. Поки це повний дубль — змініть кількість, серію чи дату")}
 function goNew(){if(!GO)return;const tr=document.querySelector(`#tb tr[data-id="${GO}"]`);if(!tr)return;GO=null;clearTimeout(GOt);setA(tr.dataset.id);
 tr.classList.remove("fl");void tr.offsetWidth;tr.classList.add("fl");setTimeout(()=>tr.classList.remove("fl"),1800);
@@ -525,17 +535,17 @@ SH.innerHTML=`<div class="sp" data-id="${r.id}"><div class="hd"><span style="dis
 <div class="fl"><span>Кількість</span><div class="q"><input data-f="qty" inputmode="decimal" value="${fq(r.qty)}" placeholder="н/в">${pk(r,"unit",r.unit)}</div></div>
 <div class="g2"><div class="fl"><span>Дата консервування</span>${pk(r,"made",fd(r.made))}</div><div class="fl"><span>Зберігати до</span>${pk(r,"exp",fd(r.exp))}</div></div>
 <div class="ac"><button class="btn" data-dup>Дублювати</button><button class="btn d" data-del>Видалити</button></div></div>`;
-SH.querySelector(".sp").scrollTop=st}
+SH.querySelector(".sp").scrollTop=st;if(RO)SH.querySelectorAll("input,textarea").forEach(i=>i.readOnly=true)}
 try{$("#stp").value=localStorage.getItem("sklad-step")||"0.1"}catch(e){}
 $("#stp").addEventListener("change",e=>{try{localStorage.setItem("sklad-step",e.target.value)}catch(_){}});
 matchMedia("(max-width:760px)").addEventListener("change",()=>{shClose();render()});
-function openPk(b){const r=byId(b.dataset.id),f=b.dataset.pk;
+function openPk(b){if(RO)return;const r=byId(b.dataset.id),f=b.dataset.pk;
 if(f=="made"||f=="exp")return pop(b,{date:1,cur:r[f],pick:v=>{W(setDoc(rc(r.id),{[f]:v},{merge:true}));lgF(r,f,r[f],v)}});
 if(f=="sec"){const L=S.lists.secs||[];return pop(b,{opts:["",...L],cur:r.sec||"",fmt:v=>v?locC(r.shelf,v):"Без секції ("+locC(r.shelf,"")+")",ed:"sec",ph:"Нова секція, напр. E",
 pick:v=>{v=String(v||"").trim().toUpperCase().slice(0,4);if(v&&!L.includes(v))W(setDoc(lc(),{secs:[...L,v]},{merge:true}));W(setDoc(rc(r.id),{sec:v},{merge:true}));lgF(r,"sec",r.sec||"",v)}})}
 const L=f=="shelf"?shOfRoom(rm(r)):S.lists[M[f]];
 pop(b,{opts:L,cur:r[f],fmt:f=="shelf"?shL:null,ed:EDIT.has(f)?f:null,ico:f=="type",eq:f=="type"&&isEq(r.type)?{id:r.id,v:r.eq||"",focus:b.dataset.eqf}:null,pick:v=>{if(!L.includes(v))W(setDoc(f=="shelf"?doc(db,"rooms",rm(r)):lc(),{[M[f]]:arrayUnion(v)},{merge:true}));W(setDoc(rc(r.id),{[f]:v},{merge:true}));lgF(r,f,r[f],v);if(f=="type"&&isEq(v)&&v!=r.type&&!r.eq)setTimeout(()=>{const nb=document.querySelector(`[data-pk="type"][data-id="${r.id}"]`);if(nb&&nb.isConnected){nb.dataset.eqf=1;openPk(nb);delete nb.dataset.eqf}},250)}})}
-function addRow(sh){F={q:"",t:"",s:"",e:""};C.delete(CR+"|"+sh);svc();$("#q").value="";const id=nid();foc=id;
+function addRow(sh){if(RO)return;F={q:"",t:"",s:"",e:""};C.delete(CR+"|"+sh);svc();$("#q").value="";const id=nid();foc=id;
 W(setDoc(rc(id),{shelf:sh,type:S.lists.types[0]||"",name:"",lot:"",pack:"",status:S.lists.statuses[0]||"",qty:null,unit:S.lists.units[0]||"",made:"",exp:"",ord:Date.now(),room:CR}));lg("add",{id,shelf:sh,room:CR,name:""});if(isM()){SH.dataset.wait=id;openSheet(id)}render()}
 function setA(id){A=id;document.querySelectorAll("#tb tr.on").forEach(x=>x.classList.remove("on"));if(id){const t=document.querySelector(`#tb tr[data-id="${id}"]`);if(t)t.classList.add("on")}}
 $("#tb").addEventListener("focusin",e=>{const tr=e.target.closest("tr[data-id]");if(tr)setA(tr.dataset.id)});
@@ -564,6 +574,7 @@ if(b.dataset.go){goRoom(b.dataset.go);return}
 if(b.dataset.shx!=null){shClose();return}
 if(b.id=="bs"){scrollTo({top:0,behavior:"smooth"});$("#q").focus();return}
 if(b.id=="ba"){const sh=S.lists.shelves;if(sh.length==1)addRow(sh[0]);else if(!sh.length){addShelf("1");addRow("1")}else pop(b,{opts:sh,fmt:shL,ph:"Нова полиця…",pick:v=>{if(!sh.includes(v))addShelf(v);addRow(v)}});return}
+if(RO&&(b.dataset.qm!=null||b.dataset.qp!=null||b.dataset.add!=null||b.dataset.shm!=null||b.dataset.dup!=null||b.dataset.del!=null||["padd","ba","logb","ex"].includes(b.id)))return;
 if(b.dataset.qm!=null||b.dataset.qp!=null){const id=b.closest("tr").dataset.id,r=byId(id),st=+$("#stp").value||.1;const nq=Math.max(0,Math.round(((+r.qty||0)+(b.dataset.qp!=null?st:-st))*1000)/1000);upd(id,{qty:nq});lgF(r,"qty",r.qty,nq);return}
 if(b.dataset.dup!=null||b.dataset.del!=null){const el=b.closest("[data-id]");if(!el)return;const id=el.dataset.id;if(b.dataset.dup!=null)dupRow(id);else delRow(id);shClose();return}
 if(b.dataset.pk)return openPk(b);
@@ -578,7 +589,7 @@ const tr=b.closest("tr");if(!tr||!tr.dataset.id)return;const id=tr.dataset.id;
 if(b.dataset.dup!=null){const{id:_,...x}=byId(id);W(setDoc(rc(nid()),{...x,ord:x.ord+1e-4*(1+Math.random())}))}
 else if(b.dataset.del!=null){if(b.classList.contains("arm")){W(deleteDoc(rc(id)))}
 else{b.classList.add("arm");b.textContent="Видалити?";setTimeout(()=>{b.classList.remove("arm");b.textContent="✕"},2500)}}});
-document.addEventListener("change",e=>{const i=e.target,f=i.dataset.f;if(!f)return;const r=byId(i.closest("[data-id]").dataset.id);let v=i.value.trim();
+document.addEventListener("change",e=>{const i=e.target,f=i.dataset.f;if(!f)return;if(RO){render();return}const r=byId(i.closest("[data-id]").dataset.id);let v=i.value.trim();
 if(f=="qty"){v=v?parseFloat(v.replace(",",".")):null;if(isNaN(v))v=null;i.value=fq(v)}
 const old=r[f];r[f]=v;W(setDoc(rc(r.id),{[f]:v},{merge:true}));lgF(r,f,old,v);dupScan();stats();dl()});
 /* Перетягування між полицями */
@@ -599,12 +610,12 @@ function dgStop(){if(!DG)return;cancelAnimationFrame(DG.raf);DG.g.remove();DG=nu
 removeEventListener("pointermove",dgMove);removeEventListener("pointerup",dgEnd);removeEventListener("pointercancel",dgStop);dgMark();noClick=Date.now()}
 function dgEnd(e){if(!DG||e.pointerId!=DG.pid)return;const{id,from,to}=DG,lb=dgLbl(to);dgStop();
 if(to!=from&&byId(id)){const[rid,sh]=to.split("\n");{const r0=byId(id);lg("move",r0,{fr:dgLbl0(from,rid),to:lb})}upd(id,{shelf:sh,room:rid});C.delete(rid+"|"+sh);svc();toast("Переміщено: "+lb)}}
-function dgStart(id,ev){const r=byId(id);if(!r)return;cl();closeRm();const a=document.activeElement;if(a&&a.blur)a.blur();
+function dgStart(id,ev){if(RO)return;const r=byId(id);if(!r)return;cl();closeRm();const a=document.activeElement;if(a&&a.blur)a.blur();
 const g=document.createElement("div");g.className="dgg";g.innerHTML=`<b>${esc(r.name)||"Без назви"}</b><span></span>`;document.body.append(g);
 DG={id,pid:ev.pid,touch:ev.touch,from:rm(r)+"\n"+r.shelf,to:rm(r)+"\n"+r.shelf,g,x:ev.x,y:ev.y,raf:0};document.documentElement.classList.add("dragging");
 try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
 addEventListener("pointermove",dgMove,{passive:false});addEventListener("pointerup",dgEnd);addEventListener("pointercancel",dgStop);dgPos();dgLoop()}
-$("#tb").addEventListener("pointerdown",e=>{if(DG||e.button>0||!e.isPrimary)return;const tr=e.target.closest("tr[data-id]");if(!tr)return;
+$("#tb").addEventListener("pointerdown",e=>{if(RO||DG||e.button>0||!e.isPrimary)return;const tr=e.target.closest("tr[data-id]");if(!tr)return;
 if(e.target.tagName=="INPUT"&&e.target==document.activeElement)return;
 const st={id:tr.dataset.id,pid:e.pointerId,touch:e.pointerType!="mouse",x:e.clientX,y:e.clientY};let tm=0;
 const mv=v=>{if(v.pointerId!=st.pid)return;st.lx=v.clientX;st.ly=v.clientY;if(Math.hypot(v.clientX-st.x,v.clientY-st.y)>8)stop()};
@@ -634,7 +645,7 @@ if(!s.mode){if(s.base){swClose(s.id,1);noClick=Date.now()}return}
 noClick=Date.now();if(s.del)return;swArm(s,false);const open=-s.x>REV*.6;
 if(open){SWO=s.id;swSet(s.card,-REV,1)}else swClose(s.id,1)}
 function swCancel(){const s=SW;if(!s)return;swOff();if(s.mode&&!s.del){swArm(s,false);s.base?swSet(s.card,-REV,1):swClose(s.id,1)}}
-$("#tb").addEventListener("pointerdown",e=>{if(!isM()||DG||SW||!e.isPrimary)return;const card=e.target.closest(".card");if(!card)return;
+$("#tb").addEventListener("pointerdown",e=>{if(RO||!isM()||DG||SW||!e.isPrimary)return;const card=e.target.closest(".card");if(!card)return;
 const id=card.closest("tr").dataset.id;SW={id,card,bg:card.previousElementSibling,pid:e.pointerId,x0:e.clientX,y0:e.clientY,base:SWO==id?-REV:0,mode:0,x:0};
 addEventListener("pointermove",swMove);addEventListener("pointerup",swUp);addEventListener("pointercancel",swCancel)});
 document.addEventListener("pointerdown",e=>{noClick=0;if(SWO&&!document.querySelector(`#tb tr[data-id="${SWO}"] .sw`))SWO=null;if(SWO&&!e.target.closest(`#tb tr[data-id="${SWO}"] .sw`)){swClose(SWO,1);noClick=Date.now()+300}},true);
@@ -709,6 +720,7 @@ else if(t.closest("[data-in]")){instHide();try{localStorage.setItem("sklad-inst"
 /* Довідка */
 const HELP=`<div class="hd2" role="dialog" aria-modal="true" aria-labelledby="hlt"><button class="x" data-hx aria-label="Закрити">✕</button>
 <h2 id="hlt">Як користуватися</h2><p class="lead">Коротко про все, що вміє програма. Усі зміни зберігаються автоматично, кнопки «Зберегти» немає.</p>
+<h3>Реєстрація та перегляд</h3><p>Новий колега натискає на сторінці входу «Бажаю зареєструватися» і вводить email. Заявка надходить на пошту підтримки, а людина одразу бачить склад у режимі перегляду: шукати, фільтрувати й відкривати позиції можна, а змінювати, додавати, видаляти й експортувати — ні. Після підтвердження адміністратор створює обліковий запис і надсилає пароль.</p>
 <h3>Кімнати й полиці</h3><p>Позиції розкладені за кімнатами та полицями, як на складі. Кімнату обирають кнопкою «Кімната» вгорі; там же можна додати нову або перейменувати наявну (✎). «+ Полиця» додає полицю, «+ Додати позицію» створює позицію на ній. Стрілка ▾ біля назви полиці згортає її, а ⋯ дозволяє видалити полицю: порожню одразу, а з позиціями — перенісши їх на іншу полицю або разом з ними. Видалення можна скасувати протягом 7 секунд.</p>
 <h3>Заповнення позиції</h3><ul><li>Назву, номер серії та кількість вписуйте прямо в поле.</li>
 <li>Тип, тару, статус, одиницю, полицю та дати обирайте натисканням на них зі списку. Унизу списку можна додати нове значення, а ✎ біля пункту дозволяє перейменувати його (зміниться в усіх позиціях) або прибрати зі списку.</li>
@@ -893,7 +905,7 @@ saveBlob(XL.book([{name:"Журнал",cols:[11,7,16,16,32,18,11,60],rows,freeze
 /* резервна копія */
 let BK=null;const markBackup=()=>W(setDoc(doc(db,"meta","backup"),{t:Date.now(),u:me()}));
 const agoS=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?"сьогодні":d==1?"вчора":`${d} дн. тому`};
-function bkMaybe(){if($("#bkp")||!started||!BK)return;const t=BK.t||0;if(t&&Date.now()-t<7*864e5)return;try{if(Date.now()<+(localStorage.getItem("sklad-bk")||0))return}catch(e){}
+function bkMaybe(){if(RO||$("#bkp")||!started||!BK)return;const t=BK.t||0;if(t&&Date.now()-t<7*864e5)return;try{if(Date.now()<+(localStorage.getItem("sklad-bk")||0))return}catch(e){}
 const o=document.createElement("div");o.id="bkp";o.className="bkp";o.setAttribute("role","status");
 o.innerHTML=`<div><b>${t?`Резервну копію робили ${agoS(t)}`:"Резервної копії ще не було"}</b><span>Збережіть усі дані в Excel — це займе секунду.</span></div><div class="ia"><button class="btn p" data-bky>Зберегти в Excel</button><button class="btn" data-bkn>Нагадати завтра</button></div>`;document.body.append(o);requestAnimationFrame(()=>o.classList.add("on"))}
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#bkp"))return;e.stopPropagation();const o=$("#bkp");
@@ -953,7 +965,19 @@ onSnapshot(collection(db,"rows"),sn=>{rs_=sn;S.rows=sn.docs.map(d=>({...d.data()
 onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists()){S.lists={...S.lists,...sn.data()};metaSh=sn.data().shelves}syncSh();chk();chkRoom();rr()},console.error);
 onSnapshot(collection(db,"rooms"),sn=>{rm_=sn;S.rooms=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);
 if(S.rooms.length&&!S.rooms.some(r=>r.id==CR))CR=S.rooms[0].id;chkRoom();syncSh();rr();refRm()},console.error)}
-onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
+const RQ="https://formsubmit.co/ajax/"+SUP;
+function setRO(on){RO=on;document.documentElement.toggleAttribute("data-ro",on);$("#rob").hidden=!on;if(on){let m="";try{m=localStorage.getItem("sklad-req")||""}catch(e){}$("#robt").textContent=m?`Заявку від ${m} надіслано.`:"Ви увійшли як гість."}}
+onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u)setRO(!!u.isAnonymous);if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
+$("#regb").onclick=()=>{$("#lf").hidden=true;$("#rf").hidden=false;$("#rerr").textContent="";const v=$("#em").value.trim();if(v)$("#rem").value=v;$("#rem").focus()};
+$("#rback").onclick=()=>{$("#rf").hidden=true;$("#lf").hidden=false};
+$("#rf").onsubmit=async e=>{e.preventDefault();const em=$("#rem").value.trim(),nm=$("#rnm").value.trim(),go=$("#rgo");$("#rerr").textContent="";
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$("#rerr").textContent="Перевірте email";return}
+go.disabled=true;go.textContent="Надсилаємо…";
+try{await signInAnonymously(auth)}catch(x){go.disabled=false;go.textContent="Надіслати заявку й переглянути";$("#rerr").textContent=x.code=="auth/admin-restricted-operation"||x.code=="auth/operation-not-allowed"?"Гостьовий перегляд вимкнено. Зверніться на "+SUP:"Не вдалося під’єднатися. Перевірте інтернет.";return}
+const at=new Date().toLocaleString("uk-UA");try{localStorage.setItem("sklad-req",em)}catch(_){}
+W(setDoc(doc(db,"requests",nid()),{email:em,name:nm,t:Date.now(),uid:(auth.currentUser||{}).uid||"",ua:navigator.userAgent.slice(0,200)}));
+fetch(RQ,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Нова заявка на реєстрацію — Складський облік",_template:"table",email:em,"Ім’я та посада":nm||"—","Час заявки":at,"Сторінка":location.href.split("#")[0]})}).catch(err=>console.error(err));
+setRO(true);toast("Заявку надіслано. Відкрито режим перегляду")};
 $("#lf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(x){$("#err").textContent=x.code=="auth/unauthorized-domain"?"Домен не дозволено в Firebase":"Невірний email або пароль"}};
 $("#out").onclick=()=>signOut(auth);
 setSC(SC);net();
