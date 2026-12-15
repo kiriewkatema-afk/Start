@@ -1035,7 +1035,7 @@ let BDP=null;const BDF=["qr_code","ean_13","ean_8","upc_a","upc_e","code_128","c
 function getBD(){if(BDP)return BDP;BDP=(async()=>{if("BarcodeDetector"in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes("ean_13")&&f.includes("qr_code"))return window.BarcodeDetector}catch(e){}}
  const to=ms=>new Promise((_,no)=>setTimeout(()=>no(new Error("t")),ms));const m=await Promise.race([import("https://cdn.jsdelivr.net/npm/barcode-detector@3/dist/es/ponyfill.min.js"),to(8000)]);if(m.prepareZXingModule)await Promise.race([m.prepareZXingModule({fireImmediately:true}),to(10000)]);return m.BarcodeDetector})().catch(()=>{BDP=null;return null});return BDP}
 async function scanPhoto(f){const sct=$("#sct");if(!f)return;sct.textContent="Розпізнаю фото…";let code=null;
- try{const BD=await getBD();if(BD){const bm=await createImageBitmap(f);const r=await new BD({formats:BDF}).detect(bm);code=r&&r[0]&&r[0].rawValue}}catch(e){}
+ try{const BD=await getBD();if(BD){const bm=await createImageBitmap(f),det=new BD({formats:BDF});let r=await det.detect(bm);code=r&&r[0]&&r[0].rawValue;for(const mx of[1600,1000]){if(code)break;const k=Math.min(1,mx/Math.max(bm.width,bm.height));if(k>=1)continue;const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);r=await det.detect(c);code=r&&r[0]&&r[0].rawValue}}}catch(e){}
  if(!code){try{await loadScan();const h=new Html5Qrcode("scfh",{verbose:false});try{code=await h.scanFile(f,false)}finally{try{h.clear()}catch(e){}}}catch(e){}}
  if(code){SCLAST={c:"",t:0};onCode(code);if(!$("#scn").hidden&&$("#scp").hidden)startScan()}else{sct.textContent="Код на фото не знайдено. Сфотографуйте ближче (10–20 см), рівно, без відблисків.";if(!$("#scn").hidden)setTimeout(()=>{if(!$("#scn").hidden&&!SCH)startScan()},2500)}}
 let SCK="bar";try{SCK=localStorage.getItem("sklad-sck")=="qr"?"qr":"bar"}catch(e){}
@@ -1047,10 +1047,12 @@ async function scDet(e){const f=await scFmts(e.BD,SCK);try{e.det=new e.BD({forma
 function scMode(){document.querySelectorAll("[data-scmode]").forEach(b=>{const on=b.dataset.scmode==SCK;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});const g=$("#scgd");if(g)g.className="scgd "+SCK}
 function setSCK(k){SCK=k=="qr"?"qr":"bar";try{localStorage.setItem("sklad-sck",SCK)}catch(e){}scMode();scStatus();const e=SCH;if(e&&e.stream){scDet(e);scCtl(e)}}
 function scChoose(){stopScan();scMode();$("#scs").hidden=false}
-function scZoom(x){const e=SCH;if(!e||!e.tr)return;try{e.tr.applyConstraints({advanced:[{zoom:x}]})}catch(_){}try{localStorage.setItem("sklad-scz-"+SCK,x)}catch(_){}document.querySelectorAll("[data-z]").forEach(b=>b.classList.toggle("on",+b.dataset.z==x))}
+async function scZoom(x){const e=SCH;if(!e||!e.tr)return;let ok=false;try{await e.tr.applyConstraints({advanced:[{zoom:x}]});const z=e.tr.getSettings&&e.tr.getSettings().zoom;ok=typeof z!="number"||Math.abs(z-x)<.08}catch(_){ok=false}
+ e.dz=ok||x<=1?1:x;if(e.video)e.video.style.transform=e.dz>1?`scale(${e.dz})`:"";try{localStorage.setItem("sklad-scz-"+SCK,x)}catch(_){}document.querySelectorAll("[data-z]").forEach(b=>b.classList.toggle("on",+b.dataset.z==x))}
 function scCtl(e){const c=$("#scctl"),z=e.cap&&e.cap.zoom;let h="",st=[];
  if(z&&z.max>z.min){st=[1,2,3,5].filter(x=>x>=z.min&&x<=z.max);h+=st.map(x=>`<button type="button" class="btn scz" data-z="${x}" aria-label="Збільшення ${x}×">${x}×</button>`).join("")}
  if(e.cap&&e.cap.torch)h+=`<button type="button" class="btn scz${e.torchOn?" on":""}" data-torch aria-label="Ліхтарик" aria-pressed="${!!e.torchOn}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>`;
+ if(e.cams&&e.cams.length>1){const cu=e.cams.find(x=>x.deviceId==e.curId),L=cu&&/ultra/i.test(cu.label)?"Шир.":cu&&/tele/i.test(cu.label)?"Теле":"Осн.";h+=`<button type="button" class="btn scz" data-cam aria-label="Змінити камеру: зараз ${L}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg> <span style="font-size:12px">${L}</span></button>`}
  c.innerHTML=h;c.hidden=!h;
  if(st.length){let z0=1;try{z0=+localStorage.getItem("sklad-scz-"+SCK)||1}catch(_){}scZoom(st.includes(z0)?z0:st[0])}}
 async function startScanLegacy(){const sct=$("#sct");
@@ -1068,23 +1070,29 @@ async function startScan(){await stopScan();SCb=false;const sct=$("#sct");scMode
  if($("#scn").hidden||!$("#scs").hidden||(!$("#scp").hidden&&!$("#scp").classList.contains("mini")))return;
  if(!BD){await startScanLegacy();return}
  const denied=e=>/NotAllowed|Permission/i.test(String(e)),msgD="Немає доступу до камери. Дозвольте його в налаштуваннях браузера або введіть код вручну.",msgE="Не вдалося запустити камеру. Введіть код вручну або скористайтеся апаратним сканером.";
- let stream=null;
- try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:2560},height:{ideal:1440},frameRate:{ideal:30}}})}
- catch(e){if(denied(e)){sct.textContent=msgD;return}try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"environment"}})}catch(e2){sct.textContent=denied(e2)?msgD:msgE;return}}
+ const gum=c=>navigator.mediaDevices.getUserMedia(c),vid=id=>({audio:false,video:Object.assign({width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},id?{deviceId:{exact:id}}:{facingMode:{ideal:"environment"}})});
+ let stream=null,sv="";try{sv=localStorage.getItem("sklad-cam")||""}catch(e){}
+ if(sv){try{stream=await gum(vid(sv))}catch(e){if(denied(e)){sct.textContent=msgD;return}sv=""}}
+ if(!stream){try{stream=await gum(vid(""))}catch(e){if(denied(e)){sct.textContent=msgD;return}try{stream=await gum({audio:false,video:{facingMode:"environment"}})}catch(e2){sct.textContent=denied(e2)?msgD:msgE;return}}}
+ let cams=[],curId="";try{cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind=="videoinput"&&/back|rear|environment|задн|тыл/i.test(d.label))}catch(e){}
+ const rk=l=>/^back camera$/i.test(l)?0:/dual|triple/i.test(l)?1:/ultra/i.test(l)?3:/tele/i.test(l)?4:2;cams.sort((a,b)=>rk(a.label)-rk(b.label));
+ try{curId=stream.getVideoTracks()[0].getSettings().deviceId||""}catch(e){}
+ if(!sv&&cams.length&&cams[0].deviceId&&cams[0].deviceId!==curId){try{const s2=await gum(vid(cams[0].deviceId));stream.getTracks().forEach(t=>t.stop());stream=s2;curId=cams[0].deviceId}catch(e){}}
  if($("#scn").hidden||!$("#scs").hidden){stream.getTracks().forEach(t=>t.stop());return}
  const box=$("#scr");box.innerHTML="";const v=document.createElement("video");v.setAttribute("playsinline","");v.muted=true;v.autoplay=true;v.srcObject=stream;box.append(v);
  const tr=stream.getVideoTracks()[0];let cap={};try{cap=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}
  try{if(cap.focusMode&&cap.focusMode.includes("continuous"))await tr.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}
- const eng={alive:true,stream,video:v,tr,cap,busy:false,n:0,t:0,BD,det:null,cv:document.createElement("canvas"),torchOn:false};SCH=eng;
+ const eng={alive:true,stream,video:v,tr,cap,busy:false,n:0,t:0,BD,det:null,cv:document.createElement("canvas"),torchOn:false,cams,curId,dz:1,t0:Date.now(),hint:false};SCH=eng;
  try{await v.play()}catch(e){}
- box.onclick=()=>{try{if(cap.focusMode&&cap.focusMode.includes("single-shot")){tr.applyConstraints({advanced:[{focusMode:"single-shot"}]}).then(()=>setTimeout(()=>{if(SCH===eng&&cap.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{})},1500)).catch(()=>{})}}catch(e){}};
+ box.onclick=()=>{try{if(cap.focusMode&&cap.focusMode.includes("single-shot")){tr.applyConstraints({advanced:[{focusMode:"single-shot"}]}).then(()=>setTimeout(()=>{if(SCH===eng&&cap.focusMode.includes("continuous"))tr.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{})},1500)).catch(()=>{})}else if(cap.zoom&&tr.getSettings){const z=tr.getSettings().zoom;if(typeof z=="number"){tr.applyConstraints({advanced:[{zoom:Math.min(cap.zoom.max,z+.1)}]}).then(()=>setTimeout(()=>{if(SCH===eng)tr.applyConstraints({advanced:[{zoom:z}]}).catch(()=>{})},200)).catch(()=>{})}}}catch(e){}};
  await scDet(eng);scCtl(eng);
  if(!eng.det){await stopScan();await startScanLegacy();return}
  const loop=async()=>{if(!eng.alive||SCH!==eng)return;
   if(v.readyState>=2&&v.videoWidth&&!eng.busy&&eng.det){eng.busy=true;try{let r=null;eng.n++;
    if(eng.n%2){r=await eng.det.detect(v)}
-   else{const W=v.videoWidth,H=v.videoHeight,q=SCK=="qr",sw=Math.round(W*(q?.6:.7)),sh=Math.round(H*(q?.6:.45)),c=eng.cv;c.width=sw;c.height=sh;c.getContext("2d",{willReadFrequently:true}).drawImage(v,Math.round((W-sw)/2),Math.round((H-sh)/2),sw,sh,0,0,sw,sh);r=await eng.det.detect(c)}
+   else{const W=v.videoWidth,H=v.videoHeight,q=SCK=="qr",kz=1/(eng.dz||1),sw=Math.round(W*(q?.6:.7)*kz),sh=Math.round(H*(q?.6:.45)*kz),c=eng.cv;c.width=sw;c.height=sh;c.getContext("2d",{willReadFrequently:true}).drawImage(v,Math.round((W-sw)/2),Math.round((H-sh)/2),sw,sh,0,0,sw,sh);r=await eng.det.detect(c)}
    if(r&&r.length&&eng.alive&&SCH===eng)onCode(r[0].rawValue)}catch(e){}eng.busy=false}
+  if(!eng.hint&&!SCC&&Date.now()-eng.t0>5000){eng.hint=true;sct.textContent="Не читається? Відведіть телефон на 20–25 см і ввімкніть 2× (ближче 12–15 см камера не фокусується), торкніться екрана для фокуса або натисніть «Фото»."}
   eng.t=setTimeout(loop,60)};
  loop()}
 function scToggleUI(){const b=$("#scc");if(b){b.classList.toggle("on",SCC);b.setAttribute("aria-pressed",SCC)}scStatus()}
@@ -1181,6 +1189,7 @@ $("#scn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  if(b.dataset.pick){$("#scs").hidden=true;setSCK(b.dataset.pick);startScan();return}
  if(b.dataset.scmode){if(b.dataset.scmode!=SCK)setSCK(b.dataset.scmode);return}
  if(b.dataset.z){scZoom(+b.dataset.z);return}
+ if(b.hasAttribute("data-cam")){const g=SCH;if(g&&g.cams&&g.cams.length>1){const i=g.cams.findIndex(c=>c.deviceId==g.curId),n=g.cams[(i+1)%g.cams.length];try{localStorage.setItem("sklad-cam",n.deviceId)}catch(_){}startScan()}return}
  if(b.hasAttribute("data-torch")){const g=SCH;if(g&&g.tr){g.torchOn=!g.torchOn;g.tr.applyConstraints({advanced:[{torch:g.torchOn}]}).catch(()=>{});b.classList.toggle("on",g.torchOn);b.setAttribute("aria-pressed",g.torchOn)}return}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#scs").hidden)closeScan()});
 $("#scn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();
