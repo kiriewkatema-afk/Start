@@ -335,6 +335,14 @@ main{padding-bottom:112px}#ft,#fs,#bsc2{display:none!important}
 #ud{bottom:calc(88px + env(safe-area-inset-bottom,0px)*.6)}#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px)*.6)}
 }
 </style>
+<style>
+.gbx{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.gbx .gh{font-weight:600}.gr{display:flex;align-items:center;gap:8px}.gr input{flex:1;min-width:0;text-align:center;font-size:18px}.gr .btn{min-width:44px;min-height:44px;font-size:20px}
+.gbx input[data-g]{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}.gmsg{min-height:1em}.ghs{display:grid;gap:4px;font-size:13px}.gst{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--wab);color:var(--wa)}.gst.done{background:var(--accb);color:var(--acc)}.gst.rejected,.gst.gone{background:var(--badb);color:var(--bad)}
+.actn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--wab);color:var(--wa);font-weight:500}.actn[hidden]{display:none}.actn .btn{min-height:36px;padding:0 14px;flex:none}
+#acw{position:fixed;inset:0;z-index:17;background:rgba(0,0,0,.42);display:flex;align-items:flex-end;justify-content:center}#acw[hidden]{display:none}
+.acd{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.ach{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.acr{display:flex;align-items:center;gap:8px}.acr input{width:84px;text-align:center;font:inherit;font-size:17px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.acr .btn{min-width:42px;min-height:42px}.acb{display:flex;gap:8px}.acb .btn{flex:1;min-height:44px}.acn{font-style:italic;color:var(--mut)}.bad2{color:var(--bad)}
+:root[data-ro] #actn,:root[data-ro] #acw{display:none!important}
+</style>
 </head>
 <body><div id="lg"><form id="lf"><h1 class="esb" style="font-size:22px"><svg class="esm" width="39" height="48" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b>Shelfy</b></span></h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — відкриється ваша пошта з готовим листом-заявкою в підтримку. Надішліть його, а поки заявку розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
 <section id="home" hidden aria-label="Стартовий екран"><div class="hm"><div class="hl"><svg class="esm" width="46" height="56" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b>Shelfy</b></span></div><p>Оберіть кімнату</p><div class="hg" id="hg"></div></div></section>
@@ -342,7 +350,8 @@ main{padding-bottom:112px}#ft,#fs,#bsc2{display:none!important}
 <main>
 <div class="hdr"><h1 class="esb" id="logo" role="button" tabindex="0" aria-label="На стартовий екран" title="На стартовий екран"><svg class="esm" width="34" height="42" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b>Shelfy</b></span></h1><span id="net" class="net on" role="status" aria-live="polite"><i></i><span>Онлайн</span></span><button class="hlp" id="supb" aria-label="Підтримка" title="Підтримка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.6"/><path d="M19 20a4 4 0 0 1-4 3h-2.5"/></svg></button><button class="hlp" id="ntb" aria-label="Сповіщення про терміни" title="Сповіщення про терміни"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="hlp" id="hlp" aria-label="Як користуватися" title="Як користуватися">?</button></div>
 <p class="sub">Сировина, матеріали та розчини за полицями</p>
-<div id="rob" class="rob" hidden><div><b>Режим перегляду.</b> <span id="robt">Заявку на реєстрацію сформовано.</span> Після того як адміністратор додасть вас до бази й надішле пароль, ви зможете вносити зміни.</div><div class="robb"><button class="btn" id="rres">Відкрити лист ще раз</button><button class="btn" id="rcpy">Скопіювати текст заявки</button></div></div>
+<div id="rob" class="rob" hidden><div><b>Режим перегляду.</b> <span id="robt">Заявку на реєстрацію сформовано.</span> Щоб узяти щось зі складу, відкрийте картку позиції й натисніть «Забрати»: адміністратор підтвердить запис. Після того як адміністратор додасть вас до бази й надішле пароль, ви зможете вносити зміни.</div><div class="robb"><button class="btn" id="rres">Відкрити лист ще раз</button><button class="btn" id="rcpy">Скопіювати текст заявки</button></div></div>
+<div id="actn" class="actn" hidden><span></span><button type="button" class="btn p" data-actopen>Переглянути</button></div>
 <div id="offb" class="offb" hidden><b>Немає зв’язку.</b> Можна працювати далі: зміни зберігаються на цьому пристрої й будуть внесені в базу одразу після підключення.</div>
 <div class="bar"><button class="btn p" id="rmb" aria-haspopup="true"><span id="rmn">Кімната 1</span> ▾</button></div>
 <div class="bar">
@@ -733,7 +742,7 @@ const fv=(f,v,un)=>f=="qty"?(v===""||v==null?"н/в":fq(v)+(un?" "+un:"")):f=="m
 function lgKind(e){if(e.a=="qty")return(+e.to||0)<(+e.fr||0)?"use":"fill";return e.a}
 const KL={add:["Додано","k-add"],dup:["Копія","k-add"],restore:["Відновлено","k-add"],import:["Імпорт","k-add"],use:["Використання","k-use"],fill:["Поповнення","k-add"],edit:["Зміна",""],move:["Переміщення","k-mv"],del:["Видалено","k-del"],delroom:["Видалено кімнату","k-del"],delshelf:["Видалено полицю","k-del"],rename:["Зміна списку",""]};
 function lgText(e){const k=lgKind(e);
-if(k=="use"||k=="fill"){const d=Math.round(((+e.to||0)-(+e.fr||0))*1000)/1000;return`${fv("qty",e.fr,e.un)} → ${fv("qty",e.to,e.un)} (${d>0?"+":"−"}${fq(Math.abs(d))})`}
+if(k=="use"||k=="fill"){const d=Math.round(((+e.to||0)-(+e.fr||0))*1000)/1000;return`${fv("qty",e.fr,e.un)} → ${fv("qty",e.to,e.un)} (${d>0?"+":"−"}${fq(Math.abs(d))})${e.g&&d<0?` · гість: ${esc(e.g)}`:""}`}
 if(k=="edit")return`${FL[e.f]||e.f}: ${esc(fv(e.f,e.fr,e.un))} → ${esc(fv(e.f,e.to,e.un))}`;
 if(k=="move")return`${esc(e.fr)} → ${esc(e.to)}`;
 if(k=="import")return`Файл «${esc(e.n)}»: ${e.cnt} поз.`;
@@ -1041,9 +1050,9 @@ const rr=()=>{if(!$("#home").hidden)homeR();const a=document.activeElement;if(a&
 document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(pend&&!(a&&a.tagName=="INPUT"&&a.closest("#tb,#sh"))){pend=false;render()}}));
 function chkRoom(){if(roomMade||!rm_||!ls_||rm_.metadata.fromCache||ls_.metadata.fromCache||!rm_.empty)return;roomMade=true;
 W(setDoc(doc(db,"rooms","r1"),{name:"Кімната 1",ord:1,shelves:metaSh&&metaSh.length?metaSh:["1","2","3","Ніша"]}))}
-function start(){setTimeout(instMaybe,2500);setTimeout(ntCheck,6000);onSnapshot(doc(db,"meta","codes"),sn=>{CODES=sn.exists()?(sn.data().m||{}):{}},console.error);onSnapshot(doc(db,"meta","backup"),sn=>{BK=sn.exists()?sn.data():{t:0};setTimeout(bkMaybe,4000)},console.error);
+function start(){actSub();setTimeout(instMaybe,2500);setTimeout(ntCheck,6000);onSnapshot(doc(db,"meta","codes"),sn=>{CODES=sn.exists()?(sn.data().m||{}):{}},console.error);onSnapshot(doc(db,"meta","backup"),sn=>{BK=sn.exists()?sn.data():{t:0};setTimeout(bkMaybe,4000)},console.error);
 onSnapshot(collection(db,"rows"),{includeMetadataChanges:true},sn=>{pW=sn.metadata.hasPendingWrites;fC=sn.metadata.fromCache;net()},console.error);
-onSnapshot(collection(db,"rows"),sn=>{rs_=sn;remoteWarn(sn);S.rows=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);chk();rr()},console.error);
+onSnapshot(collection(db,"rows"),sn=>{rs_=sn;remoteWarn(sn);S.rows=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);ovl();chk();rr()},console.error);
 onSnapshot(lc(),sn=>{ls_=sn;if(sn.exists()){S.lists={...S.lists,...sn.data()};metaSh=sn.data().shelves}syncSh();chk();chkRoom();rr()},console.error);
 onSnapshot(collection(db,"rooms"),sn=>{rm_=sn;S.rooms=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ord-b.ord);
 if(S.rooms.length&&!S.rooms.some(r=>r.id==CR))CR=S.rooms[0].id;chkRoom();syncSh();rr();refRm()},console.error)}
@@ -1165,7 +1174,7 @@ function single(r,raw){if(SCC)return quick(r);closeScan();goItem(r.id)}
 function quick(r){const st=+$("#stp").value||.1;
  scp(`<div class="qk"><div class="qkh"><b>${esc(r.name)||"Без назви"}</b><button class="btn" data-scgo="${esc(r.id)}">Відкрити</button></div>
  <div class="mut">${esc(placeS(r))}${r.lot?` · серія ${esc(r.lot)}`:""}</div><div>${expS(r)} <span class="stt ${sc(r.status)}">${esc(r.status)}</span></div>
- ${RO?`<div class="qkq"><span class="qv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span></div>`:`<div class="qkq"><button class="btn" data-qq="-1" data-id="${esc(r.id)}" aria-label="Менше на ${fq(st)}">−</button><span class="qv" id="qkv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span><button class="btn" data-qq="1" data-id="${esc(r.id)}" aria-label="Більше на ${fq(st)}">+</button></div><div class="mut qks">Крок ${fq(st)} ${esc(r.unit)} · зміни записуються в журнал</div>`}
+ ${RO?`<div class="qkq"><span class="qv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span></div>${guestBox(r,true)}`:`<div class="qkq"><button class="btn" data-qq="-1" data-id="${esc(r.id)}" aria-label="Менше на ${fq(st)}">−</button><span class="qv" id="qkv">${fq(r.qty)||"н/в"} ${esc(r.unit)}</span><button class="btn" data-qq="1" data-id="${esc(r.id)}" aria-label="Більше на ${fq(st)}">+</button></div><div class="mut qks">Крок ${fq(st)} ${esc(r.unit)} · зміни записуються в журнал</div>`}
  ${SCH?`<div class="mut qks">Камера працює — скануйте наступний код</div>`:""}</div>`,true)}
 function multi(L,x,raw){const mini=SCC,code=x.g?x.g.gtin:raw;L=[...L].sort((a,b)=>(a.exp||"9").localeCompare(b.exp||"9"));
  const nb=!RO&&!x.byId?`<button class="btn p" data-snew>${x.g&&x.g.lot&&!x.lotM.length?`Нова партія: серія ${esc(x.g.lot)}`:"Додати ще одну з цим кодом"}</button>`:"";
@@ -1274,6 +1283,65 @@ FSW.addEventListener("click",e=>{if(e.target===FSW){closeFilters();return}const 
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&FSW&&!FSW.hidden)closeFilters()});
 $("#af").addEventListener("click",e=>{const b=e.target.closest("[data-afc]");if(!b)return;const k=b.dataset.afc,all=k=="all";if(all||k=="t")F.t="";if(all||k=="s")F.s="";if(all||k=="e")F.e="";if(all||k=="q"){F.q="";$("#q").value=""}syncSel();render()});
 document.addEventListener("click",e=>{const b=e.target.closest("#bf");if(!b)return;e.stopPropagation();e.preventDefault();openFilters()},true);
+/* Дії гостей: заявка «Забрати» з підтвердженням адміністратора */
+var ACT=[],PS=new Map(),AW=null,ACTB=new Set(),actOff=null,GST={q:"1",n:"",t:""};try{GST.n=localStorage.getItem("sklad-gn")||""}catch(e){}
+const ASL={pending:"очікує підтвердження",done:"підтверджено",rejected:"відхилено",gone:"позиції немає"};
+function ovl(){for(const r of S.rows){if(r._q0!==undefined){r.qty=r._q0;delete r._q0;delete r._pq}}
+ if(!RO)return;for(const r of S.rows){const d=PS.get(r.id);if(!d||r.qty==null||r.qty==="")continue;r._q0=r.qty;r._pq=d;r.qty=Math.max(0,Math.round((Number(r.qty)+d)*1000)/1000)}}
+function actSub(){if(actOff)return;const u=auth.currentUser;if(!u)return;
+ const q=RO?query(collection(db,"actions"),where("uid","==",u.uid)):query(collection(db,"actions"),where("status","==","pending"));
+ actOff=onSnapshot(q,sn=>{ACT=sn.docs.map(d=>({...d.data(),id:d.id}));actUpd()},e=>{console.error(e);ACT=[];actUpd()})}
+function actUpd(){PS=new Map();if(RO){for(const a of ACT)if(a.status=="pending")PS.set(a.rid,(PS.get(a.rid)||0)+(+a.delta||0));ovl();rr()}
+ else{actBadge();if(AW&&!AW.hidden)actRender()}}
+function actBadge(){const n=ACT.length,b=$("#actn");if(b){b.hidden=!n||RO;const t=b.querySelector("span");if(t)t.textContent=`${n} ${n==1?"дія гостя чекає":"дій гостей чекають"} підтвердження`}document.title=(n&&!RO?`(${n}) `:"")+"Shelfy"}
+/* — гість — */
+function guestBox(r,c){const un=esc(r.unit||""),my=ACT.filter(a=>a.rid==r.id).sort((a,b)=>b.ts-a.ts).slice(0,3);
+ const pend=r._pq?`<div class="mut">З урахуванням ваших заявок: −${fq(Math.abs(r._pq))} ${un} очікує підтвердження</div>`:"";
+ const hist=my.length&&!c?`<div class="ghs">${my.map(a=>`<div><span class="gst ${esc(a.status)}">${ASL[a.status]||esc(a.status)}</span> −${fq(Math.abs(a.delta))} ${esc(a.unit||"")}<span class="mut"> · ${dayL(a.ts)} ${tmL(a.ts)}</span></div>`).join("")}</div>`:"";
+ return `<div class="gbx" data-gid="${esc(r.id)}"><div class="gh">Забрати зі складу</div>${pend}<div class="gr"><button type="button" class="btn" data-gq="-1" aria-label="Менше">−</button><input data-g="q" type="text" inputmode="decimal" value="${esc(GST.q)}" aria-label="Кількість"><span class="mut">${un}</span><button type="button" class="btn" data-gq="1" aria-label="Більше">+</button></div><input data-g="n" placeholder="Ваше ім’я" value="${esc(GST.n)}" autocomplete="name" aria-label="Ваше ім’я">${c?"":`<input data-g="t" placeholder="Для чого (необов’язково)" value="${esc(GST.t)}" aria-label="Примітка">`}<button type="button" class="btn p" data-gtake>Забрати</button><div class="gmsg sub2" role="status"></div>${hist}</div>`}
+function guestSheet(){const id=SH.dataset.open;if(!id||SH.hidden)return;const r=byId(id),h=SH.querySelector(".sp .hd");if(!r||!h)return;h.insertAdjacentHTML("afterend",guestBox(r))}
+const _fillSheet=fillSheet;fillSheet=function(){_fillSheet();if(RO)guestSheet()};
+function guestTake(box){const r=byId(box.dataset.gid),m=box.querySelector(".gmsg"),say=t=>{m.textContent=t};if(!r)return;
+ const q=Math.round((parseFloat(String(GST.q).replace(",","."))||0)*1000)/1000,n=(GST.n||"").trim();
+ if(!(q>0))return say("Вкажіть кількість більше нуля.");if(!n)return say("Вкажіть ваше ім’я, щоб адміністратор знав, хто забрав.");
+ const av=(r.qty==null||r.qty==="")?null:+r.qty;if(av!=null&&q>av)return say(`На складі лише ${fq(av)} ${r.unit||""}.`);
+ const u=auth.currentUser;if(!u)return say("Немає зв’язку з обліковим записом. Спробуйте ще раз.");
+ setDoc(doc(db,"actions",nid()),{uid:u.uid,rid:r.id,name:r.name||"",unit:r.unit||"",room:rm(r),shelf:r.shelf||"",sec:r.sec||"",delta:-q,who:n.slice(0,60),note:(GST.t||"").trim().slice(0,200),status:"pending",ts:Date.now(),q0:av}).catch(e=>{console.error(e);toast("Не вдалося надіслати заявку. Перевірте зв’язок або доступ")});
+ GST.q="1";GST.t="";say("Заявку надіслано. Вона чекає підтвердження адміністратора.");toast("Записано: очікує підтвердження");vib(20)}
+document.addEventListener("input",e=>{const g=e.target&&e.target.dataset&&e.target.dataset.g;if(!g)return;GST[g]=e.target.value;if(g=="n"){try{localStorage.setItem("sklad-gn",e.target.value)}catch(_){}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gq],[data-gtake]");if(!b)return;e.stopPropagation();e.preventDefault();const box=b.closest(".gbx");if(!box)return;
+ if(b.dataset.gq){const r=byId(box.dataset.gid),un=((r&&r.unit)||"").toLowerCase(),st=un=="шт"?1:(un=="г"||un=="мл")?10:.1,i=box.querySelector('[data-g="q"]');let v=parseFloat(String(i.value).replace(",","."))||0;v=Math.max(0,Math.round((v+(+b.dataset.gq)*st)*1000)/1000);i.value=fq(v)||"0";GST.q=i.value;return}
+ guestTake(box)},true);
+/* — адміністратор — */
+function openAct(){try{cl();closeRm()}catch(e){}actRender();AW.hidden=false;const n=AW.querySelector(".fsp");if(n)n.focus({preventScroll:true})}
+function closeAct(){AW.hidden=true;AW.innerHTML=""}
+function actCard(a){const r=byId(a.rid),q=Math.abs(+a.delta||0),un=esc(a.unit||(r&&r.unit)||""),cur=r&&r.qty!=null&&r.qty!==""?+r.qty:null;
+ return `<div class="acd" data-aid="${esc(a.id)}"><div class="ach"><b>${esc((r&&r.name)||a.name||"Без назви")}</b><span class="mut">${esc(a.who||"Гість")} · ${dayL(a.ts)} ${tmL(a.ts)}</span></div><div class="mut">${r?esc(placeS(r)):esc(roomName(a.room||"r1"))+" · "+esc(shL(a.shelf))+(a.sec?" · "+esc(a.sec):"")}</div>${a.note?`<div class="acn">«${esc(a.note)}»</div>`:""}`+
+ (r?`<div class="acr"><span>Забрав(ла):</span><button type="button" class="btn" data-aqq="-1" aria-label="Менше">−</button><input class="aq" inputmode="decimal" value="${fq(q)}" aria-label="Кількість"><button type="button" class="btn" data-aqq="1" aria-label="Більше">+</button><span class="mut">${un}</span></div><div class="mut">На складі зараз: ${cur==null?"н/в (кількість не зміниться)":fq(cur)+" "+un}${cur!=null&&q>cur?` <b class="bad2">· менше, ніж у заявці</b>`:""}</div><div class="acb"><button type="button" class="btn p" data-ay>Підтвердити</button><button type="button" class="btn" data-an>Відхилити</button></div>`
+ :`<div class="mut">Позицію вже видалено.</div><div class="acb"><button type="button" class="btn" data-an>Закрити заявку</button></div>`)+`</div>`}
+function actRender(){const k=AW.querySelector(".fsp"),st=k?k.scrollTop:0,L=[...ACT].sort((a,b)=>a.ts-b.ts);
+ AW.innerHTML=`<div class="fsp" role="dialog" aria-modal="true" aria-label="Заявки гостей" tabindex="-1"><div class="fh"><b>Заявки гостей</b><button type="button" class="btn" data-acx>Закрити</button></div>${L.length?L.map(actCard).join("")+(L.length>1?`<button type="button" class="btn p fok" data-acall>Підтвердити все (${L.length})</button>`:""):`<p class="mut">Немає заявок, які чекають підтвердження.</p>`}</div>`;
+ const n=AW.querySelector(".fsp");if(n)n.scrollTop=st}
+function actDo(c,yes){const id=c.dataset.aid,a=ACT.find(x=>x.id==id);if(!a||a.status!="pending"||ACTB.has(id))return;ACTB.add(id);const ar=doc(db,"actions",id),done=()=>ACTB.delete(id),now=Date.now();
+ if(!yes){setDoc(ar,{status:"rejected",by:me(),at:now},{merge:true}).catch(console.error).finally(done);return}
+ const r=byId(a.rid),b=writeBatch(db);
+ if(!r){b.set(ar,{status:"gone",by:me(),at:now},{merge:true});b.commit().catch(console.error).finally(done);return}
+ const ie=c.querySelector(".aq"),q=Math.max(0,Math.round((parseFloat(String(ie?ie.value:Math.abs(a.delta)).replace(",","."))||0)*1000)/1000);
+ if(!(q>0)){toast("Вкажіть кількість більше нуля");done();return}
+ const cur=(r.qty==null||r.qty==="")?null:+r.qty;let nq=null;
+ if(cur!=null){nq=Math.max(0,Math.round((cur-q)*1000)/1000);b.set(rc(r.id),cur-q<0?{qty:nq}:{qty:increment(-q)},{merge:true})}
+ b.set(ar,{status:"done",by:me(),at:now,qd:q,...(nq!=null?{qa:nq}:{})},{merge:true});
+ b.commit().then(()=>{if(nq!=null){LL=null;lg("qty",r,{f:"qty",fr:cur,to:nq,un:r.unit||"",g:a.who||""})}toast("Підтверджено")}).catch(e=>{console.error(e);toast("Не вдалося підтвердити")}).finally(done)}
+AW=document.createElement("div");AW.id="acw";AW.hidden=true;document.body.append(AW);
+AW.addEventListener("click",e=>{if(e.target===AW){closeAct();return}const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-acx")){closeAct();return}
+ const c=b.closest("[data-aid]");
+ if(b.dataset.aqq&&c){const i=c.querySelector(".aq"),u=((byId((ACT.find(x=>x.id==c.dataset.aid)||{}).rid)||{}).unit||"").toLowerCase(),st=u=="шт"?1:(u=="г"||u=="мл")?10:.1;i.value=fq(Math.max(0,Math.round(((parseFloat(String(i.value).replace(",","."))||0)+(+b.dataset.aqq)*st)*1000)/1000))||"0";return}
+ if(b.hasAttribute("data-ay")&&c){actDo(c,true);return}
+ if(b.hasAttribute("data-an")&&c){actDo(c,false);return}
+ if(b.hasAttribute("data-acall")){AW.querySelectorAll("[data-aid]").forEach(c=>{if(c.querySelector("[data-ay]"))actDo(c,true)})}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&AW&&!AW.hidden)closeAct()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-actopen]");if(!b)return;e.stopPropagation();e.preventDefault();openAct()},true);
 /* Стартовий екран */ function homeR(){const g=$("#hg");g.innerHTML=S.rooms.length?S.rooms.map(r=>`<button class="hc${r.id==CR?" on":""}" data-hr="${esc(r.id)}"><b>${esc(r.name)}</b><span>${cnt(r.id)} поз. · ${(r.shelves||[]).length} полиць</span></button>`).join(""):`<p>Завантаження…</p>`} function showHome(){homeR();$("#home").hidden=false;$("#home").scrollTop=0} function hideHome(){$("#home").hidden=true} $("#hg").addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;setSC("r");setRoom(b.dataset.hr);hideHome()}); $("#logo").addEventListener("click",()=>{RMN.hidden=true;showHome()}); $("#logo").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();RMN.hidden=true;showHome()}}); onAuthStateChanged(auth,u=>{$("#lg").hidden=!!u;if(u)setRO(!!u.isAnonymous);if(u&&!started){started=true;start()}if(!u&&started)location.reload()});
 $("#regb").onclick=()=>{$("#lf").hidden=true;$("#rf").hidden=false;$("#rerr").textContent="";const v=$("#em").value.trim();if(v)$("#rem").value=v;$("#rem").focus()};
 $("#rres").onclick=()=>{const x=regLoad();if(x){regOpen(x);toast("Відкрито лист із заявкою")}};$("#rcpy").onclick=regCopy;
