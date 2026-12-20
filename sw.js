@@ -2,8 +2,8 @@
  * — сторінка, css і js: спершу мережа (щоб оновлення приходили одразу), без зв'язку — з кешу;
  * — бібліотеки (vendor/, Firebase SDK, шрифти): з кешу, бо їхні адреси не змінюються;
  * — запити до бази Firestore і входу не кешуються (Firebase має власний офлайн-кеш). */
-const VER = "shelfy-2.0.1";
-const CORE = ["./", "index.html", "shelfy.css?v=2.0", "app.js?v=2.0", "manifest.webmanifest", "icon-192.png"];
+const VER = "shelfy-2.0.3";
+const CORE = ["./", "index.html", "shelfy.css?v=2.0.2", "app.js?v=2.0.2", "manifest.webmanifest", "icon-192.png"];
 const LIBS = ["html5-qrcode.min.js", "ponyfill.js", "zxing-exported.js", "zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
