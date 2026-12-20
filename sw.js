@@ -2,9 +2,9 @@
  * — сторінка, css і js: спершу мережа (щоб оновлення приходили одразу), без зв'язку — з кешу;
  * — бібліотеки (vendor/, Firebase SDK, шрифти): з кешу, бо їхні адреси не змінюються;
  * — запити до бази Firestore і входу не кешуються (Firebase має власний офлайн-кеш). */
-const VER = "shelfy-2.0";
-const CORE = ["./", "index.html", "css/shelfy.css?v=2.0", "js/app.js?v=2.0", "manifest.webmanifest", "icon-192.png"];
-const LIBS = ["vendor/html5-qrcode.min.js", "vendor/barcode-detector/ponyfill.js", "vendor/barcode-detector/zxing-exported.js", "vendor/zxing/zxing_reader.wasm"];
+const VER = "shelfy-2.0.1";
+const CORE = ["./", "index.html", "shelfy.css?v=2.0", "app.js?v=2.0", "manifest.webmanifest", "icon-192.png"];
+const LIBS = ["html5-qrcode.min.js", "ponyfill.js", "zxing-exported.js", "zxing_reader.wasm"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all([...CORE, ...LIBS].map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k != VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-const isLib = u => u.origin == location.origin ? u.pathname.includes("/vendor/") :
+const isLib = u => u.origin == location.origin ? /\/(html5-qrcode\.min|ponyfill|zxing-exported)\.js$|\.wasm$/.test(u.pathname) :
   (u.hostname == "www.gstatic.com" && u.pathname.startsWith("/firebasejs/")) || u.hostname == "fonts.gstatic.com" || u.hostname == "fonts.googleapis.com" ||
   u.hostname == "cdn.jsdelivr.net" || u.hostname == "cdnjs.cloudflare.com";
 self.addEventListener("fetch", e => {
