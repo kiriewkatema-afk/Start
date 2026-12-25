@@ -189,6 +189,22 @@ html.u3.u3d #rmb:hover{color:var(--acc)}
 html.u3mini .u3sb{gap:6px;padding:0 0 12px;margin-bottom:4px;border-bottom:1px solid var(--line);min-height:0}
 html.u3mini .u3sb #logo{justify-content:center}
 #u3new{font-size:13px;min-height:32px;padding:0 12px;margin-left:auto;flex:none}
+/* меню телефона прокручуються, якщо не вміщаються */
+.gmp{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.u3.u3m .gmp{top:8px!important;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px)}
+#u3bp,#u3am{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.u3.u3m #u3am{align-content:start}
+/* телефон: сторінка ніколи не ширша за екран, усе по центру */
+@media (max-width:760px){
+ html,body{overflow-x:clip}
+ #tb>tr>td{max-width:0}
+ .shh .add{min-width:44px}
+ .card,.gcard{min-width:0;max-width:100%;box-sizing:border-box}
+ .card .c1,.gcard .c1{min-width:0}
+ .card .c1>*,.gcard .c1>*{min-width:0}
+ .card .c3,.gcard .c3{min-width:0;flex-wrap:wrap}
+}
+@media (max-width:360px){.shh{gap:6px}.shh .add{min-width:34px;padding-left:8px;padding-right:8px}}
 </style>
 </head>
 <body><div id="lg"><form id="lf"><h1 class="esb" style="font-size:22px"><svg class="esm" width="39" height="48" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b class="sfw" aria-label="Shelfff">Shel<i class="sf1">f</i><i class="sf2">f</i><i class="sf3">f</i></b></span></h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — відкриється ваша пошта з готовим листом-заявкою в підтримку. Надішліть його, а поки заявку розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
