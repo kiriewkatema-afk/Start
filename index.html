@@ -1,16 +1,201 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shelfy</title>
+<title>Shelfff</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6b73"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%230F5C63'/><g transform='translate(60 60) scale(0.76) translate(-60 -57)'><rect x='56' y='52' width='14' height='14' rx='2.5' fill='%23F6B511'/><rect x='44' y='88' width='14' height='14' rx='2.5' fill='%23F6B511'/><path d='M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28' stroke='%23ffffff' stroke-width='8' fill='none' stroke-linejoin='round'/><path d='M46 22L57 33L80 8' stroke='%230F5C63' stroke-width='12' fill='none'/><path d='M46 22L57 33L80 8' stroke='%236FD19B' stroke-width='6.5' fill='none'/></g></svg>"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shelfy.css?v=2.0.2">
+<link rel="stylesheet" href="shelfy.css?v=2.2.0">
+<style id="v22">.sfw{font-weight:700;letter-spacing:-.03em;white-space:nowrap;padding-right:3px}.sfw i{font-style:normal;letter-spacing:0;margin-left:.035em}.esb span:has(.sfw){overflow:visible;padding-right:2px}.sf1{color:color-mix(in srgb,var(--acc) 68%,var(--bg))}.sf2{color:color-mix(in srgb,var(--acc) 82%,var(--bg));font-size:.81em}.sf3{color:var(--acc);font-size:.62em}/* ===== Shelfff 2.1 ===== */
+.u2db{display:inline-grid;place-items:center}
+.u2db svg{display:block}
+#ud{white-space:normal;max-width:calc(100vw - 24px)}
+#ud.u2u{overflow:hidden;z-index:70;width:max-content;max-width:min(560px,calc(100vw - 24px));white-space:normal;line-height:1.3;border-radius:18px}
+#ud.u2u>span,#ud.u2u>div{flex:1;min-width:0}
+#ud.u2u .btn{flex:none}
+@media (max-width:760px){#ud.u2u{width:calc(100vw - 24px);font-size:13px}}
+#ud.u2u::after{content:"";position:absolute;left:16px;right:16px;bottom:3px;height:2px;border-radius:2px;background:currentColor;opacity:.45;transform-origin:left;animation:u2bar 5s linear forwards}
+@keyframes u2bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* Карта */
+.u2mt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.u2mt button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.u2mt button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.u2mt button b{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--hl);color:var(--ink);font-size:12px}
+.u2mq input[type=search]{flex:1;min-width:200px;font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.u2tg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);cursor:pointer;white-space:nowrap}
+.u2sum{margin:6px 0 10px}
+.u2g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.u2c{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px;min-height:96px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--sh1);cursor:pointer;position:relative;transition:transform .12s,opacity .2s}
+.u2c:hover{transform:translateY(-1px)}
+.u2c.hit{border-color:var(--wa);box-shadow:0 0 0 2px var(--wab),var(--sh1)}
+.u2c.me{border-color:var(--acc);box-shadow:0 0 0 3px var(--accb),var(--sh1)}
+.u2c.dim{opacity:.45}
+.u2h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.u2h span{font-size:12px;color:var(--mut)}
+.u2s{display:flex;flex-wrap:wrap;gap:4px}
+.u2s i{font-style:normal;font-size:11px;padding:2px 6px;border-radius:6px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.u2s i.on{background:var(--hl);color:var(--ink);border-color:transparent;font-weight:600}
+.u2b{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.u2b em,.u2lg em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px}
+.u2b em.bad,.u2lg em.bad{background:var(--badb);color:var(--bad)}
+.u2b em.soon,.u2lg em.soon{background:var(--wab);color:var(--wa)}
+.u2b em.low,.u2lg em.low{background:var(--inb);color:var(--in)}
+.u2b em.ok{background:var(--okb);color:var(--ok)}
+.u2lg em.hitl{border:2px solid var(--wa)}
+.u2f{font-size:12px;line-height:1.35;color:var(--ink);background:var(--hlb,rgba(246,181,17,.12));border-radius:8px;padding:6px 8px}
+.u2i{height:6px;border-radius:3px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.u2i i{display:block;height:100%;background:var(--ok)}
+.u2it{font-size:11px}
+.u2me{position:absolute;top:-9px;right:10px;font-size:11px;font-weight:600;background:var(--acc);color:#fff;padding:2px 8px;border-radius:999px}
+.u2lg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.u2pin{font-size:13px;padding:5px 10px}
+/* Мій день */
+.u2hi{font-size:18px;font-weight:600;margin:0 0 12px}
+.u2hi .mut{font-size:14px;font-weight:400;display:block;margin-top:2px}
+.u2dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.u2d{font:inherit;text-align:left;display:grid;gap:2px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--sh1);cursor:pointer}
+.u2d b{font-size:28px;letter-spacing:-.03em}
+.u2d span{font-size:14px;font-weight:500}
+.u2d small{font-size:12px;color:var(--mut)}
+.u2d.bad b{color:var(--bad)}.u2d.wa b{color:var(--wa)}.u2d.ok b{color:var(--ok)}
+.u2l{display:grid;gap:6px;margin-top:6px}
+.u2l button{font:inherit;text-align:left;display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.u2l button span{font-size:12px;color:var(--mut)}
+.u2act{margin-top:12px}
+.u2df{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+/* Тур */
+#u2t{position:fixed;inset:0;z-index:80}
+#u2t[hidden]{display:none}
+.u2th{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,24,28,.58);transition:all .25s ease;pointer-events:none;outline:2px solid #F6B511;outline-offset:2px}
+.u2tb{position:fixed;background:var(--card);color:var(--ink);border-radius:18px;padding:16px 16px 12px;box-shadow:0 18px 48px rgba(0,0,0,.28);transition:top .25s,left .25s}
+.u2tn{font-size:12px;margin-bottom:4px}
+.u2tt{display:block;font-size:17px;margin-bottom:6px}
+.u2tx{margin:0 0 12px;font-size:14px;line-height:1.45}
+.u2ta{display:flex;gap:8px;align-items:center}
+.u2ta [hidden]{display:none}
+/* Підказки */
+.u2hint{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--hlb,rgba(246,181,17,.12));color:var(--ink);font-size:14px;line-height:1.45;text-align:left;white-space:normal}
+.u2hint button,.nf .u2hint button{text-decoration:none;font:inherit;font-size:13px;margin:6px 6px 0 0;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer}
+@media (max-width:760px){.u2g{grid-template-columns:repeat(2,1fr)}.u2dg{grid-template-columns:repeat(2,1fr)}.u2d b{font-size:24px}.u2mq{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.u2th,.u2tb,.u2c{transition:none}#ud.u2u::after{animation:none}}
+/* ===== Shelfff 2.2: розташування ===== */
+#u3side,#u3top,#u3fab,#u3flt,#u3bday,#u3bsk,#u3bm,#u3att{display:none}
+html:not(.u3) #u3bell,html:not(.u3) #u3av{display:none}
+.u3ib{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.u3ib:hover{border-color:var(--acc);color:var(--acc)}
+.u3ib em{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font:600 11px/18px Onest,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2px var(--bg)}
+.u3ib em[hidden]{display:none}
+.u3ava{width:40px;height:40px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:600 14px Onest,system-ui,sans-serif;display:inline-grid;place-items:center;cursor:pointer;flex:none;padding:0;letter-spacing:.02em}
+.u3ava.big{width:44px;height:44px;cursor:default}
+html.u3 #u3att{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:10px 14px;border:0;border-radius:14px;background:var(--wab);color:var(--wa);font:inherit;font-weight:600;cursor:pointer;text-align:left}
+html.u3 #u3att[hidden]{display:none}
+#u3att i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+#u3att b{margin-left:auto;font-weight:600}
+#u3bp,#u3am{position:fixed;z-index:30;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2);padding:12px;overflow:auto;max-height:min(78vh,720px)}
+#u3bp[hidden],#u3am[hidden]{display:none}
+#u3bp{width:440px}
+#u3am{width:300px;display:grid;gap:2px}
+.u3ph{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.u3ph b{font-size:16px}
+#u3bp #uxat{margin:0}
+#u3bp #uxat .uxah{pointer-events:none}
+#u3bp #uxat .uxcv{display:none}
+#u3bp #bkp{position:static!important;transform:none!important;width:auto!important;max-width:none!important;left:auto!important;bottom:auto!important;margin:10px 0 0;box-shadow:none!important;border:1px solid var(--line)}
+#u3bp #bkp:not(.on){display:none}
+.u3emp{margin:6px 4px 4px}
+.u3emp[hidden]{display:none}
+.u3mh{display:flex;gap:12px;align-items:center;padding:4px 6px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.u3mh>span:last-child{display:grid;min-width:0}
+.u3mh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u3mh .mut{font-size:13px}
+.u3net{padding:0 6px 6px}
+.u3net:empty{display:none}
+.u3mi{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.u3mi:hover,.u3mi:focus-visible{background:var(--bg)}
+.u3mi svg{color:var(--mut);flex:none}
+.u3mi.bad{color:var(--bad)}.u3mi.bad svg{color:var(--bad)}
+.u3sw{font-weight:600}
+
+/* ---------- Комп'ютер ---------- */
+html.u3.u3d body{padding-left:252px}
+html.u3.u3d.u3mini body{padding-left:76px}
+html.u3.u3d #u3side{display:flex;flex-direction:column;gap:4px;position:fixed;z-index:13;left:0;top:0;bottom:0;width:252px;box-sizing:border-box;padding:16px 12px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden}
+html.u3.u3d.u3mini #u3side{width:76px;padding:16px 10px}
+.u3sb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 12px;min-height:44px}
+.u3sb #logo{margin:0;font-size:22px}
+.u3x{width:32px;height:32px;border-radius:10px;border:0;background:transparent;color:var(--mut);display:inline-grid;place-items:center;cursor:pointer;font:inherit;font-size:18px;padding:0;flex:none}
+.u3x:hover{background:var(--bg);color:var(--ink)}
+.u3h{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.u3r,.u3n{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:7px 10px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;position:relative}
+.u3r:hover,.u3n:hover{background:var(--bg)}
+.u3r.on{background:var(--accb);color:var(--acc);font-weight:600}
+.u3ri{width:28px;height:28px;border-radius:9px;background:var(--bg);display:inline-grid;place-items:center;font-size:13px;font-weight:700;flex:none;color:var(--acc)}
+.u3r.on .u3ri{background:var(--acc);color:#fff}
+.u3l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u3r em,.u3n em{font-style:normal;font-size:12px;color:var(--mut)}
+.u3n svg{color:var(--mut);flex:none}
+.u3n:hover svg{color:var(--acc)}
+.u3n em.u3bd{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--bad);color:#fff;display:inline-grid;place-items:center;font-weight:600;box-sizing:border-box}
+.u3sn{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:2px}
+.u3sr{display:grid;gap:2px}
+.u3sp{flex:1;min-height:12px}
+.u3sf{padding-top:10px;border-top:1px solid var(--line);display:grid;gap:2px}
+.u3sf .u3n{min-height:38px;font-size:14px;color:var(--mut)}
+html.u3mini .u3l,html.u3mini .u3h,html.u3mini .u3r em,html.u3mini #u3side #logo span{display:none}
+html.u3mini .u3sb{flex-direction:column;padding:0 0 10px}
+html.u3mini .u3r,html.u3mini .u3n{justify-content:center;padding:7px 0}
+html.u3mini .u3n em.u3bd{position:absolute;top:2px;right:6px;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+html.u3.u3d .hdr,html.u3.u3d p.sub,html.u3.u3d .bgrp,html.u3.u3d #out{display:none!important}
+html.u3.u3d #u3top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:12;margin:0 -16px 14px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.u3ts{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.u3ts #q{flex:1;max-width:none;min-width:200px;width:auto}
+.u3ta{display:flex;align-items:center;gap:10px;flex:none}
+#u3add{display:inline-flex;align-items:center;gap:6px}
+html[data-ro] #u3add,html[data-ro] #u3fab{display:none!important}
+/* картка позиції — панель праворуч, список лишається видно */
+html.u3.u3d #sh{inset:0 0 0 auto;width:min(560px,46vw);background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;align-items:stretch;justify-content:stretch;pointer-events:none}
+html.u3.u3d #sh .sp{pointer-events:auto;max-width:none;width:100%;max-height:none;height:100%;border-radius:24px 0 0 24px;box-shadow:-18px 0 48px rgba(10,30,34,.18);border-left:1px solid var(--line);padding-top:16px}
+html.u3.u3d #sh .sp::before{display:none}
+
+/* ---------- Телефон ---------- */
+html.u3.u3m .hdr #net,html.u3.u3m .hdr #supb,html.u3.u3m .hdr #ntb,html.u3.u3m .hdr #u2dayb,html.u3.u3m .hdr #hlp{display:none!important}
+html.u3.u3m .hdr #gear{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden;margin:0;padding:0;border:0}
+html.u3.u3m .hdr{position:relative}
+html.u3.u3m #u3bell{margin-left:auto}
+html.u3.u3m p.sub{display:none}
+html.u3.u3m .bar:has(#q){position:sticky;top:0;z-index:6;display:flex;gap:8px;align-items:center;margin-left:-16px;margin-right:-16px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.u3.u3m .bar:has(#q) #q{flex:1;min-width:0}
+html.u3.u3m #u3flt{display:inline-flex;align-items:center;gap:6px;min-height:44px;flex:none}
+#u3flt.act{background:var(--accb);color:var(--acc);border-color:var(--acc)}
+html.u3.u3m #bb #bs,html.u3.u3m #bb #ba,html.u3.u3m #bb #bf{display:none!important}
+html.u3.u3m #bb #u3bday,html.u3.u3m #bb #u3bsk,html.u3.u3m #bb #u3bm{display:flex}
+#bb #u3bsk.on{color:var(--acc)}
+html[data-ro] #bb #u3bday{display:none!important}
+html.u3.u3m #u3fab{display:grid;place-items:center;position:fixed;z-index:11;right:16px;bottom:calc(100px + env(safe-area-inset-bottom,0px)*.6);width:56px;height:56px;border-radius:18px;border:0;background:var(--acc);color:#fff;box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 40%,transparent);cursor:pointer}
+html.u3.u3m #u3fab svg{width:26px;height:26px}
+html.u3.u3m #u3bp,html.u3.u3m #u3am{left:8px;right:8px;top:8px;width:auto;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px)}
+@media (prefers-reduced-motion:reduce){#u3top{-webkit-backdrop-filter:none;backdrop-filter:none}}
+html.u3.u3d #u3top #q{min-height:44px;box-sizing:border-box;padding:8px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;outline:none}
+html.u3.u3d #u3top #q:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accb)}
+html.u3.u3d #rmb{background:transparent;color:var(--ink);box-shadow:none;border:0;font-size:24px;font-weight:700;letter-spacing:-.02em;padding:0 4px;min-height:40px}
+html.u3.u3d #rmb:hover{color:var(--acc)}
+#u3am #net{width:auto!important;height:auto!important;padding:5px 12px!important;display:inline-flex!important;gap:8px;align-items:center}
+#u3am #net span{position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;font-size:13px!important;opacity:1!important;display:inline!important}
+.u3ri{background:transparent!important;color:var(--mut)!important;width:28px;height:28px}
+.u3ri svg{width:20px;height:20px}
+.u3r.on .u3ri{color:var(--acc)!important}
+.u3r:hover .u3ri{color:var(--acc)!important}
+#u3side>*{flex-shrink:0}
+#u3side>.u3sp{flex:1 1 auto;flex-shrink:1}
+html.u3mini .u3sb{gap:6px;padding:0 0 12px;margin-bottom:4px;border-bottom:1px solid var(--line);min-height:0}
+html.u3mini .u3sb #logo{justify-content:center}
+#u3new{font-size:13px;min-height:32px;padding:0 12px;margin-left:auto;flex:none}
+</style>
 </head>
-<body><div id="lg"><form id="lf"><h1 class="esb" style="font-size:22px"><svg class="esm" width="39" height="48" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b>Shelfy</b></span></h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — відкриється ваша пошта з готовим листом-заявкою в підтримку. Надішліть його, а поки заявку розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
-<section id="home" hidden aria-label="Стартовий екран"><div class="hm"><div class="hl"><svg class="esm" width="46" height="56" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b>Shelfy</b></span></div><p>Оберіть кімнату</p><div class="hg" id="hg"></div></div></section>
+<body><div id="lg"><form id="lf"><h1 class="esb" style="font-size:22px"><svg class="esm" width="39" height="48" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b class="sfw" aria-label="Shelfff">Shel<i class="sf1">f</i><i class="sf2">f</i><i class="sf3">f</i></b></span></h1><input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" required><button class="btn p">Увійти</button><div id="err"></div><div class="lor"><span>або</span></div><button type="button" class="btn" id="regb">Бажаю зареєструватися</button></form><form id="rf" hidden><h1 style="font-size:22px">Заявка на реєстрацію</h1><p class="rfh">Вкажіть email — відкриється ваша пошта з готовим листом-заявкою в підтримку. Надішліть його, а поки заявку розглядають, ви зможете переглядати склад без права змін.</p><input id="rem" type="email" placeholder="Ваш робочий email" autocomplete="email" required><input id="rnm" type="text" placeholder="Ім’я та посада (необов’язково)" autocomplete="name" maxlength="80"><button class="btn p" id="rgo">Надіслати заявку й переглянути</button><div id="rerr"></div><button type="button" class="btn" id="rback">← Назад до входу</button></form></div>
+<section id="home" hidden aria-label="Стартовий екран"><div class="hm"><div class="hl"><svg class="esm" width="46" height="56" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b class="sfw" aria-label="Shelfff">Shel<i class="sf1">f</i><i class="sf2">f</i><i class="sf3">f</i></b></span></div><p>Оберіть кімнату</p><div class="hg" id="hg"></div></div></section>
 <div id="scn" hidden role="dialog" aria-modal="true" aria-label="Сканер"><div class="scb"><div class="scmd" role="group" aria-label="Тип коду"><button type="button" data-scmode="bar" aria-pressed="true">Штрихкод</button><button type="button" data-scmode="qr" aria-pressed="false">QR-код</button></div><div class="scbr"><button class="btn sct2" id="scc" aria-pressed="false" title="Після кожного скану камера лишається відкритою — для приймання й інвентаризації">Підряд</button><button class="btn" id="scx" aria-label="Закрити сканер">✕</button></div></div><div id="scv"><div id="scr"></div><div class="scgd bar" id="scgd" aria-hidden="true"></div><div id="scctl" hidden></div></div><div class="scx"><button type="button" class="btn" id="schh">Історія</button><button type="button" class="btn" id="sinv" aria-pressed="false">Інвентаризація</button><button type="button" class="btn" id="sinr" hidden>Підсумок</button></div><div class="sct" id="sct" role="status">Наведіть камеру на штрихкод або QR-код</div><div class="scm"><input id="scq" placeholder="Або введіть код вручну" autocomplete="off" aria-label="Код вручну"><button class="btn p" id="scg">Знайти</button><label class="btn scph" for="scfi" title="Сфотографувати код камерою телефона — надійніше для дрібних штрихкодів"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Фото</label><input type="file" id="scfi" accept="image/*" capture="environment" hidden></div><div id="scfh" hidden></div><div id="scp" hidden></div><div id="scs" hidden><div class="scb"><b>Що скануємо?</b><button class="btn" id="scsx" aria-label="Закрити сканер">✕</button></div><div class="scs2"><button type="button" class="scs3" data-pick="bar"><svg width="64" height="44" viewBox="0 0 56 40" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="3" height="36"/><rect x="8" y="2" width="2" height="36"/><rect x="12" y="2" width="5" height="36"/><rect x="20" y="2" width="2" height="36"/><rect x="25" y="2" width="4" height="36"/><rect x="32" y="2" width="2" height="36"/><rect x="37" y="2" width="5" height="36"/><rect x="45" y="2" width="2" height="36"/><rect x="50" y="2" width="4" height="36"/></svg><b>Штрихкод</b><span>EAN, UPC, Code 128: лінійні коди на упаковці й етикетках</span></button><button type="button" class="scs3" data-pick="qr"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3"/></svg><b>QR-код</b><span>QR і Data Matrix: квадратні коди</span></button></div><p class="sct">Тип можна змінити вже під час сканування</p></div></div>
 <main>
-<div class="hdr"><h1 class="esb" id="logo" role="button" tabindex="0" aria-label="На стартовий екран" title="На стартовий екран"><svg class="esm" width="34" height="42" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b>Shelfy</b></span></h1><span id="net" class="net on" role="status" aria-live="polite"><i></i><span>Онлайн</span></span><button class="hlp" id="supb" aria-label="Підтримка" title="Підтримка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.6"/><path d="M19 20a4 4 0 0 1-4 3h-2.5"/></svg></button><button class="hlp" id="ntb" aria-label="Сповіщення про терміни" title="Сповіщення про терміни"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="hlp" id="hlp" aria-label="Як користуватися" title="Як користуватися">?</button><button class="hlp" id="gear" aria-label="Меню" aria-haspopup="dialog" aria-expanded="false" title="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+<div class="hdr"><h1 class="esb" id="logo" role="button" tabindex="0" aria-label="На стартовий екран" title="На стартовий екран"><svg class="esm" width="34" height="42" viewBox="12 0 96 118" aria-hidden="true"><rect class="b" x="56" y="52" width="14" height="14" rx="2.5"/><rect class="b" x="44" y="88" width="14" height="14" rx="2.5"/><path class="s" d="M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="o" d="M46 22L57 33L80 8" stroke-width="12" fill="none"/><path class="k" d="M46 22L57 33L80 8" stroke-width="6.5" fill="none"/></svg><span><b class="sfw" aria-label="Shelfff">Shel<i class="sf1">f</i><i class="sf2">f</i><i class="sf3">f</i></b></span></h1><span id="net" class="net on" role="status" aria-live="polite"><i></i><span>Онлайн</span></span><button class="hlp" id="supb" aria-label="Підтримка" title="Підтримка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4" height="6.5" rx="1.6"/><path d="M19 20a4 4 0 0 1-4 3h-2.5"/></svg></button><button class="hlp" id="ntb" aria-label="Сповіщення про терміни" title="Сповіщення про терміни"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="hlp" id="hlp" aria-label="Як користуватися" title="Як користуватися">?</button><button class="hlp" id="gear" aria-label="Меню" aria-haspopup="dialog" aria-expanded="false" title="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 <p class="sub">Сировина, матеріали та розчини за полицями</p>
 <div id="rob" class="rob" hidden><div><b>Режим перегляду.</b> <span id="robt">Заявку на реєстрацію сформовано.</span> Щоб узяти щось зі складу, відкрийте картку позиції й натисніть «Забрати»: адміністратор підтвердить запис. Після того як адміністратор додасть вас до бази й надішле пароль, ви зможете вносити зміни.</div><div class="robb"><button class="btn" id="rres">Відкрити лист ще раз</button><button class="btn" id="rcpy">Скопіювати текст заявки</button></div></div>
 <div id="actn" class="actn" hidden><span></span><button type="button" class="btn p" data-actopen>Переглянути</button></div>
@@ -42,4 +227,4 @@
 <div id="pop" hidden></div>
 <p class="note">Усі можливості програми описані за кнопкою «?» біля заголовка. Дані спільні для всіх користувачів і працюють без інтернету: зміни синхронізуються, коли з’являється зв’язок. Для резервної копії є експорт CSV.</p>
 </main>
-<script type="module" src="app.js?v=2.0.2"></script></body></html>
+<script type="module" src="app.js?v=2.2.0"></script></body></html>
