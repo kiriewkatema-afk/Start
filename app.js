@@ -1,7 +1,7 @@
 /* Shelfff 2.0 */
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,signInAnonymously,initializeAuth,inMemoryPersistence,createUserWithEmailAndPassword,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,arrayUnion,arrayRemove,writeBatch,query,orderBy,limit,getDocs,getDoc,where,increment,getCountFromServer}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,arrayUnion,arrayRemove,writeBatch,query,orderBy,limit,getDocs,getDoc,where,increment,getCountFromServer,getAggregateFromServer,sum as fsSum,count as fsCount}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCXXYa8bh7b0skg_KWKt3h6679zFoMmT10",authDomain:"sclad-aebf3.firebaseapp.com",projectId:"sclad-aebf3",storageBucket:"sclad-aebf3.firebasestorage.app",messagingSenderId:"41738664834",appId:"1:41738664834:web:0f0673da7b134ed0852d9b"});
 /* App Check: вставте ключ сайту reCAPTCHA v3 з консолі Firebase → App Check. Порожній рядок — App Check вимкнено */
 const APPCHECK_KEY="";
@@ -353,7 +353,7 @@ addEventListener("pointermove",swMove);addEventListener("pointerup",swUp);addEve
 document.addEventListener("pointerdown",e=>{noClick=0;if(SWO&&!document.querySelector(`#tb tr[data-id="${SWO}"] .sw`))SWO=null;if(SWO&&!e.target.closest(`#tb tr[data-id="${SWO}"] .sw`)){swClose(SWO,1);noClick=Date.now()+300}},true);
 /* Статус зв'язку */
 let pW=false,fC=false,wasOff=!navigator.onLine;
-function net(){const on=navigator.onLine,el=$("#net");let c,t;
+function net(){const on=navigator.onLine,el=$("#net");if(!el)return;let c,t;
 if(!on){c="off";t="Офлайн"}else if(pW){c="sync";t="Синхронізація…"}else if(fC){c="sync";t="Підключення…"}else{c="on";t="Онлайн"}
 el.className="net "+c;el.querySelector("span").textContent=t;el.title=on?(pW?"Зміни відправляються в базу":""):"Зміни буде внесено після підключення";$("#offb").hidden=on;
 if(!on)wasOff=true;else if(wasOff&&!pW&&!fC){wasOff=false;toast("Зв’язок відновлено, усі зміни збережено")}}
@@ -506,7 +506,7 @@ function helpA(){const S_=(n,k,t,sub,items)=>`<details class="hs" data-k="${k}">
  G("sy","Система",
   S_(19,"оновити в усіх нова версія розсилка","Оновити в усіх","Після заміни файлу на GitHub",["<b>«Розіслати»</b> → <b>«М’яко»</b>: програма оновиться в кожного, щойно людина завершить поточну дію.","<b>«Негайно»</b> — оновлення без очікування."])+
   S_(20,"повідомлення всім режим обслуговування технічні роботи","Повідомлення й режим обслуговування","Оголошення та технічні роботи",["<b>Повідомлення всім</b> — смужка вгорі в усіх відкритих копіях; кожен може її закрити, «Прибрати» знімає для всіх.","<b>Режим обслуговування</b> — редактори тимчасово лише переглядають, гості не створюють заявки. Не забудьте вимкнути."])+
-  S_(21,"використання база обсяг ліміт firebase активність","Використання бази","Обсяг і активність",["Лічильники позицій, записів журналу, заявок, кошика, входів і копій.","<b>Обсяг</b> — приблизна оцінка відносно безкоштовного 1 ГБ Firebase.","<b>Активність за 7 днів</b> — скільки дій записано щодня; безкоштовний ліміт — 20 000 записів на добу."]))+
+  S_(21,"використання база обсяг ліміт firebase активність","Використання бази","Обсяг і активність",["Лічильники позицій, записів журналу, заявок, кошика, входів і копій.","<b>Обсяг</b> — приблизна оцінка відносно безкоштовного 1 ГБ Firebase. Фото й файли з карток враховано за їхнім справжнім розміром, вони зазвичай займають найбільше місця.","<b>Активність за 7 днів</b> — скільки дій записано щодня; безкоштовний ліміт — 20 000 записів на добу."]))+
  `<p class="hnf" hidden>Нічого не знайдено. Спробуйте інше слово.</p></div></div>`}
 
 function helpOpen(html,grp){if($("#help"))return;const o=document.createElement("div");o.id="help";o.innerHTML=html||(RO?helpG():HELP);document.body.append(o);o.querySelector(".x").focus();
@@ -659,7 +659,7 @@ for(const sh of shs){h+=`<h2>${esc(shL(sh))}</h2><table><tr><th>Місце</th><
 for(const r of RS.filter(x=>x.shelf==sh))h+=`<tr class="${ex(r)}"><td>${esc(loc(r))}</td><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${esc(r.lot)}</td><td>${esc(r.pack)}</td><td>${esc(r.status)}</td><td>${r.exp?fd(r.exp):""}</td><td>${r.qty==null?"":esc(fq(r.qty)+" "+(r.unit||""))}</td><td class="f"></td><td class="n"></td></tr>`;
 h+="</table>"}
 if(!RS.length)h+="<p>Порожньо.</p>";h+=`<div class="sig"><div>Перевірив (ПІБ, підпис)</div><div>Дата</div><div>Затвердив</div></div></section>`}
-h+="</body></html>";const fr=document.createElement("iframe");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.append(fr);
+h+="</body></html>";if(typeof u8Out=="function"){u8Out(h,"Інвентаризація "+stamp,true);return}const fr=document.createElement("iframe");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.append(fr);
 const d=fr.contentDocument;d.open();d.write(h);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast("Друк недоступний у цьому браузері")}setTimeout(()=>fr.remove(),60000)},300);
 toast("Відкривається друк. Для PDF оберіть «Зберегти як PDF»")}
 async function xlsxJournal(from,to){const a=new Date(from+"T00:00:00").getTime(),b=new Date(to+"T23:59:59").getTime();if(!(a<=b)){toast("Перевірте дати періоду");return}
@@ -1411,16 +1411,17 @@ function admSy(){const l=APPC(),m=!!l.maint,st=ADST;let h=`<div class="adr"><div
 <div class="adr"><div><b>Повідомлення всім</b><span class="mut">Покажеться вгорі в усіх відкритих копіях${l.msg&&l.msg.t?` · зараз: «${esc(l.msg.t)}»`:""}</span></div><input data-msg maxlength="160" placeholder="Напр.: завтра склад зачинено" aria-label="Повідомлення"><button type="button" class="btn p" data-sy="msg">Надіслати</button>${l.msg&&l.msg.t?`<button type="button" class="btn" data-sy="msgx">Прибрати</button>`:""}</div>
 <div class="adr${m?" warn":""}"><div><b>Режим обслуговування: ${m?"увімкнено":"вимкнено"}</b><span class="mut">На цей час редактори працюють лише на перегляд, гості не можуть створювати заявки</span></div><button type="button" class="btn${m?" p":""}" data-sy="maint">${m?"Вимкнути":"Увімкнути"}</button></div><h3>Використання бази</h3>`;
  if(!st)h+=`<p class="mut ads">Підрахунок…</p>`;else{const mb=st.bytes/1048576,mx=Math.max(1,...st.d);
-  h+=`<div class="adg">${[["rows","Позицій"],["log","Записів журналу"],["actions","Заявок гостей","hq|"+(ACT.length?"Очікують":"Історія заявок")],["trash","У кошику","dt|Кошик"],["logins","Входів","us|Журнал входів"],["backups","Хмарних копій","dt|Резервні копії"]].map(([k,t,g])=>g?`<button type="button" class="adk" data-adgo="${g}" title="Перейти до розділу"><b>${st.c[k]??"—"}</b><span>${t} ›</span></button>`:`<div class="adk"><b>${st.c[k]??"—"}</b><span>${t}</span></div>`).join("")}</div>
-<div class="adr adcol"><div><b>Обсяг ≈ ${mb<1?Math.max(1,Math.round(st.bytes/1024))+" КБ":mb.toFixed(1)+" МБ"} з 1 ГБ безкоштовних</b><span class="mut">Оцінка за розміром даних. Безкоштовний план Firebase: 1 ГБ даних, 50 000 читань, 20 000 записів і 20 000 видалень на добу.</span></div><div class="adbar" role="img" aria-label="Використано ${(mb/1024*100).toFixed(2)}%"><i style="width:${Math.min(100,Math.max(.6,mb/1024*100))}%"></i></div></div>
+  h+=`<div class="adg">${[["rows","Позицій"],["log","Записів журналу"],["actions","Заявок гостей","hq|"+(ACT.length?"Очікують":"Історія заявок")],["trash","У кошику","dt|Кошик"],["logins","Входів","us|Журнал входів"],["backups","Хмарних копій","dt|Резервні копії"],["files","Фото й файлів"]].map(([k,t,g])=>g?`<button type="button" class="adk" data-adgo="${g}" title="Перейти до розділу"><b>${st.c[k]??"—"}</b><span>${t} ›</span></button>`:`<div class="adk"><b>${st.c[k]??"—"}</b><span>${t}</span></div>`).join("")}</div>
+<div class="adr adcol"><div><b>Обсяг ≈ ${mb<1?Math.max(1,Math.round(st.bytes/1024))+" КБ":mb.toFixed(1)+" МБ"} з 1 ГБ безкоштовних</b>${st.fb!=null?(()=>{const fz=b=>b<1048576?Math.max(st.fb||b?1:0,Math.round(b/1024))+" КБ":(b/1048576).toFixed(1)+" МБ";return`<span class="mut">З них фото й файли${st.c.fest?" (приблизно)":""}: ${fz(st.fb)} · інші дані: ${fz(st.bytes-st.fb)}</span>`})():""}<span class="mut">Оцінка за розміром даних. Безкоштовний план Firebase: 1 ГБ даних, 50 000 читань, 20 000 записів і 20 000 видалень на добу.</span></div><div class="adbar" role="img" aria-label="Використано ${(mb/1024*100).toFixed(2)}%"><i style="width:${Math.min(100,Math.max(.6,mb/1024*100))}%"></i></div></div>
 <div class="adr adcol"><div><b>Активність за 7 днів</b><span class="mut">Дій у журналі по днях · сьогодні ${st.d[6]}, приблизно ${st.d[6]*2} записів у базу з ліміту 20 000</span></div><div class="adch">${st.d.map((v,i)=>`<div title="${v}"><b>${v}</b><i style="height:${Math.round(v/mx*100)}%"></i><span>${st.dl[i]}</span></div>`).join("")}</div></div>`}
  return h+`<p class="mut">Версія ${APPV} · користувачів: ${ADU.length}</p>`}
 async function admStL(){if(ADST&&Date.now()-ADST.at<60000){admR();return}const c={};
  await Promise.all(["rows","log","actions","trash","logins","backups"].map(async k=>{try{c[k]=(await getCountFromServer(collection(db,k))).data().count}catch(e){c[k]=null}}));
+ let fb=0;try{const a=(await getAggregateFromServer(collection(db,"files"),{n:fsCount(),s:fsSum("size")})).data();c.files=a.n|0;fb=Math.round((+a.s||0)*4/3)+c.files*250}catch(e){try{c.files=(await getCountFromServer(collection(db,"files"))).data().count;fb=c.files*16e4;c.fest=1}catch(e2){c.files=null}}
  const d=[],dl=[],t0=new Date();t0.setHours(0,0,0,0);
  await Promise.all([...Array(7)].map(async(_,i)=>{const a=t0.getTime()-(6-i)*864e5;dl[i]=new Date(a).toLocaleDateString("uk-UA",{weekday:"short"});try{d[i]=(await getCountFromServer(query(collection(db,"log"),where("t",">=",a),where("t","<",a+864e5)))).data().count}catch(e){d[i]=0}}));
  const rs=JSON.stringify(S.rows).length,bytes=rs+JSON.stringify(S.rooms).length+JSON.stringify(S.lists).length+(c.log||0)*320+(c.actions||0)*300+(c.trash||0)*400+(c.logins||0)*220+(c.backups||0)*rs;
- ADST={at:Date.now(),c,d,dl,bytes};admR()}
+ ADST={at:Date.now(),c,d,dl,bytes:bytes+fb,fb};admR()}
 function admSy2(a){const r=doc(db,"meta","app"),m=!!APPC().maint;
  if(a=="upd"){openUpd()}
  else if(a=="msg"){const t=(AD.querySelector("[data-msg]").value||"").trim().slice(0,160);if(!t){toast("Введіть текст");return}setDoc(r,{msg:{t,ts:Date.now()}},{merge:true});AD.querySelector("[data-msg]").value="";toast("Надіслано")}
@@ -1707,7 +1708,7 @@ function u2Day() {
   if (uLOG) h += `<p class="mut u2act">Сьогодні в журналі: <b>${today.length}</b> ${uPl(today.length, "зміна", "зміни", "змін")}${mine.length ? ` · ваша остання дія: ${esc(mine[0].n || "")} (${tmL(mine[0].t)})` : ""}</p>`;
  }
  let off = false; try { off = localStorage.getItem("u2day-off") == "1" } catch (e) {}
- h += `<div class="uxrow u2df"><button type="button" class="btn" data-u2a="map">🗺 Карта складу</button><button type="button" class="btn" data-u2a="tour">Пройти тур ще раз</button><span style="flex:1"></span><label class="u2tg"><input type="checkbox" data-u2off${off ? "" : " checked"}> Показувати при вході</label></div>`;
+ h += `<div class="uxrow u2df"><button type="button" class="btn" data-u2a="map"><svg class="u2mi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg> Карта складу</button><button type="button" class="btn" data-u2a="tour">Пройти тур ще раз</button><span style="flex:1"></span><label class="u2tg"><input type="checkbox" data-u2off${off ? "" : " checked"}> Показувати при вході</label></div>`;
  const m = uModal("Мій день", h); m.dataset.k = "u2day";
  try { localStorage.setItem("u2day-" + u2Uid(), u2Today()) } catch (e) {}
 }
@@ -1968,6 +1969,7 @@ function u3MenuOpen(v, quiet) {
  if (!quiet) { const bp = $("#u3bp"); if (bp) bp.hidden = true }
  p.hidden = !v; $("#u3av").setAttribute("aria-expanded", v);
  if (!v) return;
+ { const n0 = p.querySelector("#net"); if (n0) { let k = $("#u3netk"); if (!k) { k = document.createElement("div"); k.id = "u3netk"; k.hidden = true; document.body.append(k) } k.append(n0) } }
  const em = me(), role = { admin: "Адміністратор", editor: "Редактор", viewer: "Лише перегляд", guest: "Гість" }[u2Role()] || "";
  const it = [];
  if (u3Av("#ntb")) it.push(["ntf", ($("#ntb").getAttribute("title") || "Сповіщення про терміни"), "ntf"]);
@@ -1979,6 +1981,7 @@ function u3MenuOpen(v, quiet) {
  const net = $("#net"); if (net) p.querySelector(".u3net").append(net);
  u3Place2(p, $("#u3av"));
 }
+function u3AvPaint() { const t = u3Ini(); for (const e of document.querySelectorAll("#u3av")) if (e.textContent != t) e.textContent = t }
 function u3Ini() { const n = (MYU && MYU.name) || me() || "?"; const p = n.replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase() }
 function u3Place2(p, a) {
  if (!u3Desk()) { p.style.left = p.style.top = p.style.right = ""; return }
@@ -2040,7 +2043,7 @@ function u3Init() {
  const grab = () => { const b = $("#bkp"); if (b && b.parentElement !== bp.querySelector(".u3pb")) { bp.querySelector(".u3pb").append(b); u3Bell() } };
  grab(); new MutationObserver(grab).observe(document.body, { childList: true });
  new MutationObserver(() => u3Bell()).observe(at, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
- $("#u3av").textContent = u3Ini();
+ u3AvPaint();
  u3Lay();
  matchMedia("(min-width: 761px)").addEventListener("change", () => { u3BellOpen(false); u3MenuOpen(false); u3Lay() });
  addEventListener("resize", () => { const b = $("#u3bp"), m = $("#u3am"); if (b && !b.hidden) u3Place2(b, $("#u3bell")); if (m && !m.hidden) u3Place2(m, $("#u3av")) });
@@ -2080,7 +2083,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key == "Escape") { u3BellOpen(false); u3MenuOpen(false) } });
 
 if (U3ON) {
- const u3R0 = render; render = function () { const r = u3R0.apply(this, arguments); try { u3Side(); u3Bell(); const a = $("#u3av"); if (a && a.textContent != u3Ini()) a.textContent = u3Ini(); const f = $("#u3flt"), bf = $("#bf"); if (f && bf) f.classList.toggle("act", bf.classList.contains("act")) } catch (e) { } return r };
+ const u3R0 = render; render = function () { const r = u3R0.apply(this, arguments); try { u3Side(); u3Bell(); u3AvPaint(); const f = $("#u3flt"), bf = $("#bf"); if (f && bf) f.classList.toggle("act", bf.classList.contains("act")) } catch (e) { } return r };
  /* тур показує нові місця кнопок */
  const tp = (sel, add, front) => { for (const k of ["staff", "guest"]) for (const s of U2T[k]) if (s[0].includes(sel)) { if (front) s[0].unshift(...add); else s[0].push(...add) } };
  tp("#rmb", ["#u3side .u3sr"], true);
@@ -2101,6 +2104,804 @@ if (!U3ON) (() => { const t = setInterval(() => { const h = $(".hdr"); if (!h) r
  d.insertAdjacentHTML("afterbegin", `<button type="button" class="btn u3sw" data-u3sw title="Перемкнути розташування функцій">${U3ON ? "Попередній вигляд" : "Новий вигляд"}</button>`);
  d.addEventListener("click", e => { if (!e.target.closest("[data-u3sw]")) return; try { localStorage.setItem("u3old", U3ON ? "1" : "0") } catch (_) { } location.reload() });
 })();
+
+/* 2.3.1: горизонтальний повзунок таблиці завжди внизу екрана (комп'ютер) */
+(() => {
+ const W0 = () => document.querySelector(".wrap");
+ const hs = document.createElement("div"); hs.id = "u3hs"; hs.hidden = true; hs.setAttribute("aria-hidden", "true");
+ hs.innerHTML = "<div></div>"; document.body.append(hs);
+ let lock = 0;
+ function upd() {
+  const w = W0(); if (!w) { hs.hidden = true; return }
+  const cs = getComputedStyle(w), over = w.scrollWidth > w.clientWidth + 1 && /auto|scroll/.test(cs.overflowX);
+  const r = w.getBoundingClientRect(), vis = r.top < innerHeight - 40 && r.bottom > innerHeight + 2 && !matchMedia("(max-width:760px)").matches;
+  const blk = (typeof AD != "undefined" && AD && !AD.hidden) || !!document.querySelector("#uxm:not([hidden])");
+  const on = over && vis && !blk; hs.hidden = !on; if (!on) return;
+  hs.style.left = Math.max(0, r.left) + "px"; hs.style.width = Math.min(r.width, innerWidth - Math.max(0, r.left)) + "px";
+  hs.firstChild.style.width = w.scrollWidth + "px";
+  if (Math.abs(hs.scrollLeft - w.scrollLeft) > 1) { lock = 1; hs.scrollLeft = w.scrollLeft }
+ }
+ hs.addEventListener("scroll", () => { if (lock) { lock = 0; return } const w = W0(); if (w) w.scrollLeft = hs.scrollLeft });
+ document.addEventListener("scroll", e => { const w = W0(); if (e.target === w && !hs.hidden && Math.abs(hs.scrollLeft - w.scrollLeft) > 1) { lock = 1; hs.scrollLeft = w.scrollLeft } }, true);
+ addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd);
+ new ResizeObserver(upd).observe(document.body); setInterval(upd, 800); upd();
+})();
+
+/* ===== Shelfff 2.5: новий вигляд адмін-панелі ===== */
+const U6I = {
+ ov: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ us: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.3c2.3.2 4 1.7 4.7 4.7"/>',
+ ls: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+ hq: '<path d="M4 13l2.5-7.5h11L20 13v5.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M4 13h4.5l1.2 2.2h4.6l1.2-2.2H20"/>',
+ dt: '<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>',
+ sy: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/>',
+ q: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+ moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+ sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+ auto: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+ cmp: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ go: '<path d="m9 6 6 6-6 6"/>'
+};
+const u6Ic = (k, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${U6I[k] || ""}</svg>`;
+const u6LS = { g: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, s: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} } };
+
+/* тема для всієї програми: авто / світла / темна */
+function u6Theme(v) { const r = document.documentElement; if (v == "light" || v == "dark") r.dataset.theme = v; else delete r.dataset.theme; u6LS.s("sklad-theme", v || "auto") }
+u6Theme(u6LS.g("sklad-theme") || "auto");
+
+/* пошук по налаштуваннях */
+const U6IDX = [
+ ["ov", "Потребує уваги", "увага справи огляд"], ["ov", "Найменші залишки", "залишок мало мінімум"], ["ov", "Закупівля й прогноз", "замовити прогноз закупівля"], ["ov", "Активність", "графік списання активність"],
+ ["us", "Надати доступ", "доступ запросити email співробітник новий користувач"], ["us", "Запити на доступ", "запит прийняти відхилити"], ["us", "Користувачі", "роль користувач заблокувати пароль адмін редактор"], ["us", "Журнал входів", "вхід пристрій журнал"],
+ ["ls", "Довідники", "тип статус тара одиниця список довідник поріг"],
+ ["hq", "Заявки гостей", "заявка гість ліміт обмеження чорний список"], ["hq", "Журнал змін", "журнал історія зміни"],
+ ["dt", "Резервні копії", "копія резервна хмара json excel експорт розклад автокопія"], ["dt", "Відновити з файлу", "відновити файл json імпорт"], ["dt", "Перенести всю полицю", "перенести полиця масово"], ["dt", "Змінити статус списком", "статус масово змінити"], ["dt", "Повні дублікати", "дублікат дублі"], ["dt", "Кошик", "кошик видалені відновити очистити"],
+ ["sy", "Оновити в усіх", "оновлення розіслати версія"], ["sy", "Повідомлення всім", "повідомлення оголошення банер"], ["sy", "Режим обслуговування", "технічні роботи обслуговування"], ["sy", "Використання бази", "обсяг база ліміт фото файли"], ["sy", "Журнал помилок", "помилки збої"]
+];
+let u6Q = "", u6Go = null;
+function u6Search(q) {
+ const n = q.trim().toLowerCase(); if (!n) return [];
+ const tl = Object.fromEntries(ADTABS);
+ return U6IDX.filter(([k, l, w]) => (l + " " + w + " " + tl[k]).toLowerCase().includes(n)).slice(0, 8).map(([k, l]) => ({ k, l, t: tl[k] }))
+}
+function u6SearchR() {
+ const box = AD.querySelector(".u6qr"); if (!box) return;
+ const L = u6Search(u6Q);
+ box.hidden = !u6Q.trim();
+ box.innerHTML = L.length ? L.map((x, i) => `<button type="button" data-u6go="${x.k}" data-u6l="${esc(x.l)}"${i == 0 ? ' class="on"' : ""}><b>${esc(x.l)}</b><span>${esc(x.t)}</span></button>`).join("") : `<p class="mut">Нічого не знайдено. Спробуйте інше слово: «роль», «копія», «статус».</p>`
+}
+function u6Jump(k, l) {
+ u6Q = ""; u6Go = l; admTab(k);
+ setTimeout(() => {
+  const c = AD.querySelector(".adc"); if (!c) return;
+  const el = [...c.querySelectorAll("h3,b,.u6sh")].find(e => e.textContent.trim().startsWith(l));
+  const t = el && (el.closest(".adr,.u6card,section") || el);
+  if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.add("u6flash"); setTimeout(() => t.classList.remove("u6flash"), 1800) }
+  u6Go = null
+ }, 120)
+}
+
+/* ---------- Огляд ---------- */
+function u6Att() {
+ const l = APPC(), bt = bkT(), rq = reqP().length, bd = S.rows.filter(r => ex(r) == "bad").length, L = [];
+ if (ACT.length) L.push(["wa", `Заявки гостей: ${ACT.length}`, "Розглянути", 'data-ad="acts"']);
+ if (rq) L.push(["wa", `Запити на доступ: ${rq}`, "Відкрити", 'data-adt="us"']);
+ if (bd) L.push(["bd", `Прострочено: ${bd} поз.`, "Показати", 'data-ad="bad"']);
+ if (!bt || Date.now() - bt > 7 * 864e5) L.push(["wa", bt ? `Резервна копія застаріла (${ago(bt)})` : "Резервної копії ще немає", "Зробити копію зараз", 'data-bk="cloud"']);
+ if (l.maint) L.push(["wa", "Увімкнено режим обслуговування", "Керувати", 'data-adt="sy"']);
+ if (MYROLE == "") L.push(["wa", "Ролі ще не налаштовано", "Призначити ролі", 'data-adt="us"']);
+ return L
+}
+function u6Days(n, f) {
+ const t0 = new Date(); t0.setHours(0, 0, 0, 0); const a = [...Array(n)].map((_, i) => ({ t: t0.getTime() - (n - 1 - i) * 864e5, v: 0 }));
+ for (const e of uLOG || []) { if (!f(e)) continue; const i = Math.floor((e.t - a[0].t) / 864e5); if (i >= 0 && i < n) a[i].v++ }
+ return a
+}
+function u6Bars(title, a, unit) {
+ const mx = Math.max(1, ...a.map(x => x.v)), sum = a.reduce((s, x) => s + x.v, 0), fmt = t => new Date(t).toLocaleDateString("uk-UA", { day: "numeric", month: "short" });
+ return `<div class="u6chart"><div class="u6ct"><b>${title}</b><span class="mut">усього ${sum} ${unit}</span></div>
+<div class="u6bars" role="img" aria-label="${esc(title)}: усього ${sum}">${a.map(x => `<i style="--h:${x.v ? Math.max(6, Math.round(x.v / mx * 100)) : 0}%" title="${fmt(x.t)}: ${x.v}"><em>${x.v || ""}</em></i>`).join("")}</div>
+<div class="u6ax"><span>${fmt(a[0].t)}</span><span>сьогодні</span></div></div>`
+}
+function u6Ov(c) {
+ const st = c.querySelector(".adst");
+ if (st) {
+  const L = u6Att();
+  st.outerHTML = L.length ? `<div class="u6todo"><div class="u6sh">Потребує уваги <em>${L.length}</em></div>${L.map(([k, t, b, a]) => `<div class="u6ti ${k}"><span class="u6dot"></span><span class="u6tt">${esc(t)}</span><button type="button" class="btn${k == "bd" ? " p" : ""}" ${a}>${b} ${u6Ic("go", 14)}</button></div>`).join("")}</div>`
+   : `<div class="u6todo ok"><div class="u6sh">Усе в порядку ✓</div><p class="mut">Термінових справ немає.</p></div>`
+ }
+ const g = c.querySelector(".adg");
+ if (g) {
+  const K = [...g.querySelectorAll(".adk")], val = k => parseFloat((k.querySelector("b") || {}).textContent) || 0;
+  const rank = k => val(k) == 0 ? 3 : k.classList.contains("bd") ? 0 : k.classList.contains("wa") ? 1 : 2;
+  K.sort((a, b) => rank(a) - rank(b)).forEach(k => { if (val(k) == 0) k.classList.add("u6z"); else if (rank(k) < 2) k.classList.add("u6hot"); g.append(k) });
+  if (!c.querySelector(".u6charts")) {
+   const wo = e => e.a == "qty" && +e.to < +e.fr;
+   g.insertAdjacentHTML("afterend", `<div class="u6sh">Активність</div><div class="u6charts">${uLOG ? u6Bars("Зміни за 14 днів", u6Days(14, () => true), "змін") + u6Bars("Списання за 30 днів", u6Days(30, wo), "списань") : `<p class="mut">Журнал ще завантажується…</p>`}</div>`);
+   if (!uLOG) try { uLogLoad(30).then(() => { if (!AD.hidden && ADT == "ov") admR(true) }) } catch (e) {}
+  }
+ }
+}
+
+/* ---------- Доступ ---------- */
+let u6UF = "", u6UQ = "", u6Sel = new Set();
+function u6Ini(s) { const p = String(s || "?").replace(/@.*/, "").split(/[\s._-]+/).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase() }
+function u6Us(c) {
+ const H = [...c.querySelectorAll("h3")], hq = H.find(h => /^Запити на доступ/.test(h.textContent)), hg = H.find(h => /^Надати доступ/.test(h.textContent)), hu = H.find(h => /^Користувачі/.test(h.textContent));
+ /* запити вгорі */
+ if (hq && hg && reqP().length) { const part = []; let n = hq; do { part.push(n); n = n.nextElementSibling } while (n && n.tagName != "H3"); part.forEach(x => hg.before(x)); part.slice(1).forEach(x => x.classList.add("u6req")) }
+ if (!hu) return;
+ const rows = []; let n = hu.nextElementSibling; while (n && n.tagName != "H3") { if (n.querySelector("[data-urole]")) rows.push(n); n = n.nextElementSibling }
+ if (!rows.length) return;
+ const roleOf = r => { const u = ADU.find(x => x.id == r.querySelector("[data-urole]").dataset.urole) || {}; return u.blocked ? "blocked" : (u.role || "none") };
+ const cnt = k => rows.filter(r => k == "" ? true : roleOf(r) == k).length;
+ const F = [["", "Усі"], ["admin", "Адміни"], ["editor", "Редактори"], ["viewer", "Перегляд"], ["none", "Без ролі"], ["blocked", "Заблоковані"]].filter(([k]) => k == "" || cnt(k));
+ const tb = document.createElement("div"); tb.className = "u6ut";
+ tb.innerHTML = `<div class="u6uf"><div class="u6chips">${F.map(([k, l]) => `<button type="button" class="${u6UF == k ? "on" : ""}" data-u6uf="${k}">${l} <em>${cnt(k)}</em></button>`).join("")}</div><input type="search" class="u6uq" placeholder="Знайти людину…" value="${esc(u6UQ)}" aria-label="Знайти користувача"></div>
+<div class="u6uh" aria-hidden="true"><span></span><span>Користувач</span><span>Роль</span><span>Дії</span></div><div class="u6ul"></div>
+<div class="u6bulk" hidden><b></b><select aria-label="Нова роль">${roleOpts("editor")}</select><button type="button" class="btn p" data-u6bulk>Застосувати</button><button type="button" class="btn" data-u6bx>Скасувати</button></div>`;
+ hu.after(tb); const ul = tb.querySelector(".u6ul");
+ for (const r of rows) {
+  const sel = r.querySelector("[data-urole]"), id = sel.dataset.urole, u = ADU.find(x => x.id == id) || {}, k = roleOf(r);
+  r.classList.add("u6u"); r.dataset.u6r = k;
+  r.insertAdjacentHTML("afterbegin", `<label class="u6ck"><input type="checkbox" data-u6ck="${esc(id)}"${u6Sel.has(id) ? " checked" : ""}${sel.disabled ? " disabled" : ""} aria-label="Вибрати"></label><span class="u6av r-${k}">${esc(u6Ini(u.name || u.email))}</span>`);
+  const acts = document.createElement("span"); acts.className = "u6acts"; r.querySelectorAll(":scope>.btn").forEach(b => acts.append(b)); r.append(acts);
+  ul.append(r)
+ }
+ u6UApply(tb)
+}
+function u6UApply(tb) {
+ tb = tb || AD.querySelector(".u6ut"); if (!tb) return; const q = u6UQ.trim().toLowerCase();
+ tb.querySelectorAll(".u6u").forEach(r => { r.hidden = !!(u6UF && r.dataset.u6r != u6UF) || !!(q && !r.textContent.toLowerCase().includes(q)) });
+ [...u6Sel].forEach(id => { if (!ADU.some(u => u.id == id)) u6Sel.delete(id) });
+ const bk = tb.querySelector(".u6bulk"); bk.hidden = !u6Sel.size; bk.querySelector("b").textContent = `Вибрано: ${u6Sel.size}`
+}
+
+/* ---------- Дані ---------- */
+function u6Dt(c) {
+ const kids = [...c.children]; if (!kids.length || c.querySelector(".u6safe")) return;
+ const safe = document.createElement("section"), dz = document.createElement("section");
+ safe.className = "u6safe"; dz.className = "u6dz";
+ safe.innerHTML = `<div class="u6sh">Безпечні дії <span class="mut">копії й експорт нічого не змінюють у базі</span></div>`;
+ dz.innerHTML = `<div class="u6sh">⚠ Небезпечна зона <span class="mut">ці дії змінюють або видаляють дані; кожна просить підтвердження</span></div>`;
+ let inSafe = true;
+ for (const k of kids) {
+  if (k.tagName == "H3" && /^Резервні копії/.test(k.textContent)) { k.textContent = "Резервні копії й експорт"; safe.append(k); continue }
+  if (inSafe && (k.querySelector("[data-bk]") || k.querySelector("[data-bksch]"))) { safe.append(k); continue }
+  if (inSafe && k.tagName == "P" && /Хмарних копій ще немає/.test(k.textContent)) { safe.append(k); continue }
+  inSafe = false; dz.append(k)
+ }
+ c.prepend(safe, dz);
+ /* покрокові масові операції */
+ dz.querySelectorAll(".adr.adcol").forEach(card => {
+  const G = [...card.querySelectorAll(":scope>.adbtn")]; if (!G.length || !card.querySelector("[data-mvsh],[data-msgo]")) return;
+  card.classList.add("u6steps");
+  const T = card.querySelector("[data-mvsh]") ? ["Звідки й куди", "Перевірте й виконайте"] : ["Які позиції", "Новий статус і виконати"];
+  G.forEach((g, i) => g.insertAdjacentHTML("beforebegin", `<p class="u6step"><i>${i + 1}</i>${T[i] || ""}</p>`));
+  const b = card.querySelector("[data-mvsh]");
+  if (b) {
+   const [fr, fs] = (ADM.mfr || "").split("\n"), n = S.rows.filter(r => rm(r) == fr && r.shelf == fs).length;
+   b.textContent = n ? `Перенести ${n} поз.` : "Перенести";
+   G[0].insertAdjacentHTML("afterend", `<p class="u6step"><i>2</i>${n ? `Перевірте: буде перенесено ${n} поз.` : "На вибраній полиці немає позицій"}</p><div class="adbtn u6go"></div>`);
+   card.querySelector(".u6go").append(b)
+  }
+ });
+}
+/* підтвердження з переглядом перед небезпечними діями */
+const U6ARM = {
+ "data-mvsh": () => { const [fr, fs] = (ADM.mfr || "").split("\n"); return `Перенести ${S.rows.filter(r => rm(r) == fr && r.shelf == fs).length} поз.?` },
+ "data-msgo": () => `Змінити статус ${bulkRows().length} поз.?`,
+ "data-ddup": () => `Прибрати ${dupExtra().length} дублів?`,
+ "data-trall": () => `Відновити ${(ADTR || []).length} поз.?`,
+ "data-rsok": () => `Відновити ${ADR ? ADR.rows.length : 0} поз.?`
+};
+AD.addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b || !b.closest(".u6dz")) return;
+ const k = Object.keys(U6ARM).find(a => b.hasAttribute(a)); if (!k) return;
+ if (b.dataset.u6arm == "1") { b.dataset.u6arm = ""; return }
+ e.preventDefault(); e.stopImmediatePropagation();
+ const t0 = b.innerHTML; b.dataset.u6arm = "1"; b.classList.add("u6armed"); b.textContent = "Так, " + U6ARM[k]().replace(/^./, c => c.toLowerCase());
+ setTimeout(() => { if (b.isConnected && b.dataset.u6arm == "1") { b.dataset.u6arm = ""; b.classList.remove("u6armed"); b.innerHTML = t0 } }, 4000)
+}, true);
+
+/* ---------- Система ---------- */
+function u6Sy(c) {
+ if (c.querySelector(".u6sys")) return;
+ const l = APPC(), m = !!l.maint, st = ADST, bt = bkT();
+ const fz = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " КБ" : (b / 1048576).toFixed(1) + " МБ";
+ const pct = st ? Math.min(100, st.bytes / 1073741824 * 100) : 0, fp = st && st.fb != null ? Math.min(pct, st.fb / 1073741824 * 100) : 0;
+ c.insertAdjacentHTML("afterbegin", `<div class="u6sys">
+<div class="u6card"><span class="mut">Версія</span><b>${esc(APPV)}</b><span class="mut">розсилка оновлення: ${ago(l.v)}</span><button type="button" class="btn" data-sy="upd">Оновити в усіх</button></div>
+<div class="u6card${m ? " wa" : ""}"><span class="mut">Технічні роботи</span><b>${m ? "Увімкнено" : "Вимкнено"}</b><span class="mut">${m ? "редактори лише переглядають" : "усі працюють звично"}</span><button type="button" class="u6sw${m ? " on" : ""}" data-sy="maint" role="switch" aria-checked="${m}" aria-label="Режим технічних робіт"><i></i></button></div>
+<div class="u6card"><span class="mut">Обсяг бази</span><b>${st ? fz(st.bytes) : "…"}</b><span class="mut">з 1 ГБ безкоштовних</span><span class="u6vb" title="фото й файли / інші дані"><i class="f" style="width:${fp}%"></i><i style="width:${Math.max(.8, pct - fp)}%"></i></span><span class="u6vl"><span><i class="f"></i>фото й файли</span><span><i></i>дані</span></span></div>
+<div class="u6card${!bt || Date.now() - bt > 7 * 864e5 ? " wa" : ""}"><span class="mut">Остання копія</span><b>${bt ? ago(bt) : "ще не було"}</b><span class="mut">${(l.bk && +l.bk.days) ? "автокопія увімкнена" : "автокопія вимкнена"}</span><button type="button" class="btn" data-adt="dt">Копії</button></div>
+</div>`);
+ for (const q of ['.adr [data-sy="maint"]:not(.u6sw)', '.adr [data-sy="upd"]']) { const mr = c.querySelector(q); if (mr) mr.closest(".adr").classList.add("u6hide") }
+}
+
+/* ---------- оболонка ---------- */
+const _u6R = admR;
+admR = function (force, fresh) {
+ const a = document.activeElement;
+ if (!force && a && (a.classList.contains("u6q") || a.classList.contains("u6uq")) && AD.contains(a)) return;
+ const c0 = AD.querySelector(".adc");
+ _u6R(force, fresh);
+ if (AD.hidden) return;
+ if (c0 && AD.querySelector(".adc") === c0) return;
+ AD.classList.add("u6"); AD.classList.toggle("u6c", u6LS.g("u6c") == "1");
+ const t = AD.querySelector(".adt"), h = AD.querySelector(".adh"), c = AD.querySelector(".adc");
+ if (t) {
+  t.querySelectorAll("[data-adt]").forEach(b => { if (!b.querySelector("svg")) b.insertAdjacentHTML("afterbegin", u6Ic(b.dataset.adt, 18)) });
+  const on = t.querySelector(".on"); if (on && t.scrollWidth > t.clientWidth) { const x = on.offsetLeft - (t.clientWidth - on.offsetWidth) / 2; t.scrollLeft = Math.max(0, x) }
+  const sh = () => { t.classList.toggle("u6fl", t.scrollLeft > 4); t.classList.toggle("u6fr", t.scrollLeft + t.clientWidth < t.scrollWidth - 4) }; t.onscroll = sh; sh();
+ }
+ if (h && !h.querySelector(".u6qw")) {
+  const th = u6LS.g("sklad-theme") || "auto", nx = { auto: "light", light: "dark", dark: "auto" }[th] || "light", tl = { auto: "як у системі", light: "світла", dark: "темна" };
+  h.querySelector("b").insertAdjacentHTML("afterend", `<div class="u6qw"><span class="u6qi">${u6Ic("q", 16)}</span><input type="search" class="u6q" placeholder="Пошук налаштувань: роль, копія, статус…" value="${esc(u6Q)}" aria-label="Пошук по адмін-панелі" autocomplete="off"><div class="u6qr" hidden></div></div>`);
+  const hb = h.querySelector(".adhb");
+  if (hb) hb.insertAdjacentHTML("afterbegin", `<button type="button" class="btn u6hb${AD.classList.contains("u6c") ? " on" : ""}" data-u6cmp aria-pressed="${AD.classList.contains("u6c")}" title="Компактний режим" aria-label="Компактний режим">${u6Ic("cmp")}</button><button type="button" class="btn u6hb" data-u6th="${nx}" title="Тема: ${tl[th]}. Натисніть, щоб змінити" aria-label="Тема: ${tl[th]}">${u6Ic(th == "dark" ? "moon" : th == "light" ? "sun" : "auto")}</button>`);
+  if (u6Q) { u6SearchR(); const i = h.querySelector(".u6q"); if (a && a.classList && a.classList.contains("u6q")) { i.focus(); i.setSelectionRange(i.value.length, i.value.length) } }
+ }
+ if (c) { try { ({ ov: u6Ov, us: u6Us, dt: u6Dt, sy: u6Sy })[ADT] && ({ ov: u6Ov, us: u6Us, dt: u6Dt, sy: u6Sy })[ADT](c) } catch (e) { console.error(e) } }
+};
+AD.addEventListener("input", e => {
+ if (e.target.classList.contains("u6q")) { u6Q = e.target.value; u6SearchR(); return }
+ if (e.target.classList.contains("u6uq")) { u6UQ = e.target.value; u6UApply() }
+});
+AD.addEventListener("keydown", e => {
+ if (!e.target.classList.contains("u6q")) return;
+ const L = [...AD.querySelectorAll(".u6qr [data-u6go]")]; if (!L.length) { if (e.key == "Escape") { u6Q = ""; e.target.value = ""; u6SearchR() } return }
+ let i = L.findIndex(x => x.classList.contains("on"));
+ if (e.key == "ArrowDown" || e.key == "ArrowUp") { e.preventDefault(); L[i] && L[i].classList.remove("on"); i = (i + (e.key == "ArrowDown" ? 1 : -1) + L.length) % L.length; L[i].classList.add("on") }
+ else if (e.key == "Enter") { e.preventDefault(); const b = L[Math.max(0, i)]; u6Jump(b.dataset.u6go, b.dataset.u6l) }
+ else if (e.key == "Escape") { e.preventDefault(); e.stopPropagation(); u6Q = ""; e.target.value = ""; u6SearchR() }
+}, true);
+AD.addEventListener("click", e => {
+ const t = e.target;
+ const g = t.closest("[data-u6go]"); if (g) { e.stopPropagation(); u6Jump(g.dataset.u6go, g.dataset.u6l); return }
+ if (!t.closest(".u6qw")) { const r = AD.querySelector(".u6qr"); if (r && !r.hidden) r.hidden = true }
+ if (t.closest("[data-u6cmp]")) { e.stopPropagation(); u6LS.s("u6c", AD.classList.contains("u6c") ? "0" : "1"); admR(true); return }
+ const th = t.closest("[data-u6th]"); if (th) { e.stopPropagation(); u6Theme(th.dataset.u6th); admR(true); toast("Тема: " + ({ auto: "як у системі", light: "світла", dark: "темна" })[th.dataset.u6th]); return }
+ const f = t.closest("[data-u6uf]"); if (f) { e.stopPropagation(); u6UF = f.dataset.u6uf; AD.querySelectorAll("[data-u6uf]").forEach(x => x.classList.toggle("on", x == f)); u6UApply(); return }
+ const ck = t.closest("[data-u6ck]"); if (ck) { ck.checked ? u6Sel.add(ck.dataset.u6ck) : u6Sel.delete(ck.dataset.u6ck); u6UApply(); return }
+ if (t.closest("[data-u6bx]")) { e.stopPropagation(); u6Sel.clear(); AD.querySelectorAll("[data-u6ck]").forEach(x => x.checked = false); u6UApply(); return }
+ if (t.closest("[data-u6bulk]")) { e.stopPropagation();
+  const v = AD.querySelector(".u6bulk select").value; let n = 0;
+  for (const id of u6Sel) { const s = AD.querySelector(`[data-urole="${CSS.escape(id)}"]`); if (s && !s.disabled && s.value != v) { s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); n++ } }
+  u6Sel.clear(); toast(n ? `Роль змінено для ${n} ${uPl(n, "людини", "людей", "людей")}` : "Роль уже така"); setTimeout(() => admR(true), 200); return
+ }
+}, true);
+AD.addEventListener("focusin", e => { if (e.target.classList.contains("u6q") && u6Q) u6SearchR() });
+
+/* ===== Shelfff 2.4: новий перший екран із кімнатами ===== */
+const U7K = [
+ ["gen", "Склад", '<path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M8 20v-6h8v6"/>'],
+ ["cold", "Холодильна · 2–8 °C", '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.6 12 6.2l2.5-1.6M9.5 19.4 12 17.8l2.5 1.6"/>'],
+ ["frz", "Морозильна · −20 °C", '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M12 13.5v4M10.3 14.5l3.4 2M13.7 14.5l-3.4 2"/>'],
+ ["lab", "Лабораторія", '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>'],
+ ["chem", "Склад реактивів", '<path d="M8 3h8M9 3v4.5L5.5 14a5 5 0 0 0 4.4 7h4.2a5 5 0 0 0 4.4-7L15 7.5V3"/><circle cx="10.5" cy="15.5" r="1"/><circle cx="13.5" cy="17.5" r=".8"/>']
+];
+const u7KO = k => U7K.find(x => x[0] == k);
+const u7Ic = (k, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(u7KO(k) || U7K[0])[2]}</svg>`;
+const u7Kind = r => r.kind && u7KO(r.kind) ? r.kind : (/морозил|мороз/i.test(r.name) ? "frz" : /холод|fridge/i.test(r.name) ? "cold" : /лаб/i.test(r.name) ? "lab" : /реактив|хім/i.test(r.name) ? "chem" : "gen");
+const u7Adm = () => { try { return !RO && isAdm() } catch (e) { return !RO } };
+const u7Uid = () => (auth.currentUser || {}).uid || "x";
+const u7Pins = () => { try { return JSON.parse(localStorage.getItem("u7pin-" + u7Uid()) || "[]") } catch (e) { return [] } };
+const u7SetPins = L => { try { localStorage.setItem("u7pin-" + u7Uid(), JSON.stringify(L)) } catch (e) {} };
+let u7Q = "", u7LogAsk = false, u7New = false;
+
+function u7Who(u) { try { return uN(u) } catch (e) { return String(u || "").split("@")[0] } }
+function u7Last(rid) { if (!uLOG) return null; for (let i = uLOG.length - 1; i >= 0; i--) { const e = uLOG[i]; if (e.rm == rid) return e } return null }
+function u7Card(r, pins) {
+ const L = S.rows.filter(x => rm(x) == r.id), bad = L.filter(x => ex(x) == "bad").length, soon = L.filter(x => ex(x) == "soon").length;
+ let low = 0; try { low = L.filter(x => isLowX(x)).length } catch (e) {}
+ const k = u7Kind(r), ko = u7KO(k), pin = pins.includes(r.id), shs = r.shelves || [];
+ const per = shs.map(sh => L.filter(x => x.shelf == sh).length), mx = Math.max(1, ...per);
+ const last = u7Last(r.id);
+ const chips = [bad ? `<em class="bad">прострочено ${bad}</em>` : "", soon ? `<em class="soon">скоро спливає ${soon}</em>` : "", low ? `<em class="low">мало ${low}</em>` : ""].join("") || (L.length ? `<em class="ok">✓ усе гаразд</em>` : `<em>порожня</em>`);
+ return `<div class="u7c hc k-${k}${r.id == CR && SC != "a" ? " on" : ""}${pin ? " pin" : ""}" data-hr="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.name)}: ${L.length} поз."${u7Adm() && !pin ? ` draggable="true"` : ""}>
+<span class="u7h"><span class="u7i">${u7Ic(k)}</span><span class="u7n"><b>${esc(r.name)}</b><span class="u7k"${u7Adm() ? ` data-u7kind="${esc(r.id)}" role="button" tabindex="0" title="Змінити тип кімнати"` : ""}>${esc(ko[1])}${u7Adm() ? " ▾" : ""}</span></span><button type="button" class="u7pin${pin ? " on" : ""}" data-u7pin="${esc(r.id)}" aria-pressed="${pin}" title="${pin ? "Відкріпити" : "Закріпити вгорі"}" aria-label="${pin ? "Відкріпити" : "Закріпити вгорі"}">${pin ? "★" : "☆"}</button></span>
+<span class="u7s">${chips}</span>
+<span class="u7r" aria-hidden="true">${shs.length ? shs.slice(0, 10).map((sh, i) => `<i title="${esc(shL(sh))}: ${per[i]} поз."><u style="height:${per[i] ? Math.max(12, Math.round(per[i] / mx * 100)) : 0}%"></u><small>${esc(String(sh).slice(0, 3))}</small></i>`).join("") + (shs.length > 10 ? `<i class="more">+${shs.length - 10}</i>` : "") : `<span class="mut">полиць ще немає</span>`}</span>
+<span class="u7f"><span>${L.length} поз. · ${shs.length} ${uPl(shs.length, "полиця", "полиці", "полиць")}</span><span>${last ? `змінено ${esc(tmL(last.t))} · ${esc(u7Who(last.u))}` : uLOG ? "змін ще не було" : ""}</span></span>
+${r.id == CR && SC != "a" ? `<span class="u7cur">остання відкрита</span>` : ""}</div>`
+}
+function u7Tasks() {
+ const role = u2Role(); if (role == "guest") { const p = ACT.filter(a => a.status == "pending").length; return [p, p ? `${p} ${uPl(p, "заявка чекає", "заявки чекають", "заявок чекають")} підтвердження` : "Активних заявок немає"] }
+ const T = dISO(), T7 = dISO(new Date(Date.now() + 7 * 864e5)), bad = S.rows.filter(r => ex(r) == "bad").length, soon = S.rows.filter(r => r.exp && r.exp >= T && r.exp <= T7).length;
+ let need = 0; try { need = uNeed().length } catch (e) {}
+ const act = role == "admin" || role == "editor" ? ACT.length : 0, rq = role == "admin" ? reqP().length : 0, n = (bad ? 1 : 0) + (soon ? 1 : 0) + (need ? 1 : 0) + (act ? 1 : 0) + (rq ? 1 : 0);
+ const P = [bad && `прострочено ${bad}`, soon && `за 7 днів спливає ${soon}`, need && `замовити ${need}`, act && `заявок ${act}`, rq && `запитів ${rq}`].filter(Boolean);
+ return [n, n ? `${n} ${uPl(n, "справа", "справи", "справ")} на сьогодні: ${P.join(" · ")}` : "Термінових справ немає ✓"]
+}
+function u7Search() {
+ const box = $("#u7res"); if (!box) return; const q = u7Q.trim();
+ if (!q) { box.hidden = true; box.innerHTML = ""; return }
+ const all = S.rows.filter(r => u2Hit(r, q)), G = new Map();
+ for (const r of all) { const k = [r.name, rm(r), r.shelf, r.sec || "", r.unit || ""].join("\u0001"); const g = G.get(k) || { r, n: 0, q: 0 }; g.n++; g.q += +r.qty || 0; G.set(k, g) }
+ const H = [...G.values()].slice(0, 8), n = G.size;
+ box.hidden = false;
+ box.innerHTML = H.length ? H.map(({ r, n: k, q: t }) => `<button type="button" data-u7go="${esc(r.id)}"><b>${esc(r.name || "Без назви")}${k > 1 ? ` <small>×${k}</small>` : ""}</b><span>${esc(roomName(rm(r)))} · ${esc(shL(r.shelf))}${r.sec ? " → " + esc(r.sec) : ""}</span><em>${k > 1 ? "разом " : ""}${fq(Math.round(t * 1000) / 1000) || "н/в"} ${esc(r.unit || "")}</em></button>`).join("") + (n > 8 ? `<button type="button" class="u7all" data-u7allq><span>Показати всі ${all.length} у списку</span></button>` : "") : `<p class="mut">Нічого не знайдено. Спробуйте коротшу частину назви або скануйте код.</p>`
+}
+function u7Order() {
+ const pins = u7Pins().filter(id => S.rooms.some(r => r.id == id));
+ const P = pins.map(id => S.rooms.find(r => r.id == id)), R = S.rooms.filter(r => !pins.includes(r.id)).sort((a, b) => (a.ord || 0) - (b.ord || 0));
+ return [pins, [...P, ...R]]
+}
+homeR = function () {
+ const hm = $("#home .hm"), g = $("#hg"); if (!hm || !g) return;
+ hm.classList.add("u7");
+ if (!hm.querySelector(".u7top")) {
+  const p = hm.querySelector(":scope>p"); if (p) p.remove();
+  g.insertAdjacentHTML("beforebegin", `<div class="u7top"><div class="u7hi"></div>
+<div class="u7sw"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="u7q" type="search" placeholder="Знайти в усіх кімнатах: назва, серія, тип…" autocomplete="off" aria-label="Пошук по всіх кімнатах"><div id="u7res" hidden></div></div>
+<div class="u7qa"></div></div><div class="u7gh"><b>Кімнати</b><span class="mut"></span></div>`)
+ }
+ const role = u2Role(), [n, t] = u7Tasks(), nm = u2Name();
+ hm.querySelector(".u7hi").innerHTML = `<div><b>${u2Greet()}${nm ? ", " + esc(nm) : ""}!</b><span class="${n ? "wa" : "ok"}">${esc(t)}</span></div><button type="button" class="btn${n ? " p" : ""}" data-u7a="day">Мій день</button>`;
+ hm.querySelector(".u7qa").innerHTML = `<button type="button" class="btn" data-u7a="scan">${u3Ic("scan")}<span>Сканувати</span></button>${RO ? `<button type="button" class="btn" data-u7a="my">${u3Ic("act")}<span>Мої заявки</span></button>` : `<button type="button" class="btn" data-u7a="add">${u3Ic("plus")}<span>Додати позицію</span></button>`}<button type="button" class="btn" data-u7a="map">${u3Ic("map")}<span>Карта складу</span></button>`;
+ const [pins, L] = u7Order();
+ hm.querySelector(".u7gh .mut").innerHTML = S.rooms.length ? `${S.rooms.length} ${uPl(S.rooms.length, "кімната", "кімнати", "кімнат")} · ${S.rows.length} поз.${u7Adm() && S.rooms.length > 1 ? `<span class="u7dh"> · перетягніть картку, щоб змінити порядок</span>` : ""}` : "";
+ if (!S.rooms.length) { g.innerHTML = `<p>Завантаження…</p>`; return }
+ const allBad = S.rows.filter(x => ex(x) == "bad").length;
+ g.innerHTML = L.map(r => u7Card(r, pins)).join("") +
+  (S.rooms.length > 1 ? `<div class="u7c u7a hc${SC == "a" ? " on" : ""}" data-u7all role="button" tabindex="0"><span class="u7h"><span class="u7i">${u3Ic("all")}</span><span class="u7n"><b>Усі кімнати</b><span class="u7k">весь склад разом</span></span></span><span class="u7s">${allBad ? `<em class="bad">прострочено ${allBad}</em>` : `<em class="ok">✓ без прострочених</em>`}</span><span class="u7f"><span>${S.rows.length} поз. у ${S.rooms.length} ${uPl(S.rooms.length, "кімнаті", "кімнатах", "кімнатах")}</span></span></div>` : "") +
+  (u7Adm() ? (u7New ? `<form class="u7c u7nw hc" data-u7nf><b>Нова кімната</b><input id="u7nn" placeholder="Назва, напр. «Склад реактивів»" maxlength="60" autocomplete="off" required><span class="u7nb"><button class="btn p">Створити</button><button type="button" class="btn" data-u7nx>Скасувати</button></span></form>` : `<button type="button" class="u7c u7nw hc" data-u7new><span class="u7plus">+</span><b>Нова кімната</b><span class="mut">з однією полицею, решту додасте пізніше</span></button>`) : "");
+ if (!uLOG && !u7LogAsk) { u7LogAsk = true; try { uLogLoad(30).then(() => { if (!$("#home").hidden) homeR() }) } catch (e) {} }
+ const i = $("#u7q"); if (i && i.value != u7Q) i.value = u7Q; u7Search()
+};
+/* живе оновлення, поки екран відкрито */
+const _u7Rn = render;
+render = function () { _u7Rn(); const h = $("#home"); if (h && !h.hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest("#home form"))) homeR() };
+
+/* меню типу кімнати */
+let u7KM = null;
+function u7KClose() { if (u7KM) { u7KM.remove(); u7KM = null } }
+function u7KOpen(a, rid) {
+ u7KClose(); const r = S.rooms.find(x => x.id == rid); if (!r) return; const cur = u7Kind(r);
+ u7KM = document.createElement("div"); u7KM.id = "u7km"; u7KM.setAttribute("role", "menu"); u7KM.dataset.rid = rid;
+ u7KM.innerHTML = U7K.map(k => `<button type="button" role="menuitemradio" aria-checked="${cur == k[0]}" class="${cur == k[0] ? "on" : ""}" data-u7kv="${k[0]}">${u7Ic(k[0], 18)}<span>${esc(k[1])}</span></button>`).join("");
+ document.body.append(u7KM); const rc = a.getBoundingClientRect();
+ u7KM.style.left = Math.max(8, Math.min(rc.left, innerWidth - u7KM.offsetWidth - 8)) + "px";
+ u7KM.style.top = (rc.bottom + u7KM.offsetHeight + 8 > innerHeight ? Math.max(8, rc.top - u7KM.offsetHeight - 4) : rc.bottom + 4) + "px"
+}
+addEventListener("click", e => {
+ const t = e.target;
+ if (u7KM && !u7KM.contains(t) && !t.closest("[data-u7kind]")) u7KClose();
+ const kv = t.closest("[data-u7kv]"); if (kv && u7KM) { e.stopPropagation(); W(setDoc(doc(db, "rooms", u7KM.dataset.rid), { kind: kv.dataset.u7kv }, { merge: true })); toast("Тип кімнати: " + u7KO(kv.dataset.u7kv)[1].toLowerCase()); u7KClose(); return }
+ if (!t.closest("#home")) return;
+ const kd = t.closest("[data-u7kind]"); if (kd) { e.stopPropagation(); e.preventDefault(); u7KOpen(kd, kd.dataset.u7kind); return }
+ const pn = t.closest("[data-u7pin]"); if (pn) { e.stopPropagation(); e.preventDefault(); const id = pn.dataset.u7pin, L = u7Pins(), i = L.indexOf(id); if (i < 0) L.push(id); else L.splice(i, 1); u7SetPins(L); toast(i < 0 ? "Закріплено вгорі" : "Відкріплено"); homeR(); return }
+ const go = t.closest("[data-u7go]"); if (go) { e.stopPropagation(); goItem(go.dataset.u7go); return }
+ if (t.closest("[data-u7allq]")) { e.stopPropagation(); hideHome(); setSC("a"); $("#q").value = u7Q; $("#q").dispatchEvent(new Event("input", { bubbles: true })); return }
+ if (t.closest("[data-u7all]")) { e.stopPropagation(); hideHome(); setSC("a"); return }
+ if (t.closest("[data-u7new]")) { e.stopPropagation(); u7New = true; homeR(); setTimeout(() => { const i = $("#u7nn"); if (i) i.focus() }, 30); return }
+ if (t.closest("[data-u7nx]")) { e.stopPropagation(); u7New = false; homeR(); return }
+ if (t.closest("[data-u7nf]")) { e.stopPropagation(); return }
+ const a = t.closest("[data-u7a]"); if (a) {
+  e.stopPropagation(); const k = a.dataset.u7a;
+  if (k == "day") u2Day(); else if (k == "map") u2Map({}); else if (k == "scan") openScan("find"); else if (k == "my") { hideHome(); openMy() }
+  else if (k == "add") { hideHome(); setSC("r"); setTimeout(() => { const b = [...document.querySelectorAll("#u3add,#u3fab,#ba")].find(x => x.offsetParent); if (b) b.click() }, 60) }
+ }
+}, true);
+document.addEventListener("submit", e => {
+ if (!e.target.matches("[data-u7nf]")) return; e.preventDefault();
+ const nm = ($("#u7nn").value || "").trim(); if (!nm) return;
+ const id = nid(); W(setDoc(doc(db, "rooms", id), { name: nm, ord: Date.now(), shelves: ["1"] }));
+ u7New = false; toast(`Кімнату «${nm}» створено`); setTimeout(homeR, 80)
+}, true);
+document.addEventListener("input", e => { if (e.target.id == "u7q") { u7Q = e.target.value; u7Search() } });
+document.addEventListener("keydown", e => {
+ if (e.target.id == "u7q" && e.key == "Enter") { const b = $("#u7res [data-u7go]"); if (b) { e.preventDefault(); goItem(b.dataset.u7go) } }
+ if (e.target.id == "u7q" && e.key == "Escape" && u7Q) { e.preventDefault(); e.stopPropagation(); u7Q = ""; e.target.value = ""; u7Search() }
+ if ((e.key == "Enter" || e.key == " ") && e.target.matches && e.target.matches("#home [data-u7all], #home .u7c[data-hr], #home [data-u7kind]")) { e.preventDefault(); e.target.click() }
+ if (e.key == "Escape" && u7KM) u7KClose()
+}, true);
+
+/* перетягування карток (адмін, комп'ютер) — змінює порядок кімнат для всіх */
+let u7Drag = null;
+document.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest("#hg .u7c[data-hr][draggable]"); if (!c) return; u7Drag = c.dataset.hr; c.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", u7Drag) } catch (x) {} });
+document.addEventListener("dragover", e => { if (!u7Drag) return; const c = e.target.closest && e.target.closest("#hg .u7c[data-hr]"); if (!c || c.classList.contains("pin")) return; e.preventDefault(); document.querySelectorAll("#hg .u7c.over").forEach(x => x != c && x.classList.remove("over")); c.classList.add("over") });
+document.addEventListener("dragend", () => { u7Drag = null; document.querySelectorAll("#hg .drag,#hg .over").forEach(x => x.classList.remove("drag", "over")) });
+document.addEventListener("drop", e => {
+ if (!u7Drag) return; const c = e.target.closest && e.target.closest("#hg .u7c[data-hr]"); if (!c || c.dataset.hr == u7Drag) return; e.preventDefault();
+ const pins = u7Pins(), L = S.rooms.filter(r => !pins.includes(r.id)).sort((a, b) => (a.ord || 0) - (b.ord || 0)).map(r => r.id);
+ const from = L.indexOf(u7Drag), to = L.indexOf(c.dataset.hr); if (from < 0 || to < 0) return;
+ L.splice(to, 0, L.splice(from, 1)[0]);
+ const b = writeBatch(db); L.forEach((id, i) => b.set(doc(db, "rooms", id), { ord: i + 1 }, { merge: true })); W(b.commit());
+ toast("Порядок кімнат збережено"); u7Drag = null
+});
+
+/* ===== Shelfff 2.5: PDF на телефоні, розчини, акт утилізації, коментарі ===== */
+const u8Mob = () => matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+const u8Today = () => dISO();
+const u8AddDays = (iso, d) => { const t = new Date(iso + "T12:00:00"); t.setDate(t.getDate() + d); return t.toISOString().slice(0, 10) };
+const u8Num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : 0 };
+const u8R3 = n => Math.round(n * 1000) / 1000;
+
+/* ---------- 1. Справжній PDF-файл (без вікна друку) ---------- */
+async function u8Pdf(html, name, land) {
+ const PW = land ? 1123 : 794, PH = land ? 794 : 1123, M = 40, SC = 2;
+ const fr = document.createElement("iframe");
+ fr.style.cssText = `position:fixed;left:-10000px;top:0;width:${PW}px;height:${PH}px;border:0;visibility:hidden`;
+ document.body.append(fr);
+ try {
+  const d = fr.contentDocument; d.open(); d.write(html); d.close();
+  const st = d.createElement("style"); st.textContent = `html,body{margin:0!important;background:#fff}body{padding:0 ${M}px!important;width:${PW - 2 * M}px;box-sizing:content-box}@media print{}`; d.head.append(st);
+  await new Promise(r => setTimeout(r, 120)); try { await d.fonts.ready } catch (e) {}
+  const B = d.body, CH = PH - 2 * M; let H = 0; for (const c of B.querySelectorAll("*")) { const r = c.getBoundingClientRect(); if (r.height && r.bottom > H) H = r.bottom } H = Math.ceil(H + 6);
+  /* точки розриву: межі рядків таблиць і блоків; примусові розриви */
+  const cand = [], force = [];
+  B.querySelectorAll("tr,h1,h2,h3,p,section,.lab,.sig,li,div").forEach(e => { const r = e.getBoundingClientRect(); if (r.height) cand.push(r.bottom); const cs = d.defaultView.getComputedStyle(e); if ((cs.breakBefore == "page" || cs.pageBreakBefore == "always") && r.top > 2) force.push(r.top) });
+  cand.sort((a, b) => a - b); force.sort((a, b) => a - b);
+  const cuts = [0]; let y = 0;
+  while (y < H - 1) {
+   const lim = y + CH, f = force.find(v => v > y + 20 && v <= lim);
+   if (f) { cuts.push(f); y = f; continue }
+   if (lim >= H) { cuts.push(H); break }
+   let c = 0; for (const v of cand) { if (v > y + CH * .5 && v <= lim) c = v; if (v > lim) break }
+   y = c || lim; cuts.push(y)
+  }
+  const els = [...B.querySelectorAll("*")], imgs = new Map();
+  for (const e of els) {
+   if (e.tagName == "svg" || e.tagName == "IMG") {
+    try {
+     let src; if (e.tagName == "IMG") src = e.currentSrc || e.src; else { const c = e.cloneNode(true); c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); const r = e.getBoundingClientRect(); c.setAttribute("width", r.width); c.setAttribute("height", r.height); src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c)) }
+     const im = new Image(); im.src = src; await im.decode().catch(() => {}); imgs.set(e, im)
+    } catch (x) {}
+   }
+  }
+  const pages = [];
+  for (let p = 0; p < cuts.length - 1; p++) {
+   const y0 = cuts[p], y1 = cuts[p + 1];
+   const cv = document.createElement("canvas"); cv.width = PW * SC; cv.height = PH * SC;
+   const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+   g.scale(SC, SC); g.save(); g.beginPath(); g.rect(0, M, PW, y1 - y0); g.clip(); g.translate(0, M - y0);
+   const vis = r => r.bottom > y0 && r.top < y1;
+   for (const e of els) {
+    if (e.closest("svg") && e.tagName != "svg") continue;
+    const r = e.getBoundingClientRect(); if (!r.width || !r.height || !vis(r)) continue;
+    const cs = d.defaultView.getComputedStyle(e); if (cs.visibility == "hidden" || cs.display == "none") continue;
+    const bg = cs.backgroundColor; if (bg && bg != "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) { g.fillStyle = bg; g.fillRect(r.left, r.top, r.width, r.height) }
+    for (const [s, x, yy, w, h] of [["Top", r.left, r.top, r.width, 0], ["Bottom", r.left, r.bottom, r.width, 0], ["Left", r.left, r.top, 0, r.height], ["Right", r.right, r.top, 0, r.height]]) {
+     const bw = parseFloat(cs["border" + s + "Width"]); if (!bw || cs["border" + s + "Style"] == "none") continue;
+     g.fillStyle = cs["border" + s + "Color"];
+     if (w) g.fillRect(x, s == "Bottom" ? yy - bw : yy, w, bw); else g.fillRect(s == "Right" ? x - bw : x, yy, bw, h)
+    }
+    const im = imgs.get(e); if (im && im.complete && im.naturalWidth !== 0) try { g.drawImage(im, r.left, r.top, r.width, r.height) } catch (x) {}
+   }
+   /* текст — слово за словом у тих місцях, де його поставив браузер */
+   const tw = d.createTreeWalker(B, NodeFilter.SHOW_TEXT); let n;
+   while ((n = tw.nextNode())) {
+    const t = n.nodeValue; if (!t.trim()) continue; const pe = n.parentElement; if (!pe || pe.closest("svg,style,script,title")) continue;
+    const cs = d.defaultView.getComputedStyle(pe); if (cs.visibility == "hidden" || cs.display == "none") continue;
+    g.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.fillStyle = cs.color; g.textBaseline = "alphabetic";
+    const fs = parseFloat(cs.fontSize), rg = d.createRange(), re = /\S+/g; let m;
+    while ((m = re.exec(t))) {
+     rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+     const rs = [...rg.getClientRects()]; if (!rs.length) continue;
+     if (rs.length == 1) { const a = rs[0]; if (!vis(a)) continue; g.fillText(m[0], a.left, a.top + (a.height + fs * .72) / 2); continue }
+     for (let i = 0; i < m[0].length; i++) { rg.setStart(n, m.index + i); rg.setEnd(n, m.index + i + 1); const a = rg.getClientRects()[0]; if (a && vis(a)) g.fillText(m[0][i], a.left, a.top + (a.height + fs * .72) / 2) }
+    }
+   }
+   g.restore();
+   g.fillStyle = "#888"; g.font = "10px Arial,sans-serif"; g.textBaseline = "alphabetic"; const pg = `${p + 1} / ${cuts.length - 1}`; g.fillText(pg, PW - M - g.measureText(pg).width, PH - 16);
+   pages.push(cv.toDataURL("image/jpeg", .9))
+  }
+  return u8PdfBlob(pages, land)
+ } finally { fr.remove() }
+}
+function u8PdfBlob(pages, land) {
+ const W = land ? 841.89 : 595.28, H = land ? 595.28 : 841.89, enc = new TextEncoder(), parts = [], off = []; let len = 0;
+ const add = x => { const b = typeof x == "string" ? enc.encode(x) : x; parts.push(b); len += b.length };
+ const obj = (i, body) => { off[i] = len; add(`${i} 0 obj\n`); body(); add("\nendobj\n") };
+ add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+ const n = pages.length, kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
+ obj(1, () => add("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2, () => add(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
+ pages.forEach((u, i) => {
+  const bin = atob(u.split(",")[1]), img = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) img[k] = bin.charCodeAt(k);
+  const w = +(img[0] == 0xFF ? u8JpgSize(img).w : 0), h = u8JpgSize(img).h, p = 3 + i * 3, cs = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  obj(p, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${p + 2} 0 R >> >> /Contents ${p + 1} 0 R >>`));
+  obj(p + 1, () => add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(p + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`); add(img); add("\nendstream") })
+ });
+ const xo = len, total = 3 + n * 3;
+ add(`xref\n0 ${total}\n0000000000 65535 f \n` + [...Array(total - 1)].map((_, i) => String(off[i + 1]).padStart(10, "0") + " 00000 n \n").join(""));
+ add(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ return new Blob(parts, { type: "application/pdf" })
+}
+function u8JpgSize(b) { let i = 2; while (i < b.length) { if (b[i] != 0xFF) { i++; continue } const m = b[i + 1], L = b[i + 2] << 8 | b[i + 3]; if (m >= 0xC0 && m <= 0xC3) return { h: b[i + 5] << 8 | b[i + 6], w: b[i + 7] << 8 | b[i + 8] }; i += 2 + L } return { w: 0, h: 0 } }
+let u8Busy = false;
+async function u8Out(html, name, land, forcePdf) {
+ if (!forcePdf && !u8Mob()) { uPrint(html); toast("Відкривається друк. Для PDF оберіть «Зберегти як PDF»"); return }
+ if (u8Busy) return; u8Busy = true; toast("Формую PDF…");
+ try {
+  const blob = await u8Pdf(html, name, land), fn = (name || "Документ").replace(/[\\/:*?"<>|]+/g, " ").trim() + ".pdf";
+  const file = new File([blob], fn, { type: "application/pdf" }), url = URL.createObjectURL(blob);
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  const m = uModal("PDF готовий", `<div class="u8pd"><div class="u8pf"><b>${esc(fn)}</b><span class="mut">${Math.max(1, Math.round(blob.size / 1024))} КБ</span></div>
+<div class="uxrow">${canShare ? `<button type="button" class="btn p" data-u8pdf="share">Поділитися або зберегти</button>` : ""}<button type="button" class="btn${canShare ? "" : " p"}" data-u8pdf="dl">Завантажити</button><a class="btn" href="${url}" target="_blank" rel="noopener">Відкрити</a></div>
+<p class="mut">На телефоні «Поділитися» дозволяє зберегти файл у «Файли», надіслати в месенджер або пошту.</p></div>`);
+  m.dataset.k = "u8pdf"; u8PdfF = { file, blob, fn, url }; { const t = $("#toast"); if (t) t.classList.remove("on") }
+ } catch (e) { console.error(e); toast("Не вдалося сформувати PDF") } finally { u8Busy = false }
+}
+let u8PdfF = null;
+/* друк на телефоні → PDF */
+const _u8UP = uPrint;
+uPrint = function (h) { if (u8Mob() && !uPrint._raw) { u8Out(h, "Етикетки " + dayS(), false, true); return } _u8UP(h) };
+function u8PrintRaw(h) { uPrint._raw = true; try { _u8UP(h) } finally { uPrint._raw = false } }
+
+/* ---------- 2. Рецептури й розчини ---------- */
+const u8Rcp = () => (S.lists.recipes || []).filter(x => x && x.id);
+const u8SaveRcp = L => W(setDoc(lc(), { recipes: L }, { merge: true }));
+let u8RE = null, u8RP = null;
+function u8Names() { return [...new Set(S.rows.map(r => r.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "uk")) }
+function u8Avail(name, unit) { return S.rows.filter(r => r.name == name && (!unit || (r.unit || "") == unit) && u8Num(r.qty) > 0 && ex(r) != "bad").sort((a, b) => (a.exp || "9999").localeCompare(b.exp || "9999") || u8Num(a.qty) - u8Num(b.qty)) }
+function u8RcpList() {
+ const L = u8Rcp(), ed = !RO;
+ const h = `<p class="mut">Рецептура описує, з чого готують розчин. Під час приготування програма спише складники (спершу ті, у яких термін спливає раніше) і створить нову позицію з терміном придатності.</p>
+${L.length ? L.map(r => { const ok = (r.ing || []).every(i => u8Avail(i.n, i.u).reduce((s, x) => s + u8Num(x.qty), 0) >= u8Num(i.q)); return `<div class="uxcd u8rc"><div class="u8rh"><b>${esc(r.name)}</b><span class="mut">вихід ${fq(r.out)} ${esc(r.unit)} · придатний ${r.days} ${uPl(+r.days, "день", "дні", "днів")}</span></div>
+<ul>${(r.ing || []).map(i => { const a = u8Avail(i.n, i.u).reduce((s, x) => s + u8Num(x.qty), 0); return `<li><span>${esc(i.n)}</span><b>${fq(i.q)} ${esc(i.u)}</b><em class="${a >= u8Num(i.q) ? "ok" : "bad"}">${a >= u8Num(i.q) ? "є " + fq(u8R3(a)) : a ? "лише " + fq(u8R3(a)) : "немає"}</em></li>` }).join("")}</ul>
+${ed ? `<div class="uxrow"><button type="button" class="btn p" data-u8r="prep" data-id="${esc(r.id)}"${ok ? "" : ""}>Приготувати</button><button type="button" class="btn" data-u8r="edit" data-id="${esc(r.id)}">Змінити</button><button type="button" class="btn" data-u8r="del" data-id="${esc(r.id)}">Видалити</button></div>` : ""}</div>` }).join("") : `<div class="uxe">Рецептур ще немає.${ed ? " Створіть першу: наприклад, «Буфер фосфатний pH 7,0»." : ""}</div>`}
+${ed ? `<div class="uxrow"><button type="button" class="btn p" data-u8r="new">+ Нова рецептура</button></div>` : ""}`;
+ const m = uModal("Рецептури й розчини", h, true); m.dataset.k = "u8rcp"
+}
+function u8RcpEdit(id) {
+ const r = id ? u8Rcp().find(x => x.id == id) : null;
+ u8RE = r ? JSON.parse(JSON.stringify(r)) : { id: nid(), name: "", out: 1, unit: "Л", days: 30, type: "Робочий Розчин", ing: [{ n: "", q: "", u: "Л" }] };
+ u8RcpEditR()
+}
+function u8RcpEditR() {
+ const r = u8RE, U = S.lists.units || ["Л", "мл", "Кг", "г", "шт"], uo = v => U.map(u => `<option${u == v ? " selected" : ""}>${esc(u)}</option>`).join("");
+ const h = `<form class="u8rf" data-u8rf autocomplete="off"><datalist id="u8nm">${u8Names().map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+<label class="u8l"><span>Назва розчину</span><input name="name" value="${esc(r.name)}" required maxlength="80" placeholder="Напр.: Буфер фосфатний pH 7,0"></label>
+<div class="u8g3"><label class="u8l"><span>Вихід</span><input name="out" inputmode="decimal" value="${esc(String(r.out))}" required></label><label class="u8l"><span>Одиниця</span><select name="unit">${uo(r.unit)}</select></label><label class="u8l"><span>Придатний, днів</span><input name="days" inputmode="numeric" value="${esc(String(r.days))}" required></label></div>
+<label class="u8l"><span>Тип нової позиції</span><select name="type">${(S.lists.types || []).map(t => `<option${t == r.type ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+<b class="u8sub">Складники на один вихід</b>
+${r.ing.map((i, k) => `<div class="u8ing" data-k="${k}"><input name="n${k}" list="u8nm" value="${esc(i.n)}" placeholder="Складник зі складу" aria-label="Складник"><input name="q${k}" inputmode="decimal" value="${esc(String(i.q))}" placeholder="К-сть" aria-label="Кількість"><select name="u${k}" aria-label="Одиниця">${uo(i.u)}</select><button type="button" class="btn" data-u8r="ix" data-k="${k}" aria-label="Прибрати складник">✕</button></div>`).join("")}
+<button type="button" class="btn" data-u8r="ia">+ Складник</button>
+<div class="uxrow"><button class="btn p">Зберегти</button><button type="button" class="btn" data-u8r="list">Скасувати</button></div></form>`;
+ const m = uModal(r.name ? "Рецептура: " + r.name : "Нова рецептура", h, true); m.dataset.k = "u8rcp"
+}
+function u8RcpRead(f) {
+ const r = u8RE, v = n => (f.elements[n] || {}).value;
+ r.name = (v("name") || "").trim(); r.out = u8Num(v("out")); r.unit = v("unit"); r.days = Math.max(1, Math.round(u8Num(v("days")))); r.type = v("type");
+ r.ing = r.ing.map((_, k) => ({ n: (v("n" + k) || "").trim(), q: u8Num(v("q" + k)), u: v("u" + k) }))
+}
+function u8Prep(id, mult) {
+ const r = u8Rcp().find(x => x.id == id); if (!r) return;
+ u8RP = { id, mult: mult || u8RP && u8RP.id == id && u8RP.mult || 1, shelf: u8RP && u8RP.shelf || (S.lists.shelves || [])[0] || "1", room: CR };
+ const k = u8RP.mult, plan = (r.ing || []).map(i => { let need = u8R3(u8Num(i.q) * k); const take = []; for (const x of u8Avail(i.n, i.u)) { if (need <= 0) break; const t = Math.min(need, u8Num(x.qty)); take.push([x, u8R3(t)]); need = u8R3(need - t) } return { i, take, miss: need } });
+ const ok = plan.every(p => p.miss <= 0), shs = (S.rooms.find(x => x.id == u8RP.room) || {}).shelves || [];
+ const h = `<p><b>${esc(r.name)}</b> · вихід <b>${fq(u8R3(u8Num(r.out) * k))} ${esc(r.unit)}</b> · придатний до <b>${fd(u8AddDays(u8Today(), +r.days))}</b></p>
+<div class="uxrow u8pm"><span>Кількість партій</span><button type="button" class="btn" data-u8r="m-" aria-label="Менше">−</button><b>${k}</b><button type="button" class="btn" data-u8r="m+" aria-label="Більше">+</button><span>Куди</span><select data-u8ps aria-label="Полиця">${shs.map(s => `<option value="${esc(s)}"${s == u8RP.shelf ? " selected" : ""}>${esc(roomName(u8RP.room))} · ${esc(shL(s))}</option>`).join("")}</select></div>
+<b class="u8sub">Що буде списано (спершу партії з ранішим терміном)</b>
+${plan.map(p => `<div class="uxcd u8pl${p.miss > 0 ? " bad" : ""}"><div class="u8rh"><b>${esc(p.i.n)}</b><span>${fq(u8R3(u8Num(p.i.q) * k))} ${esc(p.i.u)}</span></div>${p.take.map(([x, t]) => `<div class="u8tk"><span>${esc(x.lot || "без серії")} · ${esc(shL(x.shelf))}${x.sec ? " → " + esc(x.sec) : ""}${x.exp ? " · до " + fd(x.exp) : ""}</span><b>−${fq(t)} ${esc(x.unit || "")}</b><span class="mut">залишиться ${fq(u8R3(u8Num(x.qty) - t))}</span></div>`).join("")}${p.miss > 0 ? `<div class="uxwn">Не вистачає ${fq(p.miss)} ${esc(p.i.u)}</div>` : ""}</div>`).join("")}
+<div class="uxrow"><button type="button" class="btn p" data-u8r="go"${ok ? "" : " disabled"}>Приготувати й списати</button><button type="button" class="btn" data-u8r="list">Назад</button></div>`;
+ const m = uModal("Приготування розчину", h, true); m.dataset.k = "u8rcp"; u8RP.plan = plan; u8RP.r = r
+}
+async function u8PrepGo() {
+ const P = u8RP; if (!P || !P.plan || P.plan.some(p => p.miss > 0) || RO) return;
+ const r = P.r, k = P.mult, today = u8Today(), id = nid(), n = S.rows.filter(x => (x.lot || "").startsWith("Р-" + today.replace(/-/g, "").slice(2))).length + 1;
+ const lot = "Р-" + today.replace(/-/g, "").slice(2) + "-" + n, src = [];
+ const b = writeBatch(db);
+ for (const p of P.plan) for (const [x, t] of p.take) { const nq = u8R3(u8Num(x.qty) - t); b.set(rc(x.id), { qty: nq }, { merge: true }); lgF(x, "qty", x.qty, nq); src.push({ id: x.id, n: x.name, lot: x.lot || "", q: t, u: x.unit || "" }) }
+ const row = { name: r.name, type: r.type || "Робочий Розчин", qty: u8R3(u8Num(r.out) * k), unit: r.unit, room: P.room, shelf: P.shelf, sec: "", lot, pack: "", status: "Новий", made: today, exp: u8AddDays(today, +r.days), ord: Date.now(), rcp: r.id, src };
+ b.set(rc(id), row); await b.commit().catch(e => { console.error(e) });
+ lg("add", { ...row, id }, { n: r.name + " (приготовано)" });
+ toast(`Приготовано: ${r.name}, ${fq(row.qty)} ${row.unit}`);
+ const m = uModal("Розчин приготовано", `<div class="uxcd"><b>${esc(r.name)}</b><span>Серія ${esc(lot)} · ${fq(row.qty)} ${esc(row.unit)} · придатний до ${fd(row.exp)}</span><span class="mut">${esc(roomName(P.room))} · ${esc(shL(P.shelf))}</span></div>
+<div class="uxrow"><button type="button" class="btn p" data-u8r="open" data-id="${id}">Відкрити позицію</button><button type="button" class="btn" data-u8r="proto" data-id="${id}">Протокол (PDF)</button><button type="button" class="btn" data-u8r="list">До рецептур</button></div>`);
+ m.dataset.k = "u8rcp"; u8RP = { ...P, done: { id, row, lot } }
+}
+function u8Proto() {
+ const P = u8RP; if (!P || !P.done) return; const { row, lot } = P.done, r = P.r;
+ const h = `<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>Протокол приготування</title><style>body{font:12px/1.45 Arial,sans-serif;color:#111;margin:20px}h1{font-size:18px;margin:0 0 4px}.sub{color:#555;margin-bottom:14px}table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{border:1px solid #999;padding:5px 6px;text-align:left}th{background:#0f5c63;color:#fff}.kv td:first-child{width:180px;background:#eef5f5;font-weight:bold}.sig{display:flex;gap:40px;margin-top:30px}.sig div{flex:1;border-top:1px solid #333;padding-top:3px;color:#555}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>
+<h1>Протокол приготування розчину</h1><div class="sub">Сформовано ${nowS()} · ${esc(me())}</div>
+<table class="kv"><tr><td>Розчин</td><td>${esc(r.name)}</td></tr><tr><td>Серія</td><td>${esc(lot)}</td></tr><tr><td>Кількість</td><td>${fq(row.qty)} ${esc(row.unit)} (${P.mult} ${uPl(P.mult, "партія", "партії", "партій")})</td></tr><tr><td>Дата приготування</td><td>${fd(row.made)}</td></tr><tr><td>Придатний до</td><td>${fd(row.exp)}</td></tr><tr><td>Місце</td><td>${esc(roomName(row.room))} · ${esc(shL(row.shelf))}</td></tr></table>
+<b>Використані складники</b><table><tr><th>Складник</th><th>Серія</th><th>Кількість</th></tr>${row.src.map(s => `<tr><td>${esc(s.n)}</td><td>${esc(s.lot || "—")}</td><td>${fq(s.q)} ${esc(s.u)}</td></tr>`).join("")}</table>
+<div class="sig"><div>Приготував (ПІБ, підпис)</div><div>Перевірив</div><div>Дата</div></div></body></html>`;
+ u8Out(h, `Протокол ${lot}`)
+}
+
+/* ---------- 3. Акт утилізації ---------- */
+let u8AS = null;
+function u8Act(all) {
+ if (!u8AS) u8AS = { sel: new Set(S.rows.filter(r => ex(r) == "bad").map(r => r.id)), all: false, q: "", how: "Передано спеціалізованому підприємству", why: "Закінчився термін придатності", com: [MYU && MYU.name || "", "", ""], no: "АУ-" + u8Today().replace(/-/g, "") + "-" + String(((uLOG || []).filter(e => /^Акт утилізації/.test(e.n || "") && e.t > new Date().setHours(0, 0, 0, 0)).length) + 1).padStart(2, "0") };
+ if (all != null) u8AS.all = all;
+ const A = u8AS, q = A.q.trim().toLowerCase();
+ const L = S.rows.filter(r => A.all || ex(r) == "bad" || A.sel.has(r.id)).filter(r => !q || (r.name + " " + (r.lot || "")).toLowerCase().includes(q)).sort((a, b) => (a.exp || "9").localeCompare(b.exp || "9"));
+ const n = [...A.sel].filter(id => byId(id)).length;
+ const h = `<p class="mut">Оберіть позиції, які утилізуються. Програма сформує акт у PDF і, якщо потрібно, перенесе ці позиції в кошик (звідти їх можна повернути 30 днів).</p>
+<div class="uxrow u8af"><input type="search" data-u8a="q" value="${esc(A.q)}" placeholder="Знайти позицію…" aria-label="Знайти позицію"><label class="u2tg"><input type="checkbox" data-u8aall${A.all ? " checked" : ""}> Показати всі, не лише прострочені</label></div>
+<div class="u8al">${L.length ? L.map(r => `<label class="u8ai${ex(r) == "bad" ? " bad" : ""}"><input type="checkbox" data-u8as="${esc(r.id)}"${A.sel.has(r.id) ? " checked" : ""}><span><b>${esc(r.name || "Без назви")}</b><span class="mut">${esc(r.lot || "без серії")} · ${esc(roomName(rm(r)))} · ${esc(shL(r.shelf))} · ${r.exp ? "до " + fd(r.exp) : "без терміну"}</span></span><em>${fq(r.qty) || "н/в"} ${esc(r.unit || "")}</em></label>`).join("") : `<div class="uxe">Прострочених позицій немає ✓</div>`}</div>
+<details class="u8ad"${(A.op ?? !A.com.some(Boolean)) ? " open" : ""}><summary>Дані акта й комісія</summary><div class="u8g3"><label class="u8l"><span>Номер акта</span><input data-u8a="no" value="${esc(A.no)}"></label><label class="u8l"><span>Спосіб утилізації</span><select data-u8a="how">${["Передано спеціалізованому підприємству", "Нейтралізація в лабораторії", "Знищення", "Інше"].map(x => `<option${x == A.how ? " selected" : ""}>${x}</option>`).join("")}</select></label><label class="u8l"><span>Підстава</span><input data-u8a="why" value="${esc(A.why)}"></label></div><div class="u8g3">${["Голова комісії", "Член комісії", "Член комісії"].map((t, i) => `<label class="u8l"><span>${t}</span><input data-u8a="c${i}" value="${esc(A.com[i] || "")}" placeholder="ПІБ, посада"></label>`).join("")}</div></details>
+<div class="uxrow u8ab"><b>Вибрано: ${n}</b><span style="flex:1"></span><button type="button" class="btn" data-u8a="pdf"${n ? "" : " disabled"}>Акт у PDF</button>${RO ? "" : `<button type="button" class="btn p" data-u8a="go"${n ? "" : " disabled"}>Утилізувати й сформувати акт</button>`}</div>`;
+ const m = uModal("Акт утилізації", h, true); m.dataset.k = "u8act"
+}
+function u8ActHtml(L) {
+ const A = u8AS, tot = {};
+ L.forEach(r => { const u = r.unit || "шт"; tot[u] = u8R3((tot[u] || 0) + u8Num(r.qty)) });
+ return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>${esc(A.no)}</title><style>body{font:11.5px/1.45 Arial,sans-serif;color:#111;margin:20px}h1{font-size:18px;text-align:center;margin:0 0 2px}.c{text-align:center;color:#444;margin-bottom:14px}table{width:100%;border-collapse:collapse;margin:8px 0 12px}th,td{border:1px solid #888;padding:4px 5px;text-align:left;vertical-align:top}th{background:#0f5c63;color:#fff}td.n{width:24px;text-align:center}.kv td:first-child{width:170px;background:#eef5f5;font-weight:bold}.sig td{border:0;padding:14px 4px 2px}.sig .l{border-bottom:1px solid #333;width:40%}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>
+<h1>АКТ № ${esc(A.no)}</h1><div class="c">про утилізацію матеріалів і реактивів · ${fd(u8Today())}</div>
+<table class="kv"><tr><td>Підстава</td><td>${esc(A.why)}</td></tr><tr><td>Спосіб утилізації</td><td>${esc(A.how)}</td></tr><tr><td>Кількість позицій</td><td>${L.length}</td></tr><tr><td>Разом</td><td>${Object.entries(tot).map(([u, q]) => fq(q) + " " + esc(u)).join(", ")}</td></tr></table>
+<p>Комісія у складі: ${A.com.filter(Boolean).map(esc).join(", ") || "________________"} склала цей акт про те, що наведені нижче позиції утилізовано.</p>
+<table><tr><th>№</th><th>Назва</th><th>Тип</th><th>Серія</th><th>Місце</th><th>Зберігати до</th><th>Кількість</th></tr>${L.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${esc(r.name)}</td><td>${esc(r.type || "")}</td><td>${esc(r.lot || "—")}</td><td>${esc(roomName(rm(r)))} · ${esc(shL(r.shelf))}${r.sec ? " · " + esc(r.sec) : ""}</td><td>${r.exp ? fd(r.exp) : "—"}</td><td>${fq(r.qty) || "н/в"} ${esc(r.unit || "")}</td></tr>`).join("")}</table>
+<table class="sig">${["Голова комісії", "Член комісії", "Член комісії"].map((t, i) => `<tr><td>${t}</td><td class="l">${esc(A.com[i] || "")}</td><td>підпис ____________</td></tr>`).join("")}</table>
+<p style="color:#666;margin-top:16px">Сформовано в Shelfff ${nowS()} · ${esc(me())}</p></body></html>`
+}
+async function u8ActGo(del) {
+ const A = u8AS, L = [...A.sel].map(byId).filter(Boolean); if (!L.length) return;
+ const h = u8ActHtml(L);
+ if (del && !RO) {
+  try { await bulkDel(L, "disp"); lg("bulk", null, { n: `Акт утилізації ${A.no}: ${L.length} поз.`, cnt: L.length }); toast(`Утилізовано ${L.length} поз., вони в кошику`) } catch (e) { console.error(e); toast("Не вдалося перенести в кошик"); return }
+  u8AS = null
+ }
+ u8Out(h, A.no, false, u8Mob()); if (del) setTimeout(() => { if (uMod && uMod.dataset.k == "u8act") uClose() }, 50)
+}
+
+/* ---------- 4. Коментарі й @згадки ---------- */
+const u8MyE = () => String((auth.currentUser || {}).email || me() || "").toLowerCase();
+function u8People() {
+ const M = new Map(), put = (e, n) => { e = String(e || "").toLowerCase(); if (!/@/.test(e)) return; if (!M.has(e) || n) M.set(e, n || M.get(e) || e.split("@")[0]) };
+ try { (ADU || []).forEach(u => put(u.email, u.name)) } catch (e) {}
+ (uLOG || []).forEach(e => put(e.u));
+ S.rows.forEach(r => (r.cm || []).forEach(c => put(c.u, c.nm)));
+ put(u8MyE(), MYU && MYU.name);
+ return [...M].map(([e, n]) => ({ e, n }))
+}
+let u8Drafts = {}, u8MQ = null;
+function u8CmH(r) {
+ const L = [...(r.cm || [])].sort((a, b) => a.t - b.t), mine = u8MyE();
+ const fmt = s => esc(s).replace(/@([^\s@,.;:!?()]+(?: [A-ZА-ЯІЇЄҐ][^\s@,.;:!?()]*)?)/g, '<b class="u8at">@$1</b>');
+ return `<div class="uxs u8cm" data-u8cm="${esc(r.id)}"><b>💬 Коментарі${L.length ? ` <em class="u8n">${L.length}</em>` : ""}</b>
+${L.length ? `<div class="u8cl">${L.map(c => `<div class="u8c${(c.men || []).includes(mine) ? " me" : ""}"><span class="u8av">${esc(((c.nm || c.u || "?")[0] || "?").toUpperCase())}</span><div><span class="u8ch"><b>${esc(c.nm || String(c.u || "").split("@")[0])}</b><span class="mut">${esc(tmL(c.t))}</span>${c.u == mine && !RO ? `<button type="button" class="u8cx" data-u8cx="${esc(c.id)}" aria-label="Видалити коментар" title="Видалити">✕</button>` : ""}</span><p>${fmt(c.text)}</p></div></div>`).join("")}</div>` : `<p class="mut">Коментарів ще немає.${RO ? "" : " Напишіть, наприклад: «@Олена перевір серію до п’ятниці»."}</p>`}
+${RO ? "" : `<div class="u8cf"><textarea data-u8ct rows="2" maxlength="1000" placeholder="Коментар… Почніть з @, щоб згадати колегу">${esc(u8Drafts[r.id] || "")}</textarea><div class="u8mq" hidden></div><button type="button" class="btn p" data-u8cs>Надіслати</button></div>`}</div>`
+}
+const _u8FS = fillSheet;
+fillSheet = function () {
+ const a = document.activeElement, foc = a && a.matches && a.matches("[data-u8ct]"), pos = foc ? a.selectionStart : 0;
+ _u8FS();
+ try {
+  const id = SH.dataset.open; if (!id || SH.hidden) return; const r = byId(id), sp = SH.querySelector(".sp"); if (!r || !sp || sp.querySelector(".u8cm")) return;
+  sp.insertAdjacentHTML("beforeend", u8CmH(r));
+  if (foc) { const t = sp.querySelector("[data-u8ct]"); if (t) { t.focus(); t.setSelectionRange(pos, pos) } }
+  u8SeenMark(r)
+ } catch (e) { console.error(e) }
+};
+function u8MenFind(text) { const P = u8People(), out = new Set(), low = text.toLowerCase(); for (const p of P) { const n = p.n.toLowerCase(); if (low.includes("@" + n) || low.includes("@" + p.e.split("@")[0])) out.add(p.e) } return [...out] }
+function u8CmSend(t) {
+ const box = t.closest("[data-u8cm]"), id = box.dataset.u8cm, r = byId(id), ta = box.querySelector("[data-u8ct]"), text = (ta.value || "").trim();
+ if (!r || !text || RO) return;
+ const c = { id: nid(), t: Date.now(), u: u8MyE(), nm: (MYU && MYU.name) || u2Name() || "", text: text.slice(0, 1000), men: u8MenFind(text).filter(e => e != u8MyE()) };
+ W(setDoc(rc(id), { cm: arrayUnion(c) }, { merge: true })); r.cm = [...(r.cm || []), c];
+ delete u8Drafts[id]; ta.value = ""; toast(c.men.length ? `Коментар надіслано, згадано: ${c.men.length}` : "Коментар додано");
+ const o = box; o.outerHTML = u8CmH(r)
+}
+function u8MenShow(ta) {
+ const box = ta.parentElement.querySelector(".u8mq"), v = ta.value.slice(0, ta.selectionStart), m = v.match(/(?:^|\s)@([^\s@]{0,20})$/);
+ if (!m) { box.hidden = true; u8MQ = null; return }
+ const q = m[1].toLowerCase(), L = u8People().filter(p => p.e != u8MyE() && (p.n.toLowerCase().startsWith(q) || p.e.startsWith(q) || p.n.toLowerCase().includes(" " + q))).slice(0, 6);
+ if (!L.length) { box.hidden = true; u8MQ = null; return }
+ u8MQ = { ta, start: ta.selectionStart - m[1].length - 1 };
+ box.innerHTML = L.map((p, i) => `<button type="button" data-u8mp="${esc(p.n)}"${i == 0 ? ' class="on"' : ""}><b>${esc(p.n)}</b><span>${esc(p.e)}</span></button>`).join(""); box.hidden = false
+}
+function u8MenPick(n) { const M = u8MQ; if (!M) return; const ta = M.ta, end = ta.selectionStart, v = ta.value; ta.value = v.slice(0, M.start) + "@" + n + " " + v.slice(end); const p = M.start + n.length + 2; ta.focus(); ta.setSelectionRange(p, p); u8Drafts[ta.closest("[data-u8cm]").dataset.u8cm] = ta.value; ta.parentElement.querySelector(".u8mq").hidden = true; u8MQ = null }
+/* мене згадали */
+const u8SeenK = () => "u8seen-" + ((auth.currentUser || {}).uid || "x");
+function u8Mentions() { const e = u8MyE(), seen = +(u6LS.g(u8SeenK()) || 0), L = []; if (!e) return L; for (const r of S.rows) for (const c of r.cm || []) if ((c.men || []).includes(e) && c.t > seen) L.push([r, c]); return L.sort((a, b) => b[1].t - a[1].t) }
+function u8SeenMark(r) { const e = u8MyE(); const t = Math.max(0, ...(r.cm || []).filter(c => (c.men || []).includes(e)).map(c => c.t)); if (t > +(u6LS.g(u8SeenK()) || 0) && u8Mentions().every(([x]) => x.id == r.id)) u6LS.s(u8SeenK(), String(t)) }
+let u8MenN = -1;
+setInterval(() => {
+ if (!started || RO) return; const L = u8Mentions();
+ if (u8MenN >= 0 && L.length > u8MenN) { const [r, c] = L[0]; toast(`${c.nm || c.u} згадує вас: «${String(c.text).slice(0, 60)}» · ${r.name}`) }
+ u8MenN = L.length;
+}, 2500);
+const _u8Day = u2Day;
+u2Day = function () {
+ _u8Day();
+ const m = uMod; if (!m || m.dataset.k != "u2day") return; const L = u8Mentions(); if (!L.length) return;
+ const c = m.querySelector(".uxdc") || m; const h = `<h3>Вас згадали <em class="u8n">${L.length}</em></h3><div class="u8ml">${L.slice(0, 5).map(([r, c]) => `<button type="button" class="u8mi" data-u8go="${esc(r.id)}"><b>${esc(c.nm || c.u)} · ${esc(r.name)}</b><span>${esc(String(c.text).slice(0, 120))}</span><em>${esc(tmL(c.t))}</em></button>`).join("")}</div>`;
+ const g = c.querySelector(".u2dg"); if (g) g.insertAdjacentHTML("afterend", h); else c.insertAdjacentHTML("afterbegin", h)
+};
+
+/* ---------- точки входу: меню, «Інструменти», бокова панель ---------- */
+U3I.flask = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>';
+U3I.disp = '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>';
+{ const i = U3NAV.findIndex(x => x[0] == "map") + 1; U3NAV.splice(i, 0, ["rcp", "Розчини", "flask", () => !RO, () => u8RcpList()], ["disp", "Акт утилізації", "disp", () => !RO, () => { u8AS = null; u8Act() }]) }
+const _u8Tools = uTools;
+uTools = function (a) {
+ _u8Tools(a); const m = P.querySelector(".exm"); if (!m || RO) return;
+ m.insertAdjacentHTML("beforeend", `<button class="po exb" data-u8o="rcp"><b>Рецептури й розчини</b><span>Приготувати розчин і списати складники</span></button><button class="po exb" data-u8o="disp"><b>Акт утилізації</b><span>PDF для прострочених позицій</span></button>`); placeP(a)
+};
+addEventListener("click", e => {
+ const t = e.target;
+ const o = t.closest("[data-u8o]"); if (o) { e.stopPropagation(); P.hidden = true; if (o.dataset.u8o == "rcp") u8RcpList(); else { u8AS = null; u8Act() } return }
+ const pd = t.closest("[data-u8pdf]"); if (pd && u8PdfF) { e.stopPropagation(); const F = u8PdfF; if (pd.dataset.u8pdf == "share") navigator.share({ files: [F.file], title: F.fn }).catch(x => { if (x && x.name != "AbortError") saveBlob(F.blob, F.fn) }); else saveBlob(F.blob, F.fn); return }
+ const g = t.closest("[data-u8go]"); if (g) { e.stopPropagation(); uClose(); goItem(g.dataset.u8go); setTimeout(() => { openSheet(g.dataset.u8go); const c = SH.querySelector(".u8cm"); if (c) c.scrollIntoView({ block: "center" }) }, 400); return }
+ /* рецептури */
+ const rb = t.closest("[data-u8r]"); if (rb) {
+  e.stopPropagation(); const k = rb.dataset.u8r, id = rb.dataset.id;
+  if (k == "list") u8RcpList(); else if (k == "new") u8RcpEdit(); else if (k == "edit") u8RcpEdit(id); else if (k == "prep") { u8RP = null; u8Prep(id) }
+  else if (k == "del") { if (rb.dataset.arm != "1") { rb.dataset.arm = "1"; rb.textContent = "Точно видалити?"; return } u8SaveRcp(u8Rcp().filter(x => x.id != id)); S.lists.recipes = u8Rcp().filter(x => x.id != id); toast("Рецептуру видалено"); u8RcpList() }
+  else if (k == "ia" || k == "ix") { const f = rb.closest("form"); u8RcpRead(f); if (k == "ia") u8RE.ing.push({ n: "", q: "", u: u8RE.unit }); else { u8RE.ing.splice(+rb.dataset.k, 1); if (!u8RE.ing.length) u8RE.ing.push({ n: "", q: "", u: u8RE.unit }) } u8RcpEditR() }
+  else if (k == "m-" || k == "m+") { u8RP.mult = Math.max(1, Math.min(50, u8RP.mult + (k == "m+" ? 1 : -1))); u8Prep(u8RP.id, u8RP.mult) }
+  else if (k == "go") { if (rb.dataset.arm != "1") { rb.dataset.arm = "1"; rb.textContent = "Так, списати складники"; return } rb.disabled = true; u8PrepGo() }
+  else if (k == "open") { uClose(); goItem(id); setTimeout(() => openSheet(id), 400) }
+  else if (k == "proto") u8Proto();
+  return
+ }
+ /* акт */
+ const ab = t.closest("button[data-u8a]"); if (ab) { e.stopPropagation(); if (ab.dataset.u8a == "pdf") u8ActGo(false); else if (ab.dataset.u8a == "go") { if (ab.dataset.arm != "1") { ab.dataset.arm = "1"; ab.textContent = `Так, утилізувати ${u8AS.sel.size} поз.`; return } ab.disabled = true; u8ActGo(true) } return }
+ /* коментарі */
+ if (t.closest("[data-u8cs]")) { e.stopPropagation(); u8CmSend(t); return }
+ const mp = t.closest("[data-u8mp]"); if (mp) { e.stopPropagation(); e.preventDefault(); u8MenPick(mp.dataset.u8mp); return }
+ const cx = t.closest("[data-u8cx]"); if (cx) { e.stopPropagation(); const box = cx.closest("[data-u8cm]"), r = byId(box.dataset.u8cm), c = r && (r.cm || []).find(x => x.id == cx.dataset.u8cx); if (!c) return; if (cx.dataset.arm != "1") { cx.dataset.arm = "1"; cx.textContent = "Видалити?"; return } r.cm = r.cm.filter(x => x.id != c.id); W(setDoc(rc(r.id), { cm: r.cm }, { merge: true })); box.outerHTML = u8CmH(r); return }
+}, true);
+document.addEventListener("submit", e => {
+ if (!e.target.matches("[data-u8rf]")) return; e.preventDefault(); u8RcpRead(e.target);
+ const r = u8RE; r.ing = r.ing.filter(i => i.n && i.q > 0);
+ if (!r.name || !(r.out > 0)) { toast("Вкажіть назву й вихід"); return } if (!r.ing.length) { toast("Додайте хоча б один складник"); return }
+ const L = u8Rcp().filter(x => x.id != r.id); L.push(r); L.sort((a, b) => a.name.localeCompare(b.name, "uk")); u8SaveRcp(L); S.lists.recipes = L; toast("Рецептуру збережено"); u8RcpList()
+}, true);
+document.addEventListener("input", e => {
+ const t = e.target;
+ if (t.matches && t.matches("[data-u8ct]")) { u8Drafts[t.closest("[data-u8cm]").dataset.u8cm] = t.value; u8MenShow(t); return }
+ if (t.dataset && t.dataset.u8a && u8AS) { const k = t.dataset.u8a; if (k == "q") { u8AS.q = t.value; const p = t.selectionStart; u8Act(); const i = document.querySelector('[data-u8a="q"]'); if (i) { i.focus(); i.setSelectionRange(p, p) } } else if (k[0] == "c") u8AS.com[+k[1]] = t.value; else u8AS[k] = t.value }
+});
+document.addEventListener("change", e => {
+ const t = e.target;
+ if (t.matches && t.matches("[data-u8as]") && u8AS) { t.checked ? u8AS.sel.add(t.dataset.u8as) : u8AS.sel.delete(t.dataset.u8as); u8Act(); return }
+ if (t.matches && t.matches("[data-u8aall]") && u8AS) { u8Act(t.checked); return }
+ if (t.matches && t.matches("[data-u8ps]") && u8RP) { u8RP.shelf = t.value; return }
+ if (t.dataset && t.dataset.u8a == "how" && u8AS) u8AS.how = t.value
+});
+document.addEventListener("keydown", e => {
+ const t = e.target; if (!(t.matches && t.matches("[data-u8ct]"))) return;
+ const box = t.parentElement.querySelector(".u8mq");
+ if (box && !box.hidden) { const L = [...box.querySelectorAll("[data-u8mp]")]; let i = L.findIndex(x => x.classList.contains("on")); if (e.key == "ArrowDown" || e.key == "ArrowUp") { e.preventDefault(); L[i] && L[i].classList.remove("on"); i = (i + (e.key == "ArrowDown" ? 1 : -1) + L.length) % L.length; L[i].classList.add("on"); return } if (e.key == "Enter" || e.key == "Tab") { e.preventDefault(); u8MenPick(L[Math.max(0, i)].dataset.u8mp); return } if (e.key == "Escape") { e.preventDefault(); e.stopPropagation(); box.hidden = true; return } }
+ if (e.key == "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); u8CmSend(t) }
+}, true);
+/* лічильник коментарів на кнопці картки (комп'ютер) */
+const _u8R = render;
+render = function () { _u8R(); try { document.querySelectorAll("#tb tr[data-id] button[data-uxc]").forEach(b => { const r = byId(b.dataset.uxc), n = r && r.cm ? r.cm.length : 0; let s = b.querySelector(".u8bd"); if (n) { if (!s) { s = document.createElement("span"); s.className = "u8bd"; b.append(s) } s.textContent = n; b.title = b.title.replace(/ · коментарів: \d+$/, "") + " · коментарів: " + n } else if (s) s.remove() }) } catch (e) {} };
+/* демо: приклад рецептури й коментаря зі згадкою */
+if (typeof _SK != "undefined") {
+ const u8Seed = setInterval(() => {
+  try { if (sessionStorage.getItem("u8seed")) { clearInterval(u8Seed); return } } catch (e) {}
+  if (!started || RO || !S.rows.length) return;
+  clearInterval(u8Seed); try { sessionStorage.setItem("u8seed", "1") } catch (e) {}
+  if (!u8Rcp().length && S.rows.some(r => r.name == "Пероксид водню 30%")) u8SaveRcp([{ id: "rc1", name: "Пероксид водню 3% (робочий)", out: 1, unit: "Л", days: 7, type: "Робочий Розчин", ing: [{ n: "Пероксид водню 30%", q: 0.1, u: "Л" }] }]);
+  const r = S.rows.find(x => x.name == "Ацетонітрил 31%"); if (r && !(r.cm || []).length) W(setDoc(rc(r.id), { cm: [{ id: "c1", t: Date.now() - 2 * 36e5, u: "olena.k@lab.ua", nm: "Олена", text: `@${u2Name() || "колега"} цього тижня закінчиться, замовиш нову партію?`, men: [u8MyE()] }] }, { merge: true }))
+ }, 1500)
+}
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches(".u8ad") && u8AS) u8AS.op = e.target.open }, true);
+/* демо у вікні чату: файли зберігаються через вбудоване збереження */
+if (typeof _SK != "undefined" && window.claude && typeof window.claude.use == "function") {
+ let u8DL = null; window.claude.use("downloads").then(d => { u8DL = d }).catch(() => {});
+ const _u8SB = saveBlob;
+ saveBlob = function (b, name) {
+  if (!u8DL) return _u8SB(b, name);
+  u8DL.save({ filename: name, data: b }).then(() => toast("Файл збережено")).catch(e => { const c = e && e.code; if (c != "declined") toast(c == "rejected_extension" ? "Цей формат тут не зберігається" : "Не вдалося зберегти файл у цьому вікні") })
+ };
+ new MutationObserver(() => { const m = uMod; if (m && m.dataset.k == "u8pdf") m.querySelectorAll('a.btn[target="_blank"]').forEach(a => a.remove()) }).observe(document.body, { childList: true, subtree: true })
+}
+
+
+/* 2.2.2: банер «Технічні роботи» не перекриває адмін-панель — у панелі він стає рядком у потоці */
+const _bcnAdmR = admR;
+admR = function (...a) {
+ _bcnAdmR(...a);
+ if (AD.hidden) return;
+ const n = $("#bcn"), old = AD.querySelector(".adbcn"); if (old) old.remove();
+ if (!n || n.hidden) return;
+ const c = AD.querySelector(".adc"), d = document.createElement("div");
+ d.className = "adbcn"; d.setAttribute("role", "status"); d.innerHTML = n.innerHTML;
+ if (c) c.before(d); else AD.append(d)
+};
+const _bcnF = bcn;
+bcn = function (t, id) { _bcnF(t, id); try { if (!AD.hidden) admR(true) } catch (e) {} };
 
 setSC(SC);net();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
