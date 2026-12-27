@@ -4,7 +4,7 @@
 <title>Shelfff</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b6b73"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%230F5C63'/><g transform='translate(60 60) scale(0.76) translate(-60 -57)'><rect x='56' y='52' width='14' height='14' rx='2.5' fill='%23F6B511'/><rect x='44' y='88' width='14' height='14' rx='2.5' fill='%23F6B511'/><path d='M92 34H42A18 18 0 0 0 42 70H78A18 18 0 0 1 78 106H28' stroke='%23ffffff' stroke-width='8' fill='none' stroke-linejoin='round'/><path d='M46 22L57 33L80 8' stroke='%230F5C63' stroke-width='12' fill='none'/><path d='M46 22L57 33L80 8' stroke='%236FD19B' stroke-width='6.5' fill='none'/></g></svg>"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shelfy.css?v=2.5.0">
+<link rel="stylesheet" href="shelfy.css?v=2.5.1">
 <style id="v22">#adm:not([hidden])~#bcn,body:has(#adm:not([hidden])) #bcn{display:none!important}
 #adm .adbcn{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:var(--wab);color:var(--wa);font-weight:600;font-size:14px}
 #adm .adbcn .btn{flex:none}
@@ -217,6 +217,109 @@ html.u3.u3m #u3am{align-content:start}
 #u3hs[hidden]{display:none}
 #u3hs>div{height:1px}
 #u3hs::-webkit-scrollbar{height:12px}#u3hs::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 70%,transparent);border-radius:999px;border:3px solid transparent;background-clip:padding-box}#u3hs::-webkit-scrollbar-thumb:hover{background-color:var(--mut)}
+/* ===== Shelfff 2.3: профіль ===== */
+.u3ava{overflow:hidden}
+.u4ai{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff}
+.u4ai.u4in{background:var(--acc);font-weight:600;font-size:15px}
+.u4p{display:grid;gap:10px}
+.u4hd{display:flex;align-items:center;gap:14px;padding:4px 0 6px}
+.u4hd>span:last-child{display:grid;min-width:0}
+.u4hd b{font-size:17px;overflow:hidden;text-overflow:ellipsis}
+.u4big{width:56px;height:56px;cursor:default;font-size:18px}
+.u4h{margin:10px 0 0;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.u4h .mut{font-size:13px;font-weight:400}
+.u4g{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px}
+.u4o{width:52px;height:52px;padding:3px;border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer;justify-self:center}
+.u4o:hover{border-color:var(--line)}
+.u4o.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--accb)}
+.u4o:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.u4new{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.u4new textarea,.u4et{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:72px}
+.u4new textarea:focus,.u4et:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accb)}
+.u4na{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.u4na .u4cnt{margin-right:auto;font-size:12px}
+.u4l{display:grid;gap:8px}
+.u4n{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 8px}
+.u4n.pin{border-color:color-mix(in srgb,#F6B511 60%,var(--line));background:color-mix(in srgb,#F6B511 9%,var(--card))}
+.u4n p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.u4n.ed{display:grid;gap:8px;padding:10px}
+.u4nf{display:flex;align-items:center;gap:8px}
+.u4nf .mut{font-size:12px;margin-right:auto}
+.u4b{min-width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--mut);display:inline-grid;place-items:center;cursor:pointer;font:inherit;font-size:13px;padding:0 6px}
+.u4b:hover{background:var(--bg);color:var(--ink)}
+.u4b.on{color:#b7860b}
+.u4b.del{background:var(--badb);color:var(--bad);font-weight:600;padding:0 10px}
+.u4e{margin:2px 2px 0}
+.u4loc{font-size:13px}
+.u4loc[hidden]{display:none}
+em.u4c{font-style:normal;font-size:12px;background:var(--accb);color:var(--acc);border-radius:9px;padding:1px 7px;margin-left:4px}
+.u4dl{display:grid;gap:6px}
+.u4dn{font:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,#F6B511 60%,var(--line));background:color-mix(in srgb,#F6B511 9%,var(--card));color:var(--ink);cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+.u4tip{font:inherit;display:flex;gap:12px;align-items:center;text-align:left;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--acc);background:var(--accb);color:var(--ink);cursor:pointer;width:100%}
+.u4tip svg{color:var(--acc);flex:none}
+.u4tip>span{display:grid}
+.u4tip .mut{font-size:13px}
+#u4av{width:34px;height:34px;font-size:13px;flex:none}
+.u4sub{margin:2px 0 6px;font-size:13px}
+.u4g+.u4sub{margin-top:14px}
+.u4gj{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.u4o.u4ol{width:auto;height:auto;border-radius:14px;padding:8px 4px 6px;display:grid;justify-items:center;gap:6px;border:2px solid transparent;color:var(--ink)}
+.u4o.u4ol:hover{background:var(--card);border-color:var(--line)}
+.u4o.u4ol.on{background:var(--card);border-color:var(--acc);box-shadow:0 0 0 3px var(--accb)}
+.u4oc{width:46px;height:46px;display:block}
+.u4o:not(.u4ol) .u4oc{width:100%;height:100%}
+.u4o small{font-size:12px;line-height:1.2;text-align:center;color:var(--mut);font-weight:500}
+.u4o.u4ol.on small{color:var(--acc);font-weight:600}
+/* ===== Shelfff 2.4: стелажі й типи місць ===== */
+.u5kc{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;font-size:12px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 6px;cursor:pointer}
+.u5kc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.u2g>.u2c{min-width:0}.u5r{min-width:0}
+.u5kc.no{color:var(--mut);border-style:dashed;font-weight:500}
+.u5kc u{text-decoration:none;color:var(--mut);font-size:10px}
+.u5kc:hover,.u5kc:focus-visible{border-color:var(--acc);outline:none}
+:root[data-ro] .u5kc{cursor:default}
+.u5i{flex:none;display:block}
+.u5rk{display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:4px solid #9aa3ad;border-right:4px solid #9aa3ad}
+.u2c[data-u5kind=fridge] .u5rk{border-left-color:#2b7bd6;border-right-color:#2b7bd6;background:color-mix(in srgb,#2b7bd6 7%,var(--bg))}
+.u2c[data-u5kind=freezer] .u5rk{border-left-color:#1596b8;border-right-color:#1596b8;background:color-mix(in srgb,#1596b8 8%,var(--bg))}
+.u2c[data-u5kind=flam] .u5rk{border-left-color:#e0532f;border-right-color:#e0532f}
+.u2c[data-u5kind=acid] .u5rk{border-left-color:#8a5cd6;border-right-color:#8a5cd6}
+.u2c[data-u5kind=hood] .u5rk{border-left-color:#2f9e6b;border-right-color:#2f9e6b}
+.u2c[data-u5kind=safe] .u5rk{border-left-color:#5d6b7a;border-right-color:#5d6b7a}
+.u5r{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;min-height:26px;padding:2px 6px;border-radius:6px;background:var(--card);border-bottom:2px solid var(--line);cursor:pointer}
+.u5r:hover,.u5r:focus-visible{outline:2px solid var(--acc);outline-offset:-1px}
+.u5r b{font-size:12px}
+.u5r em{font-style:normal;font-size:11px;color:var(--mut)}
+.u5r.em{cursor:default;background:transparent}.u5r.em:hover{outline:0}
+.u5r.hit{background:var(--wab);border-bottom-color:var(--wa)}
+.u5r.hit b,.u5r.hit em{color:var(--wa)}
+.u5r.on{box-shadow:0 0 0 2px var(--acc) inset}
+.u5d{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-width:0}
+.u5d i{width:8px;height:10px;border-radius:2px;background:#9fb3a6}
+.u5d i.bad{background:var(--bad)}.u5d i.soon{background:#e8a317}.u5d i.low{background:#4a83d4}
+.u5d i.h{box-shadow:0 0 0 2px var(--wa)}
+.u5d small{font-size:10px;color:var(--mut)}
+.u5w{display:block;font-size:12px;line-height:1.3;color:var(--bad);background:var(--badb);border-radius:8px;padding:5px 8px}
+.u5w>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.u5w>b{display:block;margin-top:2px;font-size:11px}
+.u2c.u5bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.u2f span{display:block}.u2f b{color:var(--wa)}
+.u5p{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.u5p button{font:inherit;font-size:13px;text-align:left;padding:6px 10px;border-radius:10px;border:1px solid var(--wa);background:var(--wab);color:var(--ink);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u5p button b{color:var(--wa)}
+.u5lg{display:flex;flex-wrap:wrap;gap:4px 12px;width:100%;margin-top:4px}
+.u5lg>span{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+#u5km{position:fixed;z-index:80;min-width:230px;max-height:calc(100dvh - 16px);overflow-y:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:6px}
+#u5km .u5kt{font-size:12px;color:var(--mut);padding:4px 8px 6px}
+#u5km button{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:14px;text-align:left;padding:8px 10px;min-height:40px;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+#u5km button:hover,#u5km button:focus-visible{background:var(--bg);outline:none}
+#u5km button.on{background:var(--accb);font-weight:600}
+#u5km .u5kx{color:var(--mut);font-size:13px;justify-content:center}
+.u5kh{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;flex:none}
+span.u5kh{cursor:default}
+@media(max-width:760px){.u5r{min-height:30px}.u5kh{width:34px;height:34px}}
+@media(max-width:760px){#uxm .u2mq{flex-wrap:wrap}#uxm .u2mq input{flex:1 1 100%;min-width:0}}
+.u2df [data-u2a="map"]{display:inline-flex;align-items:center;gap:6px}.u2mi{flex:none}
 /* ===== Shelfff 2.5: адмін-панель ===== */
 #adm.u6{--u6r:16px}
 #adm.u6 .adh{gap:12px;max-width:1240px}
@@ -530,4 +633,4 @@ html.u3.u3m #u3am{align-content:start}
 <div id="pop" hidden></div>
 <p class="note">Усі можливості програми описані за кнопкою «?» біля заголовка. Дані спільні для всіх користувачів і працюють без інтернету: зміни синхронізуються, коли з’являється зв’язок. Для резервної копії є експорт CSV.</p>
 </main>
-<script type="module" src="app.js?v=2.5.0"></script></body></html>
+<script type="module" src="app.js?v=2.5.1"></script></body></html>

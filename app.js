@@ -2127,6 +2127,325 @@ if (!U3ON) (() => { const t = setInterval(() => { const h = $(".hdr"); if (!h) r
  new ResizeObserver(upd).observe(document.body); setInterval(upd, 800); upd();
 })();
 
+/* ===== Shelfff 2.3: профіль — зображення й особисті замітки ===== */
+const U4AV = [
+ ["flask", "Колба", "#0b6b73", '<path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/>'],
+ ["tube", "Пробірка", "#2a6aa0", '<path d="M14 3l7 7"/><path d="M15.5 4.5L6 14a3 3 0 0 0 4 4l9.5-9.5"/><path d="M8 12h6"/>'],
+ ["atom", "Атом", "#6b4fbb", '<ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>'],
+ ["leaf", "Листок", "#2e8b57", '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l8-8"/>'],
+ ["gem", "Кристал", "#0e8fa3", '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M12 20L9 9l3-5 3 5z"/>'],
+ ["sun", "Сонце", "#c98a0b", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+ ["moon", "Місяць", "#3f51b5", '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
+ ["mount", "Гори", "#475569", '<path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>'],
+ ["wave", "Хвиля", "#1f7fae", '<path d="M2 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/>'],
+ ["star", "Зірка", "#c2549a", '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'],
+ ["bolt", "Блискавка", "#d2691e", '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
+ ["rocket", "Ракета", "#b83b4b", '<path d="M12 15l-3-3c1-5 4-8 10-9-1 6-4 9-9 10z"/><path d="M9 12l-4 1-2 3 4 1M12 15l-1 4 3 2 1-4"/><circle cx="15" cy="9" r="1" fill="currentColor"/>']
+];
+const U4JOB = [
+ ["eng", "Інженер", "#2a6aa0", '<circle cx="12" cy="12" r="2.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/><circle cx="12" cy="12" r="6.2"/>'],
+ ["store", "Комірник", "#a0651b", '<rect x="3" y="12" width="8" height="8" rx="1"/><rect x="13" y="12" width="8" height="8" rx="1"/><rect x="8" y="4" width="8" height="8" rx="1"/><path d="M7 12v3M17 12v3M12 4v3"/>'],
+ ["qc", "Контроль якості", "#2e8b57", '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5l2 2 3.5-3.5"/>'],
+ ["lab", "Лаборант", "#6b4fbb", '<path d="M5 21h14"/><path d="M8 21v-1.5A6.5 6.5 0 0 1 17.5 14"/><path d="M10 3.5l3.8 1.4-3 8.2L7 11.7z"/><path d="M8.3 12.5l-1 2.6h3.4"/>'],
+ ["tech", "Технолог", "#0b6b73", '<path d="M8 3h8M9 3v5l-4.6 9.2A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.8-2.8L15 8V3"/><circle cx="12" cy="15" r="2"/><path d="M12 11.8v1.2M12 17v1.2M8.8 15H10M14 15h1.2"/>'],
+ ["boss", "Керівник", "#334155", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/><path d="M11 12.5v2h2v-2"/>'],
+ ["sup", "Постачання", "#d2691e", '<path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'],
+ ["metr", "Метролог", "#0e8fa3", '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/><path d="M6.6 11.6l1 1M12 7v1.5M17.4 11.6l-1 1"/>'],
+ ["safe", "Охорона праці", "#b83b4b", '<path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/>'],
+ ["anal", "Аналітик", "#3f51b5", '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'],
+ ["it", "IT / адміністратор", "#475569", '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><path d="M10 9l-2 1.5 2 1.5M14 9l2 1.5-2 1.5"/>']
+];
+const U4ALL = () => U4JOB.concat(U4AV);
+const U4I = {
+ user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ pin: '<path d="M9 4h6l-1 6 4 4H6l4-4z"/><path d="M12 14v7"/>',
+ edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ del: '<path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+};
+const u4Svg = (p, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const U4MAXN = 50, U4MAXL = 1000;
+let U4 = { av: "", notes: [] }, U4UID = "", U4LOC = false, U4ED = null, U4DEL = null;
+
+function u4Key() { try { const u = auth.currentUser; return u ? (u.uid || u.email || "") : "" } catch (e) { return "" } }
+function u4Local(w) { try { const k = "u4p-" + U4UID; if (w) localStorage.setItem(k, JSON.stringify(U4)); else { const v = JSON.parse(localStorage.getItem(k) || "null"); if (v) return v } } catch (e) { } return null }
+function u4Clean(d) {
+ const o = { av: U4ALL().some(a => a[0] == (d && d.av)) ? d.av : "", notes: [] };
+ for (const n of (d && Array.isArray(d.notes) ? d.notes : []).slice(0, U4MAXN)) if (n && typeof n.text == "string" && n.text.trim()) o.notes.push({ id: String(n.id || Date.now() + Math.random()).slice(0, 40), t: +n.t || Date.now(), u: +n.u || +n.t || Date.now(), pin: !!n.pin, text: n.text.slice(0, U4MAXL) });
+ return o
+}
+async function u4Load() {
+ const k = u4Key(); if (!k || k == U4UID) return; U4UID = k;
+ U4 = u4Clean(u4Local()); u3AvPaint();
+ try { const s = await getDoc(doc(db, "prefs", k)); if (s.exists()) { U4 = u4Clean(s.data()); u4Local(true) } U4LOC = false } catch (e) { U4LOC = true }
+ u3AvPaint(); u4Refresh();
+}
+let u4ST = null;
+function u4Save() {
+ u4Local(true); u3AvPaint(); clearTimeout(u4ST);
+ u4ST = setTimeout(async () => { try { await setDoc(doc(db, "prefs", U4UID), { av: U4.av, notes: U4.notes, at: Date.now() }); if (U4LOC) { U4LOC = false; u4Refresh() } } catch (e) { if (!U4LOC) { U4LOC = true; u4Refresh() } } }, 400);
+}
+/* аватар: обране зображення або ініціали */
+function u4AvHTML(big) { const a = U4ALL().find(x => x[0] == U4.av); return a ? `<span class="u4ai" style="background:${a[2]}">${u4Svg(a[3], big ? 24 : 21)}</span>` : esc(u3Ini()) }
+u3AvPaint = function () { const h = u4AvHTML(false); for (const e of document.querySelectorAll("#u3av,#u4av")) if (e.innerHTML != h) e.innerHTML = h; const b = document.querySelector("#u3am .u3ava.big"); if (b) b.innerHTML = u4AvHTML(true) };
+
+function u4Job() { const j = U4JOB.find(x => x[0] == U4.av); return j ? j[1] : "" }
+function u4Sorted() { return U4.notes.slice().sort((a, b) => (b.pin - a.pin) || (b.u - a.u)) }
+function u4When(t) { const d = new Date(t), n = new Date(); return (d.toDateString() == n.toDateString() ? "сьогодні" : dayL(t)) + " " + tmL(t) }
+function u4NoteH(n) {
+ if (U4ED == n.id) return `<div class="u4n ed" data-u4id="${esc(n.id)}"><textarea class="u4et" maxlength="${U4MAXL}" rows="3" aria-label="Текст замітки">${esc(n.text)}</textarea><div class="u4na"><button type="button" class="btn p" data-u4es>Зберегти</button><button type="button" class="btn" data-u4ec>Скасувати</button></div></div>`;
+ return `<div class="u4n${n.pin ? " pin" : ""}" data-u4id="${esc(n.id)}"><p>${esc(n.text)}</p><div class="u4nf"><span class="mut">${n.pin ? "Закріплено · " : ""}${u4When(n.u)}</span><span class="u4na"><button type="button" class="u4b${n.pin ? " on" : ""}" data-u4pin aria-pressed="${n.pin}" title="${n.pin ? "Відкріпити" : "Закріпити: показувати в «Моєму дні»"}" aria-label="${n.pin ? "Відкріпити" : "Закріпити"}">${u4Svg(U4I.pin, 18)}</button><button type="button" class="u4b" data-u4ed title="Змінити" aria-label="Змінити">${u4Svg(U4I.edit, 18)}</button><button type="button" class="u4b${U4DEL == n.id ? " del" : ""}" data-u4del title="Видалити" aria-label="${U4DEL == n.id ? "Натисніть ще раз, щоб видалити" : "Видалити"}">${U4DEL == n.id ? "Видалити?" : u4Svg(U4I.del, 18)}</button></span></div></div>`
+}
+function u4ListH() { const L = u4Sorted(); return L.length ? L.map(u4NoteH).join("") : `<p class="mut u4e">Заміток поки немає. Запишіть, що не забути: замовити реактив, перевірити полицю, номер постачальника.</p>` }
+function u4Prof() {
+ const em = me(), role = { admin: "Адміністратор", editor: "Редактор", viewer: "Лише перегляд", guest: "Гість" }[u2Role()] || "";
+ const opt = (id, nm, lab) => { const a = U4ALL().find(x => x[0] == id), on = U4.av == id; return `<button type="button" class="u4o${lab ? " u4ol" : ""}${on ? " on" : ""}" data-u4av="${id}" role="radio" aria-checked="${on}" title="${nm}" aria-label="${nm}"><span class="u4oc">${a ? `<span class="u4ai" style="background:${a[2]}">${u4Svg(a[3], 26)}</span>` : `<span class="u4ai u4in">${esc(u3Ini())}</span>`}</span>${lab ? `<small>${esc(nm)}</small>` : ""}</button>` };
+ const g = `<p class="u4sub mut">За посадою</p><div class="u4g u4gj">${U4JOB.map(a => opt(a[0], a[1], true)).join("")}</div><p class="u4sub mut">Інші</p><div class="u4g">${opt("", "Ініціали")}${U4AV.map(a => opt(a[0], a[1])).join("")}</div>`;
+ const h = `<div class="u4p"><div class="u4hd"><span class="u3ava u4big">${u4AvHTML(true)}</span><span><b>${esc(MYU && MYU.name || em)}</b><span class="mut u4role">${esc([u4Job(), role].filter(Boolean).join(" · "))}${MYU && MYU.name ? " · " + esc(em) : ""}</span></span></div>
+<h3 class="u4h">Зображення профілю</h3><div role="radiogroup" aria-label="Зображення профілю">${g}</div>
+<h3 class="u4h">Мої замітки <span class="mut">бачите лише ви</span></h3>
+<div class="u4new"><textarea id="u4t" maxlength="${U4MAXL}" rows="3" placeholder="Нова замітка…" aria-label="Нова замітка"></textarea><div class="u4na"><span class="mut u4cnt"></span><button type="button" class="btn p" data-u4add>Додати замітку</button></div></div>
+<div class="u4l">${u4ListH()}</div><p class="mut u4loc"${U4LOC ? "" : " hidden"}>Немає зв’язку з базою: замітки поки збережено лише на цьому пристрої.</p></div>`;
+ const m = uModal("Мій профіль", h); m.dataset.k = "u4";
+ u4Cnt();
+}
+function u4Refresh() {
+ const m = document.querySelector('#uxm[data-k="u4"]'); if (!m || m.hidden) return;
+ const l = m.querySelector(".u4l"); if (l) l.innerHTML = u4ListH();
+ const g = m.querySelectorAll("[data-u4av]"); g.forEach(b => { const on = b.dataset.u4av == U4.av; b.classList.toggle("on", on); b.setAttribute("aria-checked", on) });
+ const hd = m.querySelector(".u4big"); if (hd) hd.innerHTML = u4AvHTML(true);
+ const rl = m.querySelector(".u4role"); if (rl) { const role = { admin: "Адміністратор", editor: "Редактор", viewer: "Лише перегляд", guest: "Гість" }[u2Role()] || ""; rl.textContent = [u4Job(), role].filter(Boolean).join(" · ") + (MYU && MYU.name ? " · " + me() : "") }
+ const lc = m.querySelector(".u4loc"); if (lc) lc.hidden = !U4LOC;
+ u4Cnt();
+}
+function u4Cnt() { const t = $("#u4t"), c = document.querySelector(".u4cnt"); if (!t || !c) return; const n = t.value.length; c.textContent = n > U4MAXL * .8 ? `${n} / ${U4MAXL}` : U4.notes.length >= U4MAXN ? `Досягнуто ліміту: ${U4MAXN} заміток` : "" }
+
+document.addEventListener("input", e => { if (e.target.id == "u4t") u4Cnt() });
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key == "Enter" && e.target.id == "u4t") { e.preventDefault(); document.querySelector("[data-u4add]").click() } });
+document.addEventListener("click", e => {
+ const t = e.target, b = t.closest("[data-u4av],[data-u4add],[data-u4pin],[data-u4ed],[data-u4es],[data-u4ec],[data-u4del],[data-u4open],#u4av");
+ if (!b) { if (U4DEL && !t.closest("[data-u4del]")) { U4DEL = null; u4Refresh() } return }
+ if (b.id == "u4av" || b.dataset.u4open != null) { u4Prof(); return }
+ if (b.dataset.u4av != null) { U4.av = b.dataset.u4av; u4Save(); u4Refresh(); return }
+ if (b.dataset.u4add != null) {
+  const x = $("#u4t"), v = (x.value || "").trim().slice(0, U4MAXL); if (!v) { x.focus(); return }
+  if (U4.notes.length >= U4MAXN) { toast(`Можна зберегти до ${U4MAXN} заміток. Видаліть непотрібні.`); return }
+  const now = Date.now(); U4.notes.push({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), t: now, u: now, pin: false, text: v });
+  x.value = ""; u4Save(); u4Refresh(); x.focus(); return
+ }
+ const card = b.closest("[data-u4id]"), n = card && U4.notes.find(z => z.id == card.dataset.u4id); if (!n) return;
+ if (b.dataset.u4pin != null) { n.pin = !n.pin; u4Save(); u4Refresh(); return }
+ if (b.dataset.u4ed != null) { U4ED = n.id; U4DEL = null; u4Refresh(); const a = document.querySelector(".u4et"); if (a) { a.focus(); a.setSelectionRange(a.value.length, a.value.length) } return }
+ if (b.dataset.u4ec != null) { U4ED = null; u4Refresh(); return }
+ if (b.dataset.u4es != null) { const v = (card.querySelector(".u4et").value || "").trim().slice(0, U4MAXL); if (v) { n.text = v; n.u = Date.now() } else U4.notes = U4.notes.filter(z => z !== n); U4ED = null; u4Save(); u4Refresh(); return }
+ if (b.dataset.u4del != null) { if (U4DEL != n.id) { U4DEL = n.id; u4Refresh(); return } U4.notes = U4.notes.filter(z => z !== n); U4DEL = null; u4Save(); u4Refresh(); toast("Замітку видалено"); return }
+}, true);
+
+/* «Мій день»: закріплені замітки й підказка налаштувати профіль */
+const _u4Day = u2Day;
+u2Day = function () {
+ const r = _u4Day.apply(this, arguments);
+ try {
+  const m = document.querySelector('#uxm[data-k="u2day"]'), f = m && m.querySelector(".u2df"); if (!f) return r;
+  const P = u4Sorted().filter(n => n.pin);
+  let h = "";
+  if (P.length) h += `<h3>Мої замітки</h3><div class="u4dl">${P.slice(0, 5).map(n => `<button type="button" class="u4dn" data-u4open><span>${esc(n.text.length > 160 ? n.text.slice(0, 160) + "…" : n.text)}</span></button>`).join("")}</div>`;
+  else if (!U4.av && !U4.notes.length) h += `<button type="button" class="u4tip" data-u4open>${u4Svg(U4I.user, 20)}<span><b>Налаштуйте профіль</b><span class="mut">Оберіть зображення і створіть замітку, щоб нічого не забути.</span></span></button>`;
+  if (h) f.insertAdjacentHTML("beforebegin", h);
+ } catch (e) { }
+ return r
+};
+
+/* меню профілю отримує пункт «Мій профіль і замітки» */
+U3I.user = U4I.user;
+const _u4MO = u3MenuOpen;
+u3MenuOpen = function (v, quiet) {
+ const r = _u4MO.apply(this, arguments);
+ const p = $("#u3am");
+ if (p && !p.hidden && !p.querySelector("[data-u4open]")) {
+  const n = U4.notes.length, hd = p.querySelector(".u3mh");
+  const jb = u4Job(), rs = hd && hd.querySelector(".mut"); if (jb && rs && !rs.dataset.j) { rs.dataset.j = 1; rs.textContent = jb + " · " + rs.textContent }
+  if (hd) hd.insertAdjacentHTML("afterend", `<button type="button" class="u3mi" data-u4open>${u3Ic("user")}<span>Мій профіль і замітки${n ? ` <em class="u4c">${n}</em>` : ""}</span></button>`);
+  u3AvPaint();
+ }
+ return r
+};
+document.addEventListener("click", e => { if (e.target.closest("#u3am [data-u4open]")) setTimeout(() => u3MenuOpen(false), 0) });
+
+/* попередній вигляд: кружечок профілю в шапці */
+if (!U3ON) { const t = setInterval(() => { const h = $(".hdr"); if (!h) return; clearInterval(t); if ($("#u4av")) return; const hl = $("#hlp"); (hl || h.lastChild).insertAdjacentHTML("afterend", `<button type="button" class="u3ava" id="u4av" aria-label="Мій профіль і замітки" title="Мій профіль і замітки"></button>`); u3AvPaint() }, 100) }
+
+/* завантажити профіль, щойно користувач увійшов */
+setInterval(() => { const k = u4Key(); if (k && k != U4UID) u4Load(); if (!k && U4UID) { U4UID = ""; U4 = { av: "", notes: [] }; u3AvPaint() } }, 700);
+
+/* ===== Shelfff 2.4: карта складу. Секції-стелажі й тип місця зберігання ===== */
+const U5K = [
+ ["shelf", "Звичайна полиця", "#7a8594", '<path d="M5 4v16M19 4v16M5 9h14M5 15h14"/>'],
+ ["fridge", "Холодильник 2–8 °C", "#2b7bd6", '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v2M9 13v3"/>'],
+ ["freezer", "Морозильник −20 °C", "#1596b8", '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.6 12 6.2l2.5-1.6M9.5 19.4 12 17.8l2.5 1.6"/>'],
+ ["flam", "Шафа ЛЗР", "#e0532f", '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 7.6c1.9 1.8 2.6 3.2 2.6 4.7a2.6 2.6 0 0 1-5.2 0c0-1 .4-1.7 1-2.2.1.7.4 1.1.9 1.3 0-1.4.2-2.5.7-3.8z"/><path d="M8.5 18h7"/>'],
+ ["acid", "Кислотна шафа", "#8a5cd6", '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 7.5s-3 3.4-3 5.6a3 3 0 0 0 6 0c0-2.2-3-5.6-3-5.6z"/><path d="M8.5 18h7"/>'],
+ ["hood", "Витяжна шафа", "#2f9e6b", '<path d="M4 20v-9l4-6h8l4 6v9M4 11h16M9 15.5h6"/>'],
+ ["safe", "Сейф", "#5d6b7a", '<rect x="4" y="4" width="16" height="15" rx="2"/><circle cx="12" cy="11.5" r="3"/><path d="M12 8.5v1M12 13.5v1M9 11.5h1M14 11.5h1M7 19v2M17 19v2"/>']
+];
+const u5KO = id => U5K.find(k => k[0] == id);
+const u5Ic = (id, s = 18) => { const k = u5KO(id) || U5K[0]; return `<svg class="u5i" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${k[2]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k[3]}</svg>` };
+const u5Kind = (rid, sh) => { const r = S.rooms.find(x => x.id == rid); const k = r && r.shk && r.shk[sh]; return k && u5KO(k) ? k : "" };
+const u5Need = r => { const s = (r.stc || []).join(" "); return /−20|-20/.test(s) ? "freezer" : /2–8|2-8/.test(s) ? "fridge" : "" };
+const u5Hood = r => (r.stc || []).some(s => /витяж/i.test(s));
+const u5G = (r, c) => (r.ghs || []).includes(c);
+
+/* одна причина на позицію: що саме не так із місцем */
+function u5ItemIssue(r, rid, sh) {
+ const k = u5Kind(rid, sh), nd = u5Need(r);
+ if (nd) {
+  if (k) { if (k != nd) return ["cold", nd == "fridge" ? "Потребує 2–8 °C, а стоїть не в холодильнику" : "Потребує −20 °C, а стоїть не в морозильнику"] }
+  else if (!uColdRoom(rid)) return ["cold", `Потребує холоду, а лежить у «${roomName(rid)}»`];
+  if (k == "fridge" && u5G(r, "02")) return ["fl", "Легкозаймисте у звичайному холодильнику: потрібен вибухобезпечний"];
+  return null
+ }
+ if (!k) return null;
+ if (u5Hood(r) && k != "hood") return ["hood", "Має стояти у витяжній шафі"];
+ if (u5G(r, "02") && k != "flam" && k != "hood") return ["fl", k == "fridge" || k == "freezer" ? "Легкозаймисте в холодильнику: потрібен вибухобезпечний" : "Легкозаймисте поза шафою ЛЗР"];
+ if (u5G(r, "05") && k != "acid" && k != "hood") return ["ac", "Корозійне поза кислотною шафою"];
+ if (u5G(r, "06") && k != "safe" && k != "hood") return ["tx", "Токсичне поза сейфом"];
+ return null
+}
+uShelfWarn = function (rid, sh) {
+ const L = S.rows.filter(r => rm(r) == rid && r.shelf == sh), w = [], has = c => L.filter(r => u5G(r, c)), nm = a => a.map(r => r.name);
+ const uq = a => [...new Set(a)], ox = has("03"), fl = has("02"), xp = has("01");
+ if (ox.length && fl.length) w.push(`Окисник (${uq(nm(ox)).slice(0, 2).join(", ")}) поруч із легкозаймистим (${uq(nm(fl)).slice(0, 2).join(", ")})`);
+ if (xp.length && fl.length) w.push(`Вибухова речовина поруч із легкозаймистою`);
+ const G = new Map();
+ for (const r of L) { const x = u5ItemIssue(r, rid, sh); if (x) { const g = G.get(x[1]) || []; g.push(r.name); G.set(x[1], g) } }
+ for (const [t, n] of G) w.push(`${t}: ${uq(n).slice(0, 3).join(", ")}`);
+ return w
+};
+const _u5IW = uItemWarn;
+uItemWarn = function (r) {
+ const w = _u5IW(r).filter(x => !/^Потребує холоду/.test(x)), x = u5ItemIssue(r, rm(r), r.shelf);
+ if (x) { const k = u5KO(u5Kind(rm(r), r.shelf)); w.push(x[1] + (k ? ` (зараз: ${k[1].toLowerCase()})` : "")) }
+ return w
+};
+
+/* ---------- карта: стелаж із секціями ---------- */
+function u5Rack(rid, sh, q) {
+ const L = S.rows.filter(r => rm(r) == rid && r.shelf == sh), T = dISO(), T7 = dISO(new Date(Date.now() + 7 * 864e5));
+ const secs = [...new Set(L.map(r => r.sec || ""))].sort((a, b) => !a ? 1 : !b ? -1 : a.localeCompare(b, "uk"));
+ if (!secs.length) return `<span class="u5rk"><span class="u5r em"><b>—</b><span class="u5d"></span><em>порожньо</em></span></span>`;
+ const me = u2MT && u2MT.rid == rid && u2MT.sh == sh;
+ return `<span class="u5rk">${secs.map(s => {
+  const R = L.filter(r => (r.sec || "") == s), hit = q && R.some(r => u2Hit(r, q)), on = me && u2MT.sec && u2MT.sec == s;
+  const dots = R.slice(0, 12).map(r => { const c = ex(r) == "bad" ? "bad" : r.exp && r.exp >= T && r.exp <= T7 ? "soon" : isLowX(r) ? "low" : "ok"; return `<i class="${c}${q && u2Hit(r, q) ? " h" : ""}"></i>` }).join("") + (R.length > 12 ? `<small>+${R.length - 12}</small>` : "");
+  return `<span class="u5r${hit ? " hit" : ""}${on ? " on" : ""}" data-u5sec="${esc(s)}" role="button" tabindex="0" title="${esc(shL(sh))} → ${s ? "секція " + esc(s) : "без секції"}"><b>${s ? esc(s) : "—"}</b><span class="u5d">${dots}</span><em>${R.length}</em></span>`
+ }).join("")}</span>`
+}
+function u5Hits(rid, sh, q) {
+ const H = S.rows.filter(r => rm(r) == rid && r.shelf == sh && u2Hit(r, q)), G = new Map();
+ H.forEach(r => { const k = r.sec || ""; if (!G.has(k)) G.set(k, new Map()); const m = G.get(k); m.set(r.name, (m.get(r.name) || 0) + 1) });
+ const out = [...G].sort((a, b) => !a[0] ? 1 : !b[0] ? -1 : a[0].localeCompare(b[0], "uk")).slice(0, 3).map(([s, m]) => { const N = [...m]; return `<span><b>→ ${s ? esc(s) : "без секції"}</b> ${N.slice(0, 2).map(([n, k]) => esc(n) + (k > 1 ? ` ×${k}` : "")).join(", ")}${N.length > 2 ? ` і ще ${N.length - 2}` : ""}</span>` });
+ return out.join("") + (G.size > 3 ? `<span>і ще ${G.size - 3} секції</span>` : "")
+}
+const _u5Map = u2Map;
+u2Map = function (o = {}) {
+ _u5Map(o);
+ const m = uMod; if (!m || m.dataset.k != "u2map") return;
+ const rid = u2MR, q = (u2MQ || "").trim();
+ m.querySelectorAll(".u2c[data-u2sh]").forEach(c => {
+  const sh = c.dataset.u2sh, k = u5Kind(rid, sh), ko = u5KO(k || "shelf"), w = uShelfWarn(rid, sh);
+  c.dataset.u5kind = k || "none";
+  const old = c.querySelector(".u2s"), rk = u5Rack(rid, sh, q);
+  if (old) old.outerHTML = rk; else c.querySelector(".u2h").insertAdjacentHTML("afterend", rk);
+  c.querySelector(".u2h").insertAdjacentHTML("afterend", `<span class="u5kc${k ? "" : " no"}"${RO ? "" : ` data-u5k="${esc(sh)}" role="button" tabindex="0" aria-label="Тип місця: ${esc(k ? ko[1] : "не вказано")}. Змінити"`}>${u5Ic(k || "shelf", 16)}<span>${k ? esc(ko[1]) : RO ? "Тип не вказано" : "Вказати тип місця"}</span>${RO ? "" : "<u>▾</u>"}</span>`);
+  if (w.length) c.querySelector(".u5rk").insertAdjacentHTML("afterend", `<span class="u5w" title="${esc(w.join(". "))}"><span>⚠ ${esc(w[0])}</span>${w.length > 1 ? `<b>і ще ${w.length - 1} ${uPl(w.length - 1, "попередження", "попередження", "попереджень")}</b>` : ""}</span>`);
+  if (w.length) c.classList.add("u5bad");
+  const f = c.querySelector(".u2f"); if (f && q) f.innerHTML = u5Hits(rid, sh, q);
+ });
+ const sm = m.querySelector(".u2sum");
+ if (sm && q) {
+  const G = new Map(); S.rows.filter(r => u2Hit(r, q)).forEach(r => { const key = [rm(r), r.shelf, r.sec || ""].join("\u0001"); const g = G.get(key) || { r, n: 0 }; g.n++; G.set(key, g) });
+  const L = [...G.values()].sort((a, b) => (rm(a.r) == rid ? 0 : 1) - (rm(b.r) == rid ? 0 : 1));
+  if (L.length) sm.insertAdjacentHTML("afterend", `<div class="u5p">${L.slice(0, 6).map(({ r, n }) => `<button type="button" data-u5go="${esc(rm(r))}" data-u5gs="${esc(r.shelf)}" data-u5gc="${esc(r.sec || "")}">${rm(r) != rid ? `<span class="mut">${esc(roomName(rm(r)))} · </span>` : ""}<b>${esc(shL(r.shelf))} → ${r.sec ? esc(r.sec) : "без секції"}</b> <span>${esc(r.name)}${n > 1 ? ` ×${n}` : ""}</span></button>`).join("")}${L.length > 6 ? `<span class="mut">і ще ${L.length - 6} місць</span>` : ""}</div>`)
+ } else if (sm && !RO) sm.textContent = "Натисніть полицю, щоб відкрити її в списку, або секцію, щоб перейти просто до неї. Тип місця змінюється кнопкою під назвою полиці.";
+ const lg = m.querySelector(".u2lg");
+ if (lg) lg.insertAdjacentHTML("beforeend", `<span class="u5lg">${U5K.slice(1).map(k => `<span>${u5Ic(k[0], 14)} ${esc(k[1])}</span>`).join("")}</span>`);
+};
+
+/* перейти до секції в списку */
+function u5GoSec(rid, sh, sec) {
+ u2MT = null; u2GoShelf(rid, sh);
+ setTimeout(() => {
+  const L = [...document.querySelectorAll("#tb tr[data-id]")].filter(tr => tr.dataset.rm == rid && tr.dataset.sh == sh && ((byId(tr.dataset.id) || {}).sec || "") == sec);
+  if (!L.length) return;
+  L[0].scrollIntoView({ behavior: "smooth", block: "center" });
+  L.forEach(tr => { try { tr.animate([{ background: "rgba(246,181,17,.38)" }, { background: "transparent" }], { duration: 2200 }) } catch (e) {} });
+  toast(`${shL(sh)} → ${sec ? "секція " + sec : "без секції"}: ${L.length} поз.`)
+ }, 160)
+}
+
+/* ---------- меню вибору типу місця ---------- */
+let u5KM = null;
+function u5KClose() { if (u5KM) { u5KM.remove(); u5KM = null } }
+function u5KOpen(a, rid, sh) {
+ u5KClose(); const cur = u5Kind(rid, sh);
+ u5KM = document.createElement("div"); u5KM.id = "u5km"; u5KM.setAttribute("role", "menu");
+ u5KM.innerHTML = `<div class="u5kt">${esc(roomName(rid))} · ${esc(shL(sh))}</div>` + U5K.map(k => `<button type="button" role="menuitemradio" aria-checked="${cur == k[0]}" class="${cur == k[0] ? "on" : ""}" data-u5kv="${k[0]}">${u5Ic(k[0], 18)}<span>${esc(k[1])}</span></button>`).join("") + (cur ? `<button type="button" data-u5kv="" class="u5kx">Не вказувати тип</button>` : "");
+ u5KM.dataset.rid = rid; u5KM.dataset.sh = sh; document.body.append(u5KM);
+ const rc = a.getBoundingClientRect(), w = u5KM.offsetWidth, h = u5KM.offsetHeight;
+ u5KM.style.left = Math.max(8, Math.min(rc.left, innerWidth - w - 8)) + "px";
+ u5KM.style.top = (rc.bottom + h + 8 > innerHeight && rc.top > h + 8 ? rc.top - h - 4 : Math.min(rc.bottom + 4, innerHeight - h - 8)) + "px";
+ const f = u5KM.querySelector(".on") || u5KM.querySelector("button"); if (f) f.focus()
+}
+function u5KSet(rid, sh, k) {
+ if (RO) return; u5KClose();
+ W(setDoc(doc(db, "rooms", rid), { shk: { [sh]: k } }, { merge: true }));
+ const ko = u5KO(k); toast(ko ? `${shL(sh)}: ${ko[1].toLowerCase()}` : "Тип місця прибрано");
+ setTimeout(() => { if (uMod && !uMod.hidden && uMod.dataset.k == "u2map") u2Map({ keep: true }) }, 60)
+}
+addEventListener("click", e => {
+ const t = e.target;
+ if (u5KM && !u5KM.contains(t) && !t.closest("[data-u5k],[data-u5kh]")) { u5KClose(); if (!t.closest("#uxm")) return }
+ const v = t.closest("[data-u5kv]");
+ if (v && u5KM) { e.preventDefault(); e.stopPropagation(); u5KSet(u5KM.dataset.rid, u5KM.dataset.sh, v.dataset.u5kv); return }
+ const k = t.closest("[data-u5k]");
+ if (k) { e.preventDefault(); e.stopPropagation(); if (u5KM && u5KM.dataset.sh == k.dataset.u5k) { u5KClose(); return } u5KOpen(k, u2MR, k.dataset.u5k); return }
+ const kh = t.closest("[data-u5kh]");
+ if (kh) { e.preventDefault(); e.stopPropagation(); if (!RO) u5KOpen(kh, kh.dataset.rm, kh.dataset.sh); return }
+ const s = t.closest("[data-u5sec]");
+ if (s && s.closest("#uxm")) { e.preventDefault(); e.stopPropagation(); const c = s.closest("[data-u2sh]"); u5GoSec(u2MR, c.dataset.u2sh, s.dataset.u5sec); return }
+ const g = t.closest("[data-u5go]");
+ if (g) { e.preventDefault(); e.stopPropagation(); u5GoSec(g.dataset.u5go, g.dataset.u5gs, g.dataset.u5gc); return }
+}, true);
+addEventListener("keydown", e => {
+ if (e.key == "Escape" && u5KM) { e.preventDefault(); e.stopPropagation(); u5KClose(); return }
+ if ((e.key == "Enter" || e.key == " ") && e.target.matches && e.target.matches("[data-u5sec],[data-u5k]")) { e.preventDefault(); e.target.click() }
+}, true);
+addEventListener("resize", u5KClose);
+
+/* ---------- значок типу місця в заголовку полиці ---------- */
+const _u5Render = render;
+render = function () {
+ _u5Render();
+ document.querySelectorAll("#tb tr.sh").forEach(tr => {
+  const k = u5Kind(tr.dataset.rm, tr.dataset.sh), b = tr.querySelector(".shh .tg");
+  if (!k || k == "shelf" || !b || tr.querySelector(".u5kh")) return;
+  const ko = u5KO(k);
+  b.insertAdjacentHTML("afterend", RO ? `<span class="u5kh" title="${esc(ko[1])}">${u5Ic(k, 18)}</span>` : `<button type="button" class="u5kh" data-u5kh data-rm="${esc(tr.dataset.rm)}" data-sh="${esc(tr.dataset.sh)}" title="${esc(ko[1])}. Змінити тип місця" aria-label="${esc(ko[1])}. Змінити тип місця">${u5Ic(k, 18)}</button>`)
+ })
+};
+
+/* ---------- демо: приклад типів місць ---------- */
+if (typeof _SK != "undefined") {
+ const u5Seed = setInterval(() => {
+  try { if (sessionStorage.getItem("u5seed")) { clearInterval(u5Seed); return } } catch (e) {}
+  const r1 = (S.roomsRaw || []).find(x => x.id == "r1"), r2 = (S.roomsRaw || []).find(x => x.id == "r2");
+  if (!r1 || !r2) return;
+  clearInterval(u5Seed); try { sessionStorage.setItem("u5seed", "1") } catch (e) {}
+  if ((S.roomsRaw || []).some(x => x.shk)) return;
+  W(setDoc(doc(db, "rooms", "r1"), { shk: { "1": "shelf", "2": "shelf", "3": "shelf", "Ніша": "flam" } }, { merge: true }));
+  W(setDoc(doc(db, "rooms", "r2"), { shk: { "1": "fridge", "2": "fridge" } }, { merge: true }))
+ }, 600)
+}
+
 /* ===== Shelfff 2.5: новий вигляд адмін-панелі ===== */
 const U6I = {
  ov: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
