@@ -3207,6 +3207,303 @@ if (typeof _SK != "undefined" && window.claude && typeof window.claude.use == "f
  new MutationObserver(() => { const m = uMod; if (m && m.dataset.k == "u8pdf") m.querySelectorAll('a.btn[target="_blank"]').forEach(a => a.remove()) }).observe(document.body, { childList: true, subtree: true })
 }
 
+/* ===== Shelfff 2.6: нова довідка ===== */
+const U9V = "2.6.1";
+/* схеми (малюються кодом, працюють без інтернету) */
+const U9FIG = {
+ card: `<svg viewBox="0 0 520 190" role="img" aria-label="Схема картки позиції"><rect x="10" y="20" width="300" height="150" rx="16" class="f0"/><rect x="236" y="20" width="74" height="30" rx="10" class="f1"/><text x="273" y="40" text-anchor="middle" class="tw">2A</text><text x="30" y="62" class="tb">Ацетонітрил 31%</text><text x="30" y="86" class="ts">Серія 260312 · Бутиль 2 Л</text><rect x="30" y="102" width="70" height="24" rx="12" class="f2"/><text x="65" y="119" text-anchor="middle" class="tw2">Новий</text><text x="30" y="154" class="tb">1,5 Л</text><text x="180" y="154" class="ts">до 31.12.2027</text>
+<g class="ln"><path d="M310 35h40"/><path d="M100 114h250"/><path d="M80 150h270"/><path d="M265 150h85"/></g><text x="356" y="40" class="ts">полиця й секція</text><text x="356" y="119" class="ts">статус (натисніть, щоб змінити)</text><text x="356" y="150" class="ts">кількість і термін</text><text x="356" y="172" class="ts">свайп — дії, натиск — картка</text></svg>`,
+ rack: `<svg viewBox="0 0 520 170" role="img" aria-label="Схема стелажа на карті"><rect x="10" y="14" width="250" height="140" rx="12" class="f0"/><text x="24" y="38" class="tb">Полиця 2 · холодильник</text>${["A", "B", "C", "D"].map((s, i) => `<rect x="${24 + i * 58}" y="54" width="50" height="84" rx="8" class="${i == 1 ? "f1" : "f3"}"/><text x="${49 + i * 58}" y="102" text-anchor="middle" class="${i == 1 ? "tw" : "tb"}">${s}</text>`).join("")}<g class="ln"><path d="M128 54V30h150"/></g><text x="284" y="34" class="ts">знайдена секція підсвічується</text><text x="284" y="70" class="ts">❄ тип місця задає умови;</text><text x="284" y="92" class="ts">позиція не там — з’явиться</text><text x="284" y="114" class="ts">попередження ⚠</text><text x="284" y="144" class="ts">натисніть секцію — список</text></svg>`,
+ rcp: `<svg viewBox="0 0 520 130" role="img" aria-label="Схема приготування розчину"><rect x="10" y="20" width="140" height="90" rx="14" class="f3"/><text x="80" y="50" text-anchor="middle" class="tb">Складники</text><text x="80" y="72" text-anchor="middle" class="ts">спершу з ранішим</text><text x="80" y="90" text-anchor="middle" class="ts">терміном</text><g class="ln ar"><path d="M150 65h40"/><path d="M330 50h36"/><path d="M330 82h36"/></g><rect x="190" y="35" width="140" height="60" rx="14" class="f1"/><text x="260" y="70" text-anchor="middle" class="tw">Приготувати</text><rect x="366" y="20" width="145" height="44" rx="12" class="f0"/><text x="438" y="47" text-anchor="middle" class="tb">Нова позиція</text><rect x="366" y="70" width="145" height="44" rx="12" class="f0"/><text x="438" y="97" text-anchor="middle" class="tb">Протокол PDF</text></svg>`,
+ act: `<svg viewBox="0 0 520 130" role="img" aria-label="Схема акта утилізації"><rect x="10" y="30" width="120" height="70" rx="14" class="f3"/><text x="70" y="60" text-anchor="middle" class="tb">1. Вибрати</text><text x="70" y="80" text-anchor="middle" class="ts">прострочені ✓</text><g class="ln ar"><path d="M130 65h30"/><path d="M290 65h30"/></g><rect x="160" y="30" width="130" height="70" rx="14" class="f3"/><text x="225" y="60" text-anchor="middle" class="tb">2. Комісія</text><text x="225" y="80" text-anchor="middle" class="ts">номер, спосіб</text><rect x="320" y="14" width="190" height="44" rx="12" class="f0"/><text x="415" y="41" text-anchor="middle" class="tb">«Акт у PDF» — лише файл</text><rect x="320" y="72" width="190" height="44" rx="12" class="f1"/><text x="415" y="99" text-anchor="middle" class="tw">+ у кошик і журнал</text></svg>`
+};
+const U9FAQ = [
+ ["faq-btn", "Не бачу потрібної кнопки", "кнопка немає зникла не бачу меню", ["Деякі функції доступні лише за роллю: «Розчини», «Акт утилізації» й зміни — для редактора, адмін-панель — для адміністратора. Гість бачить лише пошук і заявки.", "На телефоні частина кнопок — у <b>Меню</b> внизу → «Усі функції».", "Якщо ви ввімкнули «Попередній вигляд», лівого меню немає: шукайте в «Інструментах» або поверніться до нового вигляду в меню профілю.", "Після оновлення програми перезавантажте сторінку."]],
+ ["faq-access", "Чому я не можу нічого змінити?", "змінити редагувати доступ права роль лише перегляд заблоковано", ["Ваша роль — <b>«Лише перегляд»</b> або гість: шукати й дивитися можна, змінювати — ні. Попросіть адміністратора змінити роль.", "Увімкнено <b>технічні роботи</b> (банер угорі) — зміни тимчасово вимкнені для всіх, крім адміністратора.", "Немає інтернету довго — зміни збережуться на пристрої й надішлються пізніше."]],
+ ["faq-undo", "Куди зникла позиція? Як повернути помилкову дію?", "зникла видалив кошик повернути відновити скасувати помилково відкотити", ["Відразу після дії внизу з’являється кнопка <b>«Скасувати»</b>.", "Видалені й утилізовані позиції 30 днів лежать у <b>кошику</b>: адмін-панель → «Дані» → «Кошик» → «Відновити».", "Адміністратор може <b>відкотити</b> будь-яку зміну в журналі змін.", "Позиція могла переїхати в іншу кімнату — пошукайте з перемикачем «У всіх кімнатах»."]],
+ ["faq-sync", "Зміни не з’являються в колег", "синхронізація оновлення не бачать колеги офлайн інтернет", ["Подивіться мітку зв’язку: «Онлайн», «Синхронізація…» чи «Офлайн».", "В офлайні зміни зберігаються на пристрої й надсилаються, щойно з’явиться інтернет.", "Якщо в усіх стара версія — адміністратор натискає «Оновити в усіх»."]],
+ ["faq-pdf", "PDF не завантажується", "pdf друк не завантажується файл зберегти телефон", ["На телефоні після «Формую PDF…» з’являється вікно: «Поділитися» (у «Файли», месенджер, пошту), «Завантажити» або «Відкрити».", "На комп’ютері відкривається вікно друку — оберіть принтер <b>«Зберегти як PDF»</b>.", "Якщо браузер блокує спливні вікна — дозвольте їх для сайту."]],
+ ["faq-scan", "Камера не сканує код", "камера сканер не працює дозвіл код qr штрихкод", ["Дозвольте доступ до камери в налаштуваннях браузера для сайту.", "Тримайте код рівно, у 10–20 см, з добрим світлом. Дрібні коди — ближче.", "Код можна ввести вручну в пошук."]],
+ ["faq-pass", "Забула пароль", "пароль забула скинути вхід", ["На екрані входу натисніть «Забули пароль?» — на пошту прийде лист для зміни.", "Якщо лист не прийшов — перевірте «Спам» або напишіть у підтримку."]]
+];
+/* нові розділи: [id, група, роль, назва, підзаголовок, ключі, пункти, схема, кроки «Показати»] */
+const U9NEW = [
+ ["home", "start", "staff", "Перший екран", "Кімнати, пошук, швидкі дії", "перший екран кімнати головна список закріпити тип", ["Угорі — привітання й справи на сьогодні; кнопка відкриває «Мій день».", "<b>Пошук по всіх кімнатах</b> одразу показує місце: «Кімната 1 · Полиця 2 → B».", "Швидкі дії: «Сканувати», «Додати позицію», «Карта складу».", "На картках кімнат — стан (прострочено, скоро спливає, мало), тип кімнати, мініатюра полиць і хто змінював останнім.", "Зірочка закріплює кімнату першою. Адміністратор може перетягувати картки й додавати нові кімнати."], "", [[["#logo"], "Логотип", "Натисніть логотип, щоб повернутися на перший екран зі списком кімнат."]]],
+ ["day", "start", "all", "Мій день", "Справи на сьогодні", "мій день справи сьогодні прострочено згадали замітки", ["Плитки: заявки гостей, запити на доступ, прострочене, що спливає за 7 днів, нижче мінімуму. Кожна веде до списку.", "Блок <b>«Вас згадали»</b> — коментарі колег, де вас позначили через @.", "Закріплені замітки з профілю теж тут.", "Кнопки «Карта складу» й «Часто беру» — найчастіші дії."], "", [[["#u3side [data-u3a=day]", "#u3bday"], "Мій день", "Тут відкривається «Мій день»."]]],
+ ["profile", "start", "staff", "Профіль і замітки", "Аватар і особисті нотатки", "профіль аватар зображення замітки нотатки особисті", ["Натисніть кружечок профілю → <b>«Мій профіль і замітки»</b>.", "Оберіть зображення для аватара — його бачите ви й колеги в журналі.", "Замітки бачите лише ви: додати, змінити, видалити. 📌 закріплює замітку в «Моєму дні»."], "", [[["#u3av", "#u4av"], "Профіль", "Натисніть, щоб відкрити меню профілю, а потім «Мій профіль і замітки»."]]],
+ ["map", "items", "all", "Карта складу й стелажі", "Де що стоїть", "карта стелаж секція план місце холодильник морозильник тип місця", ["Меню → <b>«Карта складу»</b>: кімнати, полиці й секції A–D, у кожній — кількість позицій.", "Пошук на карті підсвічує секцію, де лежить знайдене.", "Тип місця (полиця, холодильник, морозильник, шафа для ЛЗР, для кислот, витяжна шафа, сейф) задає умови. Якщо позиція вимагає іншого — з’явиться ⚠.", "Натисніть секцію, щоб побачити її вміст і перейти до позиції."], "rack", [[["#u3side [data-u3a=map]", "#u3bm"], "Карта складу", "Карта відкривається тут. На телефоні — Меню → «Карта складу»."]]],
+ ["comments", "items", "all", "Коментарі й @згадки", "Обговорення в картці позиції", "коментар згадка @ обговорення нотатка колега повідомлення", ["Відкрийте картку позиції — унизу блок <b>«Коментарі»</b>.", "Наберіть <b>@</b> і почніть ім’я — оберіть колегу зі списку (стрілки й Enter).", "<b>Ctrl+Enter</b> надсилає. Свій коментар можна видалити (✕).", "Згаданий колега бачить коментар у «Моєму дні» й отримує сповіщення.", "На комп’ютері кількість коментарів видно на кнопці картки в рядку. Гості бачать коментарі без можливості писати."], "card", [[["#tb button[data-uxc]", "#tb [data-card]"], "Картка позиції", "Відкрийте картку — коментарі в самому низу."]]],
+ ["rcp", "lab", "editor", "Рецептури й розчини", "Приготувати й списати складники", "розчин рецептура рецепт приготувати буфер списати складники", ["Меню → <b>«Розчини»</b> → «+ Нова рецептура»: назва, вихід, термін придатності, складники (назви точно як на складі).", "Під складниками видно, скільки є: зелене — вистачає, червоне — ні.", "<b>«Приготувати»</b>: оберіть кількість партій і полицю, перевірте, що спишеться (спершу з ранішим терміном, прострочене не береться).", "«Приготувати й списати» → «Так» — складники зменшаться, з’явиться нова позиція з серією «Р-РРММДД-N» і терміном.", "Одразу можна отримати <b>протокол приготування в PDF</b>."], "rcp", [[["#u3side [data-u3a=rcp]", "#u3bm"], "Розчини", "Рецептури відкриваються тут. На телефоні — Меню → «Усі функції» → «Розчини»."]]],
+ ["disp", "lab", "editor", "Акт утилізації", "Списати прострочене з документом", "акт утилізація утилізувати списати прострочене комісія знищити", ["Меню → <b>«Акт утилізації»</b>: прострочені позиції вже вибрані, можна додати будь-які інші («Показати всі»).", "«Дані акта й комісія»: номер (ставиться сам), спосіб, підстава, голова й члени комісії.", "<b>«Акт у PDF»</b> — лише документ, склад не змінюється.", "<b>«Утилізувати й сформувати акт»</b> → «Так» — позиції йдуть у кошик (30 днів можна повернути), у журнал пишеться запис, формується PDF з таблицею й підписами."], "act", [[["#u3side [data-u3a=disp]", "#u3bm"], "Акт утилізації", "Акт відкривається тут. На телефоні — Меню → «Усі функції» → «Акт утилізації»."]]],
+ ["pdf", "docs", "all", "PDF на телефоні й комп’ютері", "Як зберегти або надіслати документ", "pdf друк зберегти надіслати поділитися файл документ телефон", ["<b>На телефоні</b> документ одразу збирається в PDF (A4, з номерами сторінок). У вікні «PDF готовий»: «Поділитися» (у «Файли», месенджер, пошту), «Завантажити» або «Відкрити».", "<b>На комп’ютері</b> відкривається вікно друку: надрукуйте або оберіть «Зберегти як PDF».", "Так працюють бланк інвентаризації, етикетки, акт утилізації й протокол розчину."]],
+ ["docs", "docs", "staff", "Усі документи", "Що можна сформувати й де", "документи звіт бланк етикетка акт протокол excel експорт", ["<b>Бланк інвентаризації</b> — Експорт і звіти → «Бланк інвентаризації» (PDF/друк, з колонками «Фактично» й підписами).", "<b>Етикетки з QR</b> — картка позиції → «Етикетка QR» або Інструменти → етикетки для полиці.", "<b>Акт утилізації</b> — меню «Акт утилізації».", "<b>Протокол приготування</b> — після приготування розчину.", "<b>Excel</b>: увесь склад, видиме, «Що закінчується», журнал за період — «Експорт і звіти»."]],
+ ["adm2", "admin", "admin", "Адмін-панель", "Новий вигляд: розділи, пошук, справи", "адмін панель роль доступ користувач кошик копія відкат система тема", ["Відкривається з меню «Адмін-панель». На комп’ютері розділи — у бічному меню, на телефоні — вкладки.", "<b>Пошук по налаштуваннях</b> угорі: «роль», «копія», «статус»… — переносить у потрібне місце.", "<b>Огляд</b>: список справ із кнопками, плитки за важливістю, графіки змін.", "<b>Доступ</b>: запити вгорі, таблиця користувачів із фільтрами й масовою зміною ролі.", "<b>Дані</b>: «Безпечні дії» окремо від «Небезпечної зони», кошик на 30 днів, копії.", "<b>Система</b>: версія, технічні роботи, обсяг бази, оцінки довідки «Чи допомогло?».", "Кнопка ? у панелі відкриває докладну довідку для адміністратора."], "", [[["#u3side [data-u3a=adm]", "#u3av"], "Адмін-панель", "Адмін-панель відкривається тут (на телефоні — меню профілю)."]]],
+ ["ver", "ver", "staff", "Історія версій", "Що змінилося", "версія оновлення нове зміни історія", ["<b>2.6</b> — нова довідка програми й адмін-панелі: розділи під роль, кнопки ⓘ у вікнах і блоках панелі, розумний пошук, «Показати», посилання, PDF, «Що нового», оцінки.", "<b>2.5</b> — PDF на телефоні, рецептури й розчини, акт утилізації, коментарі й @згадки; профіль і замітки, стелажі й типи місць на карті.", "<b>2.4</b> — новий перший екран: пошук по всіх кімнатах, швидкі дії, стан кімнат.", "<b>2.3</b> — новий вигляд адмін-панелі; повзунок таблиці завжди внизу.", "<b>2.2</b> — розмір фото у «Системі», банер не перекриває панель, виправлення карток."]]
+];
+const U9G = [["guest", "Для гостя"], ["start", "Початок роботи"], ["items", "Позиції"], ["find", "Пошук і сканування"], ["lab", "Лабораторія"], ["docs", "Документи"], ["phone", "На телефоні"], ["data", "Контроль і дані"], ["new", "Нове у Shelfff 2"], ["faq", "Часті питання"], ["admin", "Для адміністратора"], ["ver", "Історія версій"]];
+const U9TID = { "Інвентаризація з розбіжностями": "inv", "Етикетки з QR": "labels", "Сканер штрихкодів і QR": "scan", "Журнал змін": "log", "Експорт і звіти": "export", "Резервна копія та імпорт": "backup", "Робота без інтернету": "offline", "Сповіщення про терміни": "notify", "Кімнати й полиці": "rooms", "Вхід і реєстрація": "login", "Мінімуми, «Що замовити» і прогноз": "min", "Документи й фото": "files", "Пошук і фільтри": "search", "Швидкий старт": "quick", "Нова позиція й заповнення": "add" };
+const U9SYN = { утиліз: ["списа", "знищ", "прострочен", "акт"], списа: ["утиліз", "акт"], рецепт: ["розчин", "приготув", "буфер"], розчин: ["рецепт", "приготув"], буфер: ["розчин"], друк: ["pdf", "роздрук", "бланк"], pdf: ["друк", "файл", "документ"], qr: ["код", "штрихкод", "етикет", "скан"], штрихкод: ["qr", "код", "скан"], скан: ["камер", "qr", "штрихкод"], камер: ["скан"], коментар: ["згадк", "обговор"], згадк: ["коментар", "@"], замітк: ["нотатк", "профіл"], нотатк: ["замітк", "коментар"], аватар: ["профіл", "зображ"], кошик: ["видал", "поверн", "віднов"], видал: ["кошик"], поверн: ["кошик", "скасув", "відкот"], роль: ["доступ", "прав"], доступ: ["роль", "прав"], прав: ["роль", "доступ"], офлайн: ["інтернет", "зв’яз", "синхрон"], інтернет: ["офлайн", "синхрон"], карт: ["стелаж", "мап", "план"], мап: ["карт"], стелаж: ["карт", "полиц", "секці"], пароль: ["вхід", "забул"], excel: ["експорт", "звіт"], звіт: ["експорт", "excel", "документ"], експорт: ["звіт", "excel"] };
+const u9Role = () => { const r = u2Role(); return r == "guest" || !r ? "guest" : r };
+const u9Can = (need, r) => need == "all" || (need == "guest" ? r == "guest" : need == "staff" ? r != "guest" : need == "editor" ? r == "editor" || r == "admin" : need == "admin" ? r == "admin" : true);
+const _u9Prev = helpOpen;
+/* старі розділи беремо з попередньої довідки, щоб нічого не загубити */
+function u9Old() {
+ let html = "";
+ try { _u9Prev(); const o = $("#help"); if (o) { html = o.innerHTML; const x = o.querySelector("[data-hx]"); if (x) x.click(); if ($("#help")) $("#help").remove() } } catch (e) { console.error(e) }
+ const d = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html"), L = [];
+ d.querySelectorAll(".hgr").forEach(g => { const gid = (g.id || "").replace("hg-", "") || "start"; g.querySelectorAll("details.hs").forEach(s => { const t = (s.querySelector(".hst b") || {}).textContent || ""; if (!t || t == "Адмін-панель") return; const sub = (s.querySelector(".hst>span") || {}).textContent || ""; const body = [...s.children].filter(x => x.tagName != "SUMMARY").map(x => x.outerHTML).join(""); L.push({ id: U9TID[t] || "o" + L.length, g: gid, role: "all", t, s: sub, k: s.dataset.k || "", body }) }) });
+ /* гостьова довідка — без груп */
+ if (!L.length) d.querySelectorAll("details.hs").forEach(s => { const t = (s.querySelector(".hst b") || {}).textContent || ""; const body = [...s.children].filter(x => x.tagName != "SUMMARY").map(x => x.outerHTML).join(""); L.push({ id: "g" + L.length, g: "guest", role: "all", t, s: (s.querySelector(".hst>span") || {}).textContent || "", k: s.dataset.k || "", body }) });
+ return L
+}
+function u9Data() {
+ const r = u9Role(), L = u9Old();
+ const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+ if (r == "guest") L.unshift({ id: "guest", g: "guest", role: "guest", t: "Пам’ятка гостя", s: "Усе за хвилину", k: "гість пам'ятка заявка взяти знайти статус", top: 1, body: `<ol class="u9steps"><li><b>Знайдіть</b> потрібне в пошуку або відскануйте код («Скан»).</li><li>Відкрийте позицію й натисніть <b>«Взяти»</b> — вкажіть кількість, ім’я й коментар.</li><li>Заявку <b>підтверджує адміністратор</b>; до того її можна скасувати.</li><li>Статус дивіться в <b>«Мої заявки»</b>: чекає, підтверджено, відхилено.</li><li>Питання — кнопка <b>навушників</b> (підтримка).</li></ol>` });
+ for (const n of U9NEW) { const [id, g, role, t, s, k, it, fig, show] = n; L.push({ id, g, role, t, s, k, body: (fig ? `<div class="u9fig">${U9FIG[fig]}</div>` : "") + li(it), show }) }
+ for (const [id, t, k, it] of U9FAQ) L.push({ id, g: "faq", role: id == "faq-pass" ? "staff" : "all", t, s: "", k, body: li(it) });
+ const seen = new Set();
+ return L.filter(x => u9Can(x.role, r)).filter(x => { if (seen.has(x.id)) x.id += "-" + seen.size; seen.add(x.id); return true }).filter(x => r != "guest" || ["guest", "faq", "docs"].includes(x.g) || x.role == "all" && ["day", "map", "comments", "pdf"].includes(x.id))
+}
+/* пошук: основи слів, синоніми й одна помилка */
+const u9W = s => String(s || "").toLowerCase().replace(/['ʼ`]/g, "’").replace(/[^\p{L}\p{N}@’]+/gu, " ").trim().split(" ").filter(Boolean);
+const u9St = w => w.length > 5 ? w.slice(0, Math.max(4, w.length - 2)) : w;
+function u9Lev(a, b) { if (Math.abs(a.length - b.length) > 1) return 2; let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1)); p = c } return p[b.length] }
+function u9Terms(q) { return u9W(q).map(w => { const st = u9St(w), alt = new Set([st]); for (const k in U9SYN) if (st.startsWith(k) || k.startsWith(st) && st.length >= 4) U9SYN[k].forEach(x => alt.add(x)); return [...alt] }) }
+function u9Score(sec, T) {
+ if (!sec._w) sec._w = u9W(sec.t + " " + sec.s + " " + sec.k + " " + sec.body.replace(/<[^>]+>/g, " "));
+ let sc = 0;
+ for (const alt of T) {
+  let best = 0;
+  for (const w of sec._w) for (const a of alt) { if (w.startsWith(a)) best = Math.max(best, a == alt[0] ? 3 : 2); else if (a.length >= 5 && w.length >= a.length - 1 && u9Lev(a, w.slice(0, a.length)) <= 1) best = Math.max(best, 1) }
+  if (!best) return 0; sc += best
+ }
+ return sc + (T.length && u9W(sec.t).some(w => T[0].some(a => w.startsWith(a))) ? 3 : 0)
+}
+function u9Mark(html, T) {
+ if (!T.length) return html;
+ const all = T.flat().filter(a => a.length >= 2).map(a => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+ if (!all.length) return html;
+ const re = new RegExp(`(${all.join("|")})`, "giu");
+ return html.replace(/(^|>)([^<]+)/g, (m, a, t) => a + t.replace(re, "<mark>$1</mark>"))
+}
+/* сама довідка */
+let U9 = null;
+function u9Open(sec, q, adm) {
+ if ($("#help")) $("#help").remove();
+ if (sec && /^a-/.test(sec) || sec && /^g:/.test(sec) && adm) adm = true;
+ if (adm && !isAdm()) adm = false;
+ const role = u9Role(), D = adm ? u9DataA() : u9Data(), G = adm ? U9GA : U9G;
+ const grp = sec && /^g:/.test(sec) ? sec.slice(2) : "";
+ if (grp) sec = "";
+ U9 = { D, G, adm: !!adm, role, q: q || "", open: new Set(sec ? [sec] : grp ? D.filter(x => x.g == grp).map(x => x.id) : []) };
+ const o = document.createElement("div"); o.id = "help"; o.className = "u9";
+ const groups = G.filter(([g]) => D.some(s => s.g == g));
+ o.innerHTML = `<div class="hd2" role="dialog" aria-modal="true" aria-labelledby="hlt"><button class="x" data-hx aria-label="Закрити">✕</button><h2 id="hlt">${adm ? "Адмін-панель: як користуватися" : "Як користуватися"}</h2><p class="lead">${adm ? "Новий вигляд панелі, усі розділи й часті питання адміністратора." : role == "guest" ? "Коротко про все, що потрібно гостю." : "Оберіть розділ або знайдіть потрібне — пошук розуміє синоніми й помилки."} ${adm ? "" : `<span class="u9rl">${{ guest: "Гість", viewer: "Лише перегляд", editor: "Редактор", admin: "Адміністратор" }[role] || ""}</span>`}</p>
+<div class="htop"><input id="hq" type="search" placeholder="${adm ? "Пошук: роль, кошик, копія, гості…" : "Пошук: утилізація, рецепт, pdf, кошик…"}" autocomplete="off" aria-label="Пошук у довідці" value="${esc(U9.q)}"><div class="hnav">${groups.map(([g, t]) => `<button class="hn" data-hg="${g}">${t}</button>`).join("")}<button class="hn hall" data-hall>Розгорнути все</button><button class="hn" data-u9pdfall>🖨 PDF</button>${adm ? `<button class="hn" data-u9mode="0">← Довідка програми</button>` : role == "admin" ? `<button class="hn" data-u9mode="1">⚙ Довідка адмін-панелі</button>` : ""}</div></div><div class="hbody"></div></div>`;
+ document.body.append(o); u9R();
+ o.querySelector(".x").focus();
+ if (sec || grp) setTimeout(() => { const t = sec ? o.querySelector(`[data-u9s="${CSS.escape(sec)}"]`) : o.querySelector("#hg-" + grp); if (t) t.scrollIntoView({ block: "start" }) }, 30);
+ else if (matchMedia("(hover:hover)").matches) setTimeout(() => o.querySelector("#hq").focus({ preventScroll: true }), 50)
+}
+function u9Sec(s, n, T) {
+ const op = U9.open.has(s.id) || !!T.length && n < 3, b = u9Mark(s.body, T);
+ return `<details class="hs" data-u9s="${esc(s.id)}"${op ? " open" : ""}><summary><span class="hno">${n + 1}</span><span class="hst"><b>${u9Mark(esc(s.t), T)}</b>${s.s ? `<span>${esc(s.s)}</span>` : ""}</span>${s.role == "admin" ? '<em class="u9ad">адмін</em>' : s.role == "editor" ? '<em class="u9ad e">редактор</em>' : ""}<span class="hch" aria-hidden="true">▾</span></summary>${b}
+<div class="u9ft">${s.show ? `<button type="button" class="btn p" data-u9show="${esc(s.id)}">👁 Показати</button>` : ""}<button type="button" class="btn" data-u9lnk="${esc(s.id)}">🔗 Посилання</button><button type="button" class="btn" data-u9pdf="${esc(s.id)}">🖨 PDF</button><span class="u9fb" data-u9fb="${esc(s.id)}">${u9FbH(s.id)}</span></div></details>`
+}
+const u9FbDone = () => { try { return JSON.parse(localStorage.getItem("u9fb") || "{}") } catch (e) { return {} } };
+function u9FbH(id) { const v = u9FbDone()[id]; return v ? `<span class="mut">Дякуємо за відгук ${v > 0 ? "👍" : "👎"}</span>` : `<span class="mut">Чи допомогло?</span><button type="button" class="u9tb" data-u9v="1" aria-label="Так, допомогло">👍</button><button type="button" class="u9tb" data-u9v="-1" aria-label="Ні, не допомогло">👎</button>` }
+function u9R() {
+ const o = $("#help.u9"); if (!o || !U9) return; const body = o.querySelector(".hbody"), T = u9Terms(U9.q);
+ let h = "";
+ if (T.length) {
+  const R = U9.D.map(s => [s, u9Score(s, T)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  h = R.length ? `<div class="hgr"><h3 class="hgt">Знайдено: ${R.length}</h3>${R.map((s, i) => u9Sec(s, i, T)).join("")}</div>` : "";
+  h += `<div class="u9nf">${R.length ? "Не те, що шукали?" : "Нічого не знайдено."} <button type="button" class="btn" data-u9sup>Напишіть у підтримку</button></div>`
+ } else {
+  let n = 0;
+  for (const [g, t] of U9.G) { const L = U9.D.filter(s => s.g == g); if (!L.length) continue; h += `<div class="hgr" id="hg-${g}"><h3 class="hgt">${t}</h3>${L.map(s => u9Sec(s, n++, T)).join("")}</div>` }
+  if (!U9.open.size) h = h.replace('<details class="hs"', '<details class="hs" open')
+ }
+ body.innerHTML = h
+}
+function u9Doc(L, title) {
+ return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:12.5px/1.5 Arial,sans-serif;color:#111;margin:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 4px;color:#0f5c63;page-break-after:avoid}.s{color:#666;margin:0 0 6px}ul,ol{margin:4px 0 8px 18px;padding:0}li{margin:2px 0}svg{width:100%;max-width:520px;height:auto}.f0{fill:#fff;stroke:#9bb}.f1{fill:#0f5c63}.f2{fill:#e3f4ea}.f3{fill:#eef5f5;stroke:#9bb}.tb{font:bold 14px Arial;fill:#111}.ts{font:12px Arial;fill:#555}.tw{font:bold 14px Arial;fill:#fff}.tw2{font:12px Arial;fill:#17663a}.ln path{stroke:#888;fill:none;stroke-width:1.5}.u9fig{margin:6px 0}section{page-break-inside:avoid}</style></head><body><h1>${esc(title)}</h1><p class="s">Shelfff · ${nowS()}</p>${L.map(s => `<section><h2>${esc(s.t)}</h2>${s.s ? `<p class="s">${esc(s.s)}</p>` : ""}${s.body}</section>`).join("")}</body></html>`
+}
+/* «Показати»: підсвічуємо кнопку на екрані */
+let U9SH = null;
+function u9Show(id) {
+ const s = U9 && U9.D.find(x => x.id == id); if (!s || !s.show) return;
+ if ($("#help")) $("#help").remove(); try { uClose() } catch (e) {}
+ U9SH = { st: s.show, i: 0, id: s.id }; u9ShowStep()
+}
+function u9ShowStep() {
+ const S_ = U9SH; let o = $("#u9sp"); if (!S_) { if (o) o.remove(); return }
+ const [sels, t, txt, tab] = S_.st[S_.i];
+ if (tab && AD && AD.hidden && isAdm() && !S_.ao) { S_.ao = 1; admOpen(); setTimeout(u9ShowStep, 600); return }
+ if (tab && typeof admTab == "function" && AD && !AD.hidden && ADT != tab && !S_.tw) { S_.tw = 1; admTab(tab); setTimeout(() => { S_.tw = 0; u9ShowStep() }, 450); return }
+ const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility != "hidden" && r.bottom > 0 && r.top < innerHeight };
+ let el = null; for (const q of sels) { el = [...document.querySelectorAll(q)].find(vis); if (el) break }
+ if (!o) { o = document.createElement("div"); o.id = "u9sp"; document.body.append(o) }
+ const last = S_.i >= S_.st.length - 1;
+ if (!el) { o.innerHTML = `<div class="u9tip c"><b>${esc(t)}</b><p>${esc(txt)}</p><p class="mut">На цьому екрані кнопки не видно — можливо, вона в меню або доступна з іншого екрана.</p><div class="uxrow"><button type="button" class="btn p" data-u9sx>Зрозуміло</button></div></div>`; return }
+ el.scrollIntoView({ block: "nearest" });
+ const r = el.getBoundingClientRect(), pad = 6, below = r.bottom + 170 < innerHeight;
+ o.innerHTML = `<div class="u9ring" style="left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px"></div><div class="u9tip" style="left:${Math.max(10, Math.min(innerWidth - 310, r.left))}px;${below ? `top:${r.bottom + 14}px` : `bottom:${innerHeight - r.top + 14}px`}"><b>${esc(t)}</b><p>${esc(txt)}</p><div class="uxrow">${last ? "" : `<button type="button" class="btn p" data-u9sn>Далі</button>`}<button type="button" class="btn${last ? " p" : ""}" data-u9sx>${last ? "Зрозуміло" : "Закрити"}</button><button type="button" class="btn" data-u9sb>До довідки</button></div></div>`
+}
+/* відгуки */
+function u9Fb(id, v, c) {
+ const D = u9FbDone(); D[id] = v; try { localStorage.setItem("u9fb", JSON.stringify(D)) } catch (e) {}
+ const s = U9 && U9.D.find(x => x.id == id);
+ W(setDoc(doc(db, "helpfb", nid()), { s: id, n: (s ? s.t : id).slice(0, 80), v, c: String(c || "").slice(0, 300), u: me(), t: Date.now() }))
+}
+helpOpen = function (html, grp) { if (html) { if (isAdm()) return u9Open(grp ? "g:" + grp : "", "", true); return _u9Prev(html, grp) } u9Open(grp) };
+function u9Go(sec) { u9Open(sec) }
+/* події довідки */
+document.addEventListener("input", e => { if (e.target.id == "hq" && e.target.closest("#help.u9") && U9) { U9.q = e.target.value; U9.open.clear(); u9R() } }, true);
+document.addEventListener("click", async e => {
+ const t = e.target;
+ const hl = t.closest("[data-u9h]"); if (hl) { e.preventDefault(); e.stopPropagation(); u9Open(hl.dataset.u9h); return }
+ if (t.closest("[data-u9sx]")) { U9SH = null; u9ShowStep(); return }
+ if (t.closest("[data-u9sn]")) { U9SH.i++; U9SH.tw = 0; u9ShowStep(); return }
+ if (t.closest("[data-u9sb]")) { const id = U9SH.id; U9SH = null; u9ShowStep(); u9Open(id || ""); return }
+ if (t.closest("#u9sp")) return;
+ const o = t.closest("#help.u9"); if (!o) return;
+ e.stopPropagation();
+ if (t === o || t.closest("[data-hx]")) { o.remove(); U9 = null; const h = $("#hlp"); if (h) h.focus({ preventScroll: true }); return }
+ const g = t.closest("[data-hg]"); if (g) { if (U9.q) { U9.q = ""; o.querySelector("#hq").value = ""; u9R() } const x = o.querySelector("#hg-" + g.dataset.hg); if (x) { x.querySelectorAll(".hs").forEach(d => { d.open = true; U9.open.add(d.dataset.u9s) }); x.scrollIntoView({ block: "start", behavior: "smooth" }) } return }
+ if (t.closest("[data-hall]")) { const L = [...o.querySelectorAll(".hs")], all = L.every(d => d.open); L.forEach(d => d.open = !all); t.closest("[data-hall]").textContent = all ? "Розгорнути все" : "Згорнути все"; return }
+ if (t.closest("[data-u9pdfall]")) { const n = U9.adm ? "Довідка адмін-панелі Shelfff" : "Довідка Shelfff"; u8Out(u9Doc(U9.D, n), n); return }
+ const md = t.closest("[data-u9mode]"); if (md) { u9Open("", "", md.dataset.u9mode == "1"); return }
+ const pf = t.closest("[data-u9pdf]"); if (pf) { const s = U9.D.find(x => x.id == pf.dataset.u9pdf); if (s) u8Out(u9Doc([s], s.t), "Довідка — " + s.t); return }
+ const lk = t.closest("[data-u9lnk]"); if (lk) { const u = location.href.split("#")[0] + "#help-" + lk.dataset.u9lnk; let ok = false; try { await navigator.clipboard.writeText(u); ok = true } catch (x) { try { const i = document.createElement("textarea"); i.value = u; document.body.append(i); i.select(); ok = document.execCommand("copy"); i.remove() } catch (y) {} } toast(ok ? "Посилання скопійовано" : u); return }
+ const sh = t.closest("[data-u9show]"); if (sh) { u9Show(sh.dataset.u9show); return }
+ if (t.closest("[data-u9sup]")) { o.remove(); U9 = null; const b = $("#supb"); if (b) b.click(); return }
+ const v = t.closest("[data-u9v]"); if (v) { const box = v.closest("[data-u9fb]"), id = box.dataset.u9fb, val = +v.dataset.u9v; if (val > 0) { u9Fb(id, 1); box.innerHTML = u9FbH(id) } else box.innerHTML = `<span class="u9fq"><input type="text" maxlength="300" placeholder="Що було незрозуміло? (необов’язково)" aria-label="Що було незрозуміло"><button type="button" class="btn p" data-u9fs>Надіслати</button></span>`; return }
+ const fs = t.closest("[data-u9fs]"); if (fs) { const box = fs.closest("[data-u9fb]"), id = box.dataset.u9fb; u9Fb(id, -1, box.querySelector("input").value); box.innerHTML = u9FbH(id); toast("Дякуємо! Цей розділ перепишемо зрозуміліше"); return }
+ const sm = t.closest("summary"); if (sm) { const d = sm.parentElement; setTimeout(() => { if (d.open) U9.open.add(d.dataset.u9s); else U9.open.delete(d.dataset.u9s) }) }
+}, true);
+addEventListener("keydown", e => {
+ if (e.key == "Escape") { if ($("#u9sp")) { e.stopImmediatePropagation(); U9SH = null; u9ShowStep(); return } const o = $("#help.u9"); if (o) { e.stopImmediatePropagation(); o.remove(); U9 = null } }
+ if (e.key == "Enter" && e.target.matches && e.target.matches("[data-u9fb] input")) { e.preventDefault(); e.target.parentElement.querySelector("[data-u9fs]").click() }
+}, true);
+addEventListener("resize", () => { if (U9SH) u9ShowStep() });
+
+/* ⓘ у вікнах і підказки на порожніх екранах */
+const U9MK = { u8rcp: "rcp", u8act: "disp", u2day: "day", u2map: "map", u4: "profile", inv: "inv", lab: "labels", u8pdf: "pdf", ord: "min" };
+function u9Deco() {
+ const m = uMod; if (!m || m.hidden) return; const id = U9MK[m.dataset.k]; if (!id) return;
+ const hd = m.querySelector(".uxdh"); if (hd && !hd.querySelector(".u9i")) { const x = hd.querySelector("[data-uxx]"); (x || hd).insertAdjacentHTML(x ? "beforebegin" : "beforeend", `<button type="button" class="btn u9i" data-u9h="${id}" title="Як це працює" aria-label="Довідка: як це працює">ⓘ</button>`) }
+ m.querySelectorAll(".uxe").forEach(e => { if (!e.querySelector(".u9lk")) e.insertAdjacentHTML("beforeend", ` <button type="button" class="u9lk" data-u9h="${id}">Як це працює?</button>`) })
+}
+{ let q = 0; new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; u9Deco() }) }).observe(document.body, { childList: true, subtree: true }) }
+const _u9Rn = render;
+render = function () { _u9Rn(); try { document.querySelectorAll("#tb .u2hint").forEach(h => { if (!h.querySelector(".u9lk")) h.insertAdjacentHTML("beforeend", ` <button type="button" class="u9lk" data-u9h="${RO ? "guest" : "rooms"}">Як це працює?</button>`) }) } catch (e) {} };
+/* підказка з помилки */
+const U9ERR = [[/доступ|прав[аио]? |дозвол|лише перегляд|роль/i, "faq-access"], [/інтернет|офлайн|зв.язк|мереж/i, "faq-sync"], [/pdf|друк/i, "faq-pdf"], [/камер|скан/i, "faq-scan"], [/кошик|видален/i, "faq-undo"]];
+const _u9T = toast;
+toast = function (t) {
+ _u9T(t);
+ try {
+  if (!/не вдалося|недоступ|немає доступ|помилк|неможливо|не можна|заборон|не надано|відмов/i.test(t)) return;
+  const m = U9ERR.find(([re]) => re.test(t)); if (!m) return;
+  const el = $("#toast"); if (!el) return;
+  el.insertAdjacentHTML("beforeend", ` <button type="button" class="u9tl" data-u9h="${m[1]}">Що робити?</button>`); el.classList.add("u9t");
+  clearTimeout(tt); tt = setTimeout(() => { el.classList.remove("on"); setTimeout(() => el.classList.remove("u9t"), 400) }, 6000)
+ } catch (e) {}
+};
+/* посилання на розділ: …#help-rcp */
+{ const h = decodeURIComponent(location.hash || ""); if (/^#help-/.test(h)) { const id = h.slice(6); const t = setInterval(() => { if (!started) return; clearInterval(t); setTimeout(() => u9Open(id), 600) }, 300) } }
+addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash || ""); if (/^#help-/.test(h)) u9Open(h.slice(6)) });
+
+/* «Що нового» після оновлення */
+const U9NEWS = [
+ ["📄", "PDF на телефоні", "Бланки, етикетки й акти одразу стають PDF-файлом.", "pdf", null],
+ ["⚗️", "Рецептури й розчини", "Приготування списує складники й створює нову позицію.", "rcp", () => u8RcpList()],
+ ["🗑️", "Акт утилізації", "Прострочене — в акт із комісією й підписами.", "disp", () => { u8AS = null; u8Act() }],
+ ["💬", "Коментарі й @згадки", "Обговорюйте позицію просто в її картці.", "comments", null],
+ ["❓", "Нова довідка", "Кнопки ⓘ у вікнах, пошук із синонімами, «Показати».", "ver", null],
+ ["⚙️", "Довідка адмін-панелі", "Новий вигляд панелі, часті питання й правила Firestore.", "a-nav", null]
+];
+function u9News(force) {
+ const r = u9Role();
+ const L = U9NEWS.filter(n => r != "guest" && (!/rcp|disp/.test(n[3]) || r == "editor" || r == "admin") && (n[3] != "a-nav" || r == "admin"));
+ const m = uModal("Що нового в Shelfff " + U9V, `<div class="u9nw">${L.map((n, i) => `<div class="u9nc"><span class="u9ne" aria-hidden="true">${n[0]}</span><div><b>${n[1]}</b><span>${n[2]}</span></div><div class="u9na">${n[4] ? `<button type="button" class="btn p" data-u9try="${i}">Спробувати</button>` : ""}<button type="button" class="btn" data-u9h="${n[3]}">Як це працює</button></div></div>`).join("")}</div><div class="uxrow"><button type="button" class="btn" data-u9h="ver">Усі зміни</button><button type="button" class="btn p" data-uxx>Зрозуміло</button></div>`);
+ m.dataset.k = "u9new"; m._u9L = L
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-u9try]"); if (!b || !uMod || !uMod._u9L) return; e.stopPropagation(); const n = uMod._u9L[+b.dataset.u9try]; uClose(); if (n && n[4]) n[4]() }, true);
+{
+ const t = setInterval(() => {
+  if (!started || !auth.currentUser) return; clearInterval(t);
+  let was = null, old = false; try { was = localStorage.getItem("u9ver"); old = !!(localStorage.getItem("sklad-room") || localStorage.getItem("u2tour-staff")); localStorage.setItem("u9ver", U9V) } catch (e) {}
+  const demo = typeof _SK != "undefined";
+  if (navigator.webdriver || RO || was == U9V) return;
+  if (!was && !old && !demo) return; /* новий користувач: замість новин — тур */
+  if (demo) { try { if (sessionStorage.getItem("u9news")) return; sessionStorage.setItem("u9news", "1") } catch (e) {} }
+  setTimeout(() => { if (!uMod || uMod.hidden) u9News() }, 2500)
+ }, 500)
+}
+/* меню: пункт «Що нового» в «Інструментах» */
+const _u9Tools = uTools;
+uTools = function (a) { _u9Tools(a); const m = P.querySelector(".exm"); if (!m) return; m.insertAdjacentHTML("beforeend", `<button class="po exb" data-u9o="news"><b>Що нового</b><span>Новинки версії ${U9V}</span></button>`); placeP(a) };
+addEventListener("click", e => { const o = e.target.closest("[data-u9o]"); if (!o) return; e.stopPropagation(); P.hidden = true; u9News(true) }, true);
+
+/* адмін-панель → «Система»: оцінки довідки */
+let U9FBL = null, U9FBT = 0;
+function u9FbBox() {
+ if (!AD || AD.hidden || ADT != "sy" || !isAdm()) return; const c = AD.querySelector(".adc"); if (!c || c.querySelector(".u9fbx")) return;
+ const L = U9FBL;
+ let h = `<div class="u9fbx"><h3>Оцінки довідки «Чи допомогло?»</h3>`;
+ if (!L) h += `<p class="mut">Завантаження…</p>`;
+ else if (!L.length) h += `<p class="mut">Відгуків ще немає. Вони з’являться, коли користувачі оцінять розділи довідки.</p>`;
+ else {
+  const g = {}; L.forEach(x => { const k = x.s; (g[k] = g[k] || { n: x.n, up: 0, dn: 0, c: [] }); x.v > 0 ? g[k].up++ : g[k].dn++; if (x.c) g[k].c.push(x) });
+  const R = Object.entries(g).sort((a, b) => (b[1].dn - b[1].up) - (a[1].dn - a[1].up));
+  h += `<p class="mut">Спершу розділи, які найчастіше не допомогли.</p><div class="u9fbt">${R.map(([k, x]) => `<div class="u9fbr${x.dn > x.up ? " bad" : ""}"><button type="button" class="u9lk" data-u9h="${esc(k)}">${esc(x.n)}</button><span>👍 ${x.up}</span><span>👎 ${x.dn}</span>${x.c.length ? `<ul>${x.c.slice(-3).map(c => `<li>«${esc(c.c)}» <span class="mut">${esc(String(c.u || "").split("@")[0])}, ${esc(tmL(c.t))}</span></li>`).join("")}</ul>` : ""}</div>`).join("")}</div>`
+ }
+ c.insertAdjacentHTML("beforeend", h + "</div>");
+ if (!L && Date.now() - U9FBT > 3e4) { U9FBT = Date.now(); getDocs(collection(db, "helpfb")).then(sn => { U9FBL = sn.docs.map(d => d.data()).sort((a, b) => a.t - b.t); const b = AD.querySelector(".u9fbx"); if (b) { b.remove(); u9FbBox() } }).catch(() => { U9FBL = []; const b = AD.querySelector(".u9fbx"); if (b) b.innerHTML = `<h3>Оцінки довідки</h3><p class="mut">Не вдалося завантажити (оновіть правила Firestore з пакета 2.6).</p>` }) }
+}
+const _u9AR = admR;
+admR = function (...a) { const r = _u9AR.apply(this, a); try { u9FbBox() } catch (e) {} return r };
+
+/* ---------- довідка адмін-панелі ---------- */
+const U9GA = [["st", "Початок"], ["ov", "Огляд"], ["us", "Доступ"], ["ls", "Довідники"], ["hq", "Заявки й журнал"], ["dt", "Дані"], ["sy", "Система"], ["afaq", "Часті питання"], ["arul", "Правила Firestore"]];
+const U9ATID = { "Перше налаштування ролей": "a-first", "Вкладка «Огляд»": "a-ov", "Ролі й що вони дозволяють": "a-roles", "Надати доступ новій людині": "a-grant", "Запити на доступ": "a-req", "Користувачі й журнал входів": "a-login", "Налаштування": "a-set", "Списки: типи, статуси, тара, одиниці, секції": "a-lists", "Схожі значення": "a-sim", "Правила для гостей": "a-grules", "Підтвердження заявок гостей": "a-acts", "Історія заявок": "a-ahist", "Журнал змін і відкат правок": "a-log", "Резервні копії": "a-bk", "Відновлення з копії": "a-rest", "Масові операції": "a-bulk", "Кошик": "a-trash", "Оновити в усіх": "a-upd", "Повідомлення й режим обслуговування": "a-maint", "Використання бази": "a-usage" };
+const U9ANEW = [
+ ["a-nav", "st", "Як відкрити панель і рухатися", "Новий вигляд: меню розділів, лічильники", "відкрити панель розділи вкладки меню лічильник закрити повернутися escape", ["Відкривається з лівого меню → <b>«Адмін-панель»</b> (на телефоні — меню профілю). Бачать її лише адміністратори.", "На комп’ютері розділи — у <b>бічному меню</b> з іконками, на телефоні — <b>вкладки</b>, які гортаються вбік (є підказка на краю).", "Число біля розділу — скільки там чекає вашої уваги.", "Вікна підтвердження відкриваються поверх панелі; закрили — і ви на тому ж розділі. Картки, що ведуть на склад, повертаються кнопкою «← Адмін-панель».", "<b>Esc</b> закриває лише верхнє вікно; ✕ — усю панель.", "Банер «Технічні роботи» в панелі показується рядком угорі й не перекриває кнопок."], [[["#adm [data-adt=ov]"], "Розділи панелі", "Тут перемикаються розділи: Огляд, Доступ, Довідники, Заявки й журнал, Дані, Система.", "ov"]]],
+ ["a-search", "st", "Пошук по налаштуваннях", "Знайти потрібний перемикач за словом", "пошук налаштування знайти перемикач роль копія статус", ["Почніть писати в полі пошуку вгорі панелі: «роль», «копія», «статус», «кошик», «гості»…", "Стрілками оберіть результат і натисніть Enter — панель перейде в потрібний розділ і підсвітить місце."], [[["#adm .u6q"], "Пошук", "Напишіть, що шукаєте, — наприклад «копія»."]]],
+ ["a-view", "st", "Тема й компактний режим", "Як у системі, світла або темна", "тема темна світла компактний вигляд щільність", ["Кнопка з півмісяцем перемикає тему: як у системі → світла → темна. Вибір запам’ятовується на цьому пристрої.", "Кнопка зі смужками вмикає <b>компактний режим</b> — менші відступи, більше рядків на екрані."], [[["#adm [data-u6th]"], "Тема", "Перемикає світлу й темну тему."], [["#adm [data-u6cmp]"], "Компактний режим", "Менші відступи — більше даних на екрані."]]],
+ ["a-todo", "ov", "Список справ і графіки", "Що зробити зараз", "огляд справи список задачі графік активність списання", ["Угорі «Огляду» — <b>список справ</b>: заявки гостей, запити на доступ, прострочене, низькі залишки, стара копія, технічні роботи. У кожного рядка — кнопка дії.", "Плитки впорядковані за важливістю: те, що потребує уваги, — першим.", "<b>Графіки</b>: зміни за 7 днів по днях і що найчастіше списують."], [[["#adm .u6todo"], "Список справ", "Натисніть кнопку в рядку, щоб одразу перейти до справи.", "ov"], [["#adm .u6charts"], "Графіки", "Активність за тиждень і найчастіші списання.", "ov"]]],
+ ["a-users", "us", "Таблиця користувачів", "Фільтри, пошук, масова зміна ролі", "користувачі таблиця фільтр пошук масово роль вибрати аватар", ["Запити на доступ — <b>угорі</b> розділу, щоб не загубились.", "Нижче — таблиця користувачів з аватарами, роллю й останнім входом.", "Фільтри за роллю й пошук за ім’ям чи email.", "Позначте кількох галочками → <b>«Змінити роль вибраним»</b>. Свою роль адміністратора змінити не можна."], [[["#adm .u6uf", "#adm .u6ut"], "Користувачі", "Фільтруйте за роллю, позначайте галочками й змінюйте роль одразу кільком.", "us"]]],
+ ["a-safe", "dt", "Безпечні дії й небезпечна зона", "Що можна робити спокійно, а що — обережно", "безпечні небезпечна зона видалити масово підтвердження кроки", ["<b>«Безпечні дії»</b>: копії, експорт, перегляд кошика — нічого не видаляють.", "<b>«Небезпечна зона»</b> (червона): масові зміни й видалення, відновлення з копії.", "Масові операції — покроково: 1) що змінити, 2) попередній перегляд, 3) виконати.", "Небезпечна дія просить підтвердження з кількістю: «Так, видалити 12 поз.». Видалене 30 днів лежить у кошику."], [[["#adm .u6safe"], "Безпечні дії", "Копії й експорт — нічого не змінюють.", "dt"], [["#adm .u6dz"], "Небезпечна зона", "Тут масові зміни й видалення — з підтвердженням.", "dt"]]],
+ ["a-sys", "sy", "Картка стану системи", "Версія, технічні роботи, обсяг, копія", "система стан версія технічні роботи обсяг база фото копія", ["Чотири картки: <b>версія</b> програми, перемикач <b>технічних робіт</b>, <b>обсяг бази</b> і дата <b>останньої копії</b>.", "Обсяг рахує й фото та файли з карток за справжнім розміром («З них фото й файли…»).", "Під час технічних робіт редактори тимчасово працюють лише на перегляд, а всі бачать банер."], [[["#adm .u6sys"], "Стан системи", "Головне про систему на одному рядку.", "sy"]]],
+ ["a-err", "sy", "Журнал помилок", "Збої в користувачів", "помилки журнал збій пристрій тест очистити", ["Програма сама записує збої з телефонів і комп’ютерів: що сталося, на якому пристрої, скільки разів за день.", "«Створити тестову помилку» перевіряє, що журнал працює. «Очистити» видаляє записи.", "Якщо помилка повторюється — надішліть її текст у підтримку."]],
+ ["a-fb", "sy", "Оцінки довідки «Чи допомогло?»", "Які розділи переписати", "оцінки довідка відгук допомогло палець коментар", ["Користувачі ставлять 👍 або 👎 під розділами довідки й можуть написати, що незрозуміло.", "У «Системі» видно підсумок: спершу розділи, які найчастіше не допомогли, з останніми коментарями.", "Назва розділу — посилання: відкриває його в довідці.", "Щоб оцінки зберігались, потрібне правило <code>helpfb</code> (див. «Правила Firestore»)."], [[["#adm .u9fbx"], "Оцінки довідки", "Підсумок відгуків про довідку.", "sy"]]],
+ ["a-f1", "afaq", "Людина бачить «Доступ ще не надано»", "", "доступ не надано увійти не може новий користувач", ["Відкрийте «Доступ» — людина має бути в запитах або в таблиці. Призначте їй роль.", "Якщо її немає — додайте через «Надати доступ» (email і роль).", "Перевірте, чи людина не в стані «Заблоковано»."]],
+ ["a-f2", "afaq", "Як повернути видалене або відкотити зміну", "", "повернути відновити видалене відкотити помилка кошик журнал", ["Видалене й утилізоване — «Дані» → «Кошик» → «Відновити» (30 днів).", "Будь-яку зміну — «Заявки й журнал» → журнал змін → «Відкотити».", "Велику аварію — «Дані» → «Відновлення з копії»."]],
+ ["a-f3", "afaq", "Як оновити програму в усіх", "", "оновити версія усіх кеш стара", ["Після заміни файлів на сервері — «Система» → <b>«Оновити в усіх»</b>: у всіх відкритих програмах з’явиться пропозиція перезавантажитися.", "Тим, хто бачить стару версію, допоможе й звичайне перезавантаження сторінки."]],
+ ["a-f4", "afaq", "Замітки чи оцінки не зберігаються", "", "не зберігаються замітки оцінки аватар правила помилка доступу", ["Найчастіше не оновлено правила Firestore: потрібні блоки <code>prefs</code> (профіль і замітки) та <code>helpfb</code> (оцінки).", "Вставте firestore.rules з пакета оновлення й натисніть «Опублікувати» (див. «Правила Firestore»)."]],
+ ["a-f5", "afaq", "Тимчасово заборонити зміни", "", "заборонити зміни технічні роботи заморозити інвентаризація", ["«Система» → увімкніть <b>технічні роботи</b>: редактори працюють лише на перегляд, усі бачать банер.", "Адміністратор може й далі все змінювати. Не забудьте вимкнути після робіт."]],
+ ["a-rul", "arul", "Які правила Firestore потрібні", "Після оновлень 2.5–2.6", "правила firestore rules опублікувати prefs helpfb консоль", ["Firebase Console → Firestore Database → <b>Rules</b> → вставте вміст firestore.rules з пакета → «Опублікувати».", "<code>match /prefs/{uid}</code> — профіль і замітки: кожен читає й змінює лише свої.", "<code>match /helpfb/{id}</code> — оцінки довідки: створює будь-хто з входом, читає адміністратор.", "Розчини, акт і коментарі окремих правил не потребують.", "Якщо ви змінювали правила вручну — допишіть лише нові блоки."]]
+];
+function u9DataA() {
+ const d = new DOMParser().parseFromString(`<div>${helpA()}</div>`, "text/html"), L = [];
+ d.querySelectorAll(".hgr").forEach(g => { const gid = (g.id || "").replace("hg-", "") || "st"; g.querySelectorAll("details.hs").forEach(x => { const t = (x.querySelector(".hst b") || {}).textContent || ""; if (!t || t == "Як відкрити й як тут рухатися") return; const body = [...x.children].filter(y => y.tagName != "SUMMARY").map(y => y.outerHTML).join(""); L.push({ id: U9ATID[t] || "a-o" + L.length, g: gid, role: "admin", t, s: (x.querySelector(".hst>span") || {}).textContent || "", k: x.dataset.k || "", body }) }) });
+ const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+ let ins = Math.max(0, L.findIndex(x => x.g == "st")), k0 = 0;
+ for (const [id, g, t, sub, k, it, show] of U9ANEW) { const sec = { id, g, role: "admin", t, s: sub, k, body: li(it), show }; if (g == "st") L.splice(ins + k0++, 0, sec); else L.push(sec) }
+ L.forEach(x => { if (x.role == "admin") x.role = "all" });
+ return L
+}
+/* ⓘ у блоках адмін-панелі */
+const U9AD = [[".u6todo", "a-todo"], [".u6charts", "a-todo"], [".u6uf", "a-users"], [".u6safe", "a-safe"], [".u6dz", "a-safe"], [".u6sys", "a-sys"], [".u9fbx", "a-fb"]];
+function u9AdDeco() {
+ if (!AD || AD.hidden) return;
+ for (const [q, id] of U9AD) AD.querySelectorAll(q).forEach(e => { if (e.querySelector(":scope>.u9ia")) return; e.classList.add("u9rel"); e.insertAdjacentHTML("afterbegin", `<button type="button" class="u9ia" data-u9h="${id}" title="Як це працює" aria-label="Довідка: як це працює">ⓘ</button>`) })
+}
+{ let q = 0; new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; try { u9AdDeco() } catch (e) {} }) }).observe(document.body, { childList: true, subtree: true }) }
+
 
 /* 2.2.2: банер «Технічні роботи» не перекриває адмін-панель — у панелі він стає рядком у потоці */
 const _bcnAdmR = admR;
